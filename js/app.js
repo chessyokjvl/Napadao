@@ -8,7 +8,7 @@ if (!currentAdmin && !isLoginPage) {
 }
 
 // !!! เปลี่ยนเป็น Web App URL ของคุณตรงนี้ !!!
-const API_URL = "https://script.google.com/macros/s/AKfycbz7FUphIV7BB2-rk_vobXajovTbfVu6mIInuCg2p5hwo1vp5rGgVPh95V44QobKN2fPjA/exec"; 
+const API_URL = "https://script.google.com/macros/s/AKfycbxptjJ6GbHiV7fQyrr21374d_2Xf6NdY1FQcyxdzQEieVsh6J5744UlppR58csTsShxTw/exec"; 
 
 async function apiCall(action, method = 'GET', data = null) {
   let url = API_URL; let options = { method: method };
