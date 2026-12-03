@@ -11,7 +11,7 @@
 :root{
   --paper:#f3f5f7; --sheet:#ffffff; --ink:#18242f; --muted:#5d6b78; --line:#cfd6dd;
   --accent:#2f66a3; --new:#c8452c; --new-fill:#f7d9d0; --exist-fill:#e3e8ed; --road:#d9dde1; --water:#cfe3ee; --grass:#e4ecdf;
-  --fp-cor:#dcc0a3; --fp-bal:#cfd2d5; --fp-marble:#efede8;
+  --fp-cor:#ecdccb; --fp-bal:#cfd2d5; --fp-marble:#efede8;
   --display:"Chakra Petch","Sarabun","Loma",sans-serif; --body:"Sarabun","Loma","Tahoma",sans-serif;
   color-scheme:light;
 }
@@ -226,10 +226,10 @@ svg text{font-family:var(--body);fill:var(--ink)}
   <div class="sheet-head" style="margin-top:8px"><h2 id="plan-title">แปลนพื้น ชั้น 2 และ 3</h2><small>ตัดที่ความสูง 1.20 ม. ทิศเหนืออยู่ด้านซ้าย ทางเดินอยู่ด้านล่าง</small></div>
   <div class="draw" id="plan"></div>
   <ol class="fp-legend">
-    <li>เตียง 6 ฟุต</li><li>ตู้เสื้อผ้า</li><li>ตู้เย็น</li><li>แอร์ 9,000 BTU เหนือประตูบานเลื่อน</li><li>คอยล์ร้อนที่ระเบียง</li>
+    <li>เตียง 6 ฟุต</li><li>ตู้เสื้อผ้า</li><li>ตู้เย็น</li><li>แอร์ 9,000 BTU เหนือประตูบานเลื่อน</li><li>คอยล์ร้อนแขวนผนังสูงที่ระเบียง</li>
     <li>อ่างล้างหน้า</li><li>ชักโครก</li><li>โซนเปียก เครื่องทำน้ำอุ่น ช่องท่อ 0.20 ม.</li><li>ประตูบานเลื่อนกระจก 1.40 × 2.00 ม.</li>
   </ol>
-  <p class="hint">หมายเลขแสดงเฉพาะในห้อง 2 ห้องอื่นวางเครื่องใช้แบบเดียวกัน เส้นประสีฟ้าคือของที่อยู่สูงกว่าระดับตัด (แอร์ หน้าต่างบานเกล็ดห้องน้ำ)</p>
+  <p class="hint">หมายเลขแสดงเฉพาะในห้อง 2 ห้องอื่นวางเครื่องใช้แบบเดียวกัน เส้นประสีฟ้าคือของที่อยู่สูงกว่าระดับตัด (แอร์ คอยล์ร้อน หน้าต่างบานเกล็ดห้องน้ำ)</p>
 </section>
 
 <section class="sheet">
@@ -620,6 +620,7 @@ const ROOMS3=[
   const d=r.door; r.dop=d.c[1]?[Math.min(d.h[1],d.h[1]+d.c[1]*0.9),Math.max(d.h[1],d.h[1]+d.c[1]*0.9)]:[Math.min(d.h[0],d.h[0]+d.c[0]*0.9),Math.max(d.h[0],d.h[0]+d.c[0]*0.9)];
   return r;});
 /* every wall of one floor as runs: ax 'u' runs along u at fixed v = f, ax 'v' runs along v at fixed u = f; ops are openings */
+const code=(fl,n)=>'3'+'ABC'[fl-1]+n;
 function planWalls(gf){return planWallsAll().filter(x=>!x.only||x.only===(gf?'gf':'up'));}
 function planWallsAll(){
   const T=0.15,t=0.1,out=[],w=(ax,f,a0,a1,th,top,ops,cls,only)=>out.push({ax,f,a0,a1,th,top:top||WH,ops:ops||[],cls:cls||'',only});
@@ -664,7 +665,7 @@ function apartment3(){
     (f===0?WLG:WLU).forEach(wl=>{if(wl.cls==='post')return;
       const m=wl.cls==='par'&&wl.f===0?C.blue:C.white;
       wallPieces(wl).forEach(p=>{const b=wallBox(wl,p);box(g,b[0],b[1],y0+p.y0,y0+p.y1,b[2],b[3],m);});
-      wl.ops.forEach(o=>{if(o.k==='bdoor')return;const mm=o.k==='door'?C.door:C.glass;
+      wl.ops.forEach(o=>{if(o.k==='bdoor')return;const mm=o.k==='door'?(wl.cls==='store'?C.door:C.white):C.glass;
         if(wl.ax==='u')box(g,wl.f-0.03,wl.f+0.03,y0+o.y0,y0+o.y1,o.a,o.b,mm);else box(g,o.a,o.b,y0+o.y0,y0+o.y1,wl.f-0.03,wl.f+0.03,mm);});});
     if(f<NF-1)stair3(g,y0,C.slab);
     box(g,W,W+0.03,y0-0.3,y0+0.12,0,L,C.blue);
@@ -681,7 +682,7 @@ function apartment3(){
 }
 
 /* ---------- interactive 3D floor plan ---------- */
-const FP={gf:false,labels:[],items:{},floors:{},pick:[],sel:0,hov:0,low:true,showItems:true,needs:true,S:{t:new THREE.Vector3(),r:20,th:0,ph:1,fov:45}};
+const FP={gf:false,fl:2,plates:{},roomLab:{},labels:[],items:{},floors:{},pick:[],sel:0,hov:0,low:true,showItems:true,needs:true,S:{t:new THREE.Vector3(),r:20,th:0,ph:1,fov:45}};
 function cvTex(sz,draw){const c=document.createElement('canvas');c.width=c.height=sz;draw(c.getContext('2d'),sz);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t;}
 function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
 function granitoTex(){return cvTex(512,(c,s)=>{c.fillStyle='#f2f1ed';c.fillRect(0,0,s,s);const cols=['rgba(120,118,112,0.35)','rgba(40,40,40,0.3)','rgba(190,170,140,0.45)','rgba(160,160,155,0.35)'];
@@ -723,13 +724,13 @@ function fpBuild(){
   ['gFull','gLow','gGhost','gAlways','gItems'].forEach(k=>{FP[k]=new THREE.Group();S.add(FP[k]);});
   const M=FP.M={wall:mat(0xfbfbf9),par:mat(0xdfe5ec),cap:mat(0x4c555e),slab:mat(0xb9b7b1),stair:mat(0xd8d4cc),
     ghost:new THREE.MeshBasicMaterial({color:new THREE.Color(0x8ea3b6).convertSRGBToLinear(),transparent:true,opacity:0.13,depthWrite:false}),
-    glass:mat(0x9fcbe6,{transparent:true,opacity:0.38,depthWrite:false}),frame:mat(0x9aa3ab),doorW:mat(0x8a5a3c),doorB:mat(0xe9e4da),chrome:mat(0xc8cdd2),
+    glass:mat(0x9fcbe6,{transparent:true,opacity:0.38,depthWrite:false}),frame:mat(0x9aa3ab),doorW:mat(0xf6f5f1),doorB:mat(0xe9e4da),chrome:mat(0xc8cdd2),
     bedBase:mat(0x6e5240),mattress:mat(0xf7f5f0),duvet:mat(0x6f90ab),fold:mat(0xe8eef3),pillow:mat(0xf3eee4),headb:mat(0x9c7b61),
     ward:mat(0xdcc9ae),wardLine:mat(0x7a6a58),fridge:mat(0xe3e7ea),dark:mat(0x3c4248),ac:mat(0xf8f8f6),cond:mat(0xd3d7da),porc:mat(0xffffff),
     vanity:mat(0xcfc5b6),mirror:mat(0xb7d0de),heater:mat(0xf2f2f2),heatPanel:mat(0x2f6fb5),drain:mat(0x6b7178),
     wood:new THREE.MeshLambertMaterial({map:granitoTex()}),dry:new THREE.MeshLambertMaterial({map:marbleTex(2)}),
     wet:new THREE.MeshLambertMaterial({map:marbleTex(4)}),bal:new THREE.MeshLambertMaterial({map:tileTex('#a7abaf','#868b90',2,1)}),
-    cor:new THREE.MeshLambertMaterial({map:tileTex('#94613f','#6b452d',2,1)})};
+    cor:new THREE.MeshLambertMaterial({map:tileTex('#d9bea4','#bfa189',2,1)})};
   // ground and slab
   const gp=new THREE.Mesh(new THREE.PlaneGeometry(80,80),mat(0xdfe3e6));gp.rotation.x=-Math.PI/2;gp.position.set(3.75,-0.3,10.35);gp.receiveShadow=true;S.add(gp);
   fb(S,-0.1,W+0.1,-0.25,-0.04,-0.1,L+0.1,M.slab);
@@ -771,8 +772,9 @@ function fpBuild(){
     // air conditioner 9,000 BTU above the sliding door
     {const g=new THREE.Group();fb(g,-0.41,0.41,0,0.28,0,0.21,M.ac);fb(g,-0.36,0.36,0.03,0.06,0.2,0.215,M.dark,1);put(g,V_GLASS-0.05,(r.slide[0]+r.slide[1])/2,[-1,0],2.27);FP.gAlways.add(g);}
     // condensing unit on the balcony
-    {const g=new THREE.Group();fb(g,-0.38,0.38,0.05,0.6,0,0.28,M.cond);fb(g,-0.38,0.38,0,0.05,0.04,0.24,M.dark);const fan=cyl(g,0.17,0.02,-0.1,0.33,0.285,M.dark);fan.rotation.x=Math.PI/2;
-      put(g,6.95,r.far===r.u0?r.u0+0.06:r.u1-0.06,intoF);}
+    {const g=new THREE.Group();fb(g,-0.38,0.38,0.05,0.6,0.04,0.32,M.cond);const fan=cyl(g,0.17,0.02,-0.1,0.33,0.325,M.dark);fan.rotation.x=Math.PI/2;
+      fb(g,-0.3,-0.26,-0.04,0.03,0,0.4,M.dark);fb(g,0.26,0.3,-0.04,0.03,0,0.4,M.dark);fb(g,-0.3,-0.26,-0.04,0.45,0,0.04,M.dark);fb(g,0.26,0.3,-0.04,0.45,0,0.04,M.dark);
+      put(g,6.95,r.far===r.u0?r.u0+0.05:r.u1-0.05,intoF,2.05);FP.gAlways.add(g);}
     // wash basin, mirror and toilet against the far bathroom wall
     {const g=new THREE.Group();fb(g,-0.25,0.25,0.05,0.8,0,0.42,M.vanity);fb(g,-0.26,0.26,0.8,0.86,0,0.45,M.porc);const bs=cyl(g,0.16,0.012,0,0.865,0.24,M.chrome,1,0.75);
       fb(g,-0.015,0.015,0.86,1.05,0.06,0.09,M.chrome);fb(g,-0.015,0.015,1.02,1.05,0.06,0.17,M.chrome);put(g,5.6,r.bf-r.sb*0.05,toB);}
@@ -784,21 +786,33 @@ function fpBuild(){
     cyl(FP.gItems,0.06,0.004,7.1,-0.01,(r.bath[0]+r.bath[1])/2+r.sb*0.2,M.drain);
     {const g=new THREE.Group();fb(g,-0.16,0.16,1.35,1.78,0,0.09,M.heater);fb(g,-0.1,0.1,1.6,1.7,0.09,0.095,M.heatPanel,1);fb(g,0.1,0.125,0.95,1.35,0.02,0.05,M.chrome);
       fb(g,0.1,0.125,1.78,2.05,0.02,0.05,M.chrome);fb(g,0.1,0.125,2.02,2.05,0.02,0.3,M.chrome);cyl(g,0.07,0.03,0.112,2.0,0.3,M.chrome);put(g,7.05,r.bf-r.sb*0.2,toB);FP.gAlways.add(g);}
-    // labels
-    FP.labels.push(fpLabel(`ห้อง ${r.n} · ${r.area.toFixed(2)} ตร.ม.`,(r.v0+V_ROOM)/2+0.35,2.35,uc,0.36,'room'));
+    // number plate on the corridor side beside the door
+    {const d=r.door,cv=document.createElement('canvas');cv.width=256;cv.height=128;const tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;
+      const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.28,0.14),new THREE.MeshBasicMaterial({map:tx}));const fr=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.16,0.01),M.chrome);
+      const g=new THREE.Group();pl.position.z=0.006;g.add(fr,pl);
+      if(d.c[1]){const u=d.h[1]+d.c[1]*1.15;g.position.set(V_COR-0.06,1.6,u);g.rotation.y=-Math.PI/2;}
+      else{const sgn=-d.s[1];g.position.set(d.h[0]+1.15,1.6,d.h[1]+sgn*0.06);g.rotation.y=sgn>0?0:Math.PI;}
+      FP.gAlways.add(g);FP.plates[r.n]={cv,tx};}
+    FP.roomLab[r.n]=[(r.v0+V_ROOM)/2+0.35,uc,r];
     const sc=(r.slide[0]+r.slide[1])/2, fu=(r.fridge[0]+r.fridge[1])/2, bc=(r.bath[0]+r.bath[1])/2;
     FP.items[r.n]=[['เตียง 6 ฟุต',2.865,0.95,(r.bed[0]+r.bed[1])/2],['ตู้เสื้อผ้า',4.85,2.25,(r.ward[0]+r.ward[1])/2],['ตู้เย็น',5.58,1.75,fu],
-      ['แอร์ 9,000 BTU',6.15,2.85,sc],['บานเลื่อน 1.40 × 2.00',6.3,0.35,sc],['คอยล์ร้อน',7.1,0.75,r.far===r.u0?r.u0+0.5:r.u1-0.5],
+      ['แอร์ 9,000 BTU',6.15,2.85,sc],['บานเลื่อน 1.40 × 2.00',6.3,0.35,sc],['คอยล์ร้อน (แขวนผนัง)',7.0,2.85,r.far===r.u0?r.u0+0.4:r.u1-0.4],
       ['ห้องน้ำ',5.85,0.95,bc],['น้ำอุ่น',7.05,2.15,r.bf-r.sb*0.25]].map(q=>{const s=fpLabel(q[0],q[1],q[2],q[3],0.2,'item');s.visible=false;return s;});
   });
   leaf({h:[V_COR,7.4],c:[0,1],s:[1,0]},0.8,M.doorB,75);FP.lastLeaf.userData.only='gf';FP.only.push(FP.lastLeaf);
   const st=fpLabel('ห้องเก็บของ',3.6,1.6,7.8,0.3,'room');st.userData.only='gf';FP.only.push(st);
   FP.labels.push(fpLabel('บันได',4.6,2.0,9.4,0.38,'room'),fpLabel('ทางเดิน 1.70 ม.',0.85,1.5,12.0,0.34,'room'));
-  fpMode(true);fpSetFloor(FP.gf);fpResize();
+  fpMode(true);fpSetFloor(FP.fl);fpResize();
 }
-function fpSetFloor(gf){FP.gf=gf;(FP.only||[]).forEach(o=>o.visible=o.userData.only===(gf?'gf':'up'));FP.needs=true;
-  document.querySelectorAll('#fpfloors button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.f==='gf')===gf));
-  const h=document.getElementById('plan-title');if(h)h.textContent=gf?'แปลนพื้น ชั้น 1':'แปลนพื้น ชั้น 2 และ 3';drawPlan();}
+function fpSetFloor(fl){FP.fl=fl;const gf=FP.gf=fl===1;
+  document.querySelectorAll('#fpfloors button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===fl));
+  document.querySelectorAll('#fpviews button').forEach(b=>{if(b.dataset.k[0]==='r')b.textContent='ห้อง '+code(fl,+b.dataset.k.slice(1));});
+  const h=document.getElementById('plan-title');if(h)h.textContent='แปลนพื้น ชั้น '+fl;drawPlan();
+  if(!FP.scene)return;
+  (FP.only||[]).forEach(o=>o.visible=o.userData.only===(gf?'gf':'up'));
+  ROOMS3.forEach(r=>{const P=FP.plates[r.n],c=P.cv.getContext('2d');c.fillStyle='#1d3a5c';c.fillRect(0,0,256,128);c.fillStyle='#fff';c.font='700 76px "Chakra Petch","Sarabun",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(code(fl,r.n),128,68);P.tx.needsUpdate=true;
+    const L=FP.roomLab[r.n];if(L[3])FP.scene.remove(L[3]);L[3]=fpLabel(`ห้อง ${code(fl,r.n)} · ${r.area.toFixed(2)} ตร.ม.`,L[0],2.35,L[1],0.36,'room');});
+  if(FP.sel)document.getElementById('fp-info').innerHTML=fpInfo(FP.sel);FP.needs=true;}
 function fpMode(low){FP.low=low;FP.gFull.visible=!low;FP.gLow.visible=low;FP.gGhost.visible=low;FP.needs=true;}
 function fpPlace(){const S=FP.S,sp=Math.sin(S.ph),p=new THREE.Vector3(S.t.x+S.r*sp*Math.sin(S.th),S.t.y+S.r*Math.cos(S.ph),S.t.z+S.r*sp*Math.cos(S.th));
   if(p.y<0.3)p.y=0.3;FP.cam.position.copy(p);FP.cam.fov=S.fov;FP.cam.updateProjectionMatrix();FP.cam.lookAt(S.t);FP.needs=true;}
@@ -816,11 +830,11 @@ function fpView(k){FP.view=k;
   if(k[0]==='r'){const r=ROOMS3[+k.slice(1)-1],uc=(r.u0+r.u1)/2,tx=(r.v0+W)/2+0.4;fpSetCam([tx-5.6-(r.end?0.8:0),7.4,uc+2.6],[tx,0.5,uc],48);fpSelect(r.n);return;}
   if(k==='top')fpSetCam([3.35,20,10.36],[3.75,0,10.35],40);else fpSetCam([-7.4,15.4,10.35],[4.0,0,10.35],46);
   fpSelect(0);}
-const EQUIP=['เตียง 6 ฟุต','ตู้เสื้อผ้า','ตู้เย็น','แอร์ 9,000 BTU พร้อมคอยล์ร้อนที่ระเบียง','ห้องน้ำแยกโซนแห้งและโซนเปียก: อ่างล้างหน้า ชักโครก เครื่องทำน้ำอุ่น','ประตูบานเลื่อนกระจก 1.40 × 2.00 ม. ออกระเบียง','ผนังภายในสีขาว พื้นห้องแกรนิตโต้สีขาว ห้องน้ำกระเบื้องลายหินอ่อน ระเบียงกระเบื้องสีเทา'];
+const EQUIP=['เตียง 6 ฟุต','ตู้เสื้อผ้า','ตู้เย็น','แอร์ 9,000 BTU คอยล์ร้อนแขวนผนังที่ระเบียง','ห้องน้ำแยกโซนแห้งและโซนเปียก: อ่างล้างหน้า ชักโครก เครื่องทำน้ำอุ่น','ประตูบานเลื่อนกระจก 1.40 × 2.00 ม. ออกระเบียง','ผนังภายในสีขาว พื้นห้องแกรนิตโต้สีขาว ห้องน้ำกระเบื้องลายหินอ่อน ระเบียงกระเบื้องสีเทา'];
 function fpInfo(n){const li=EQUIP.map(e=>`<li>${e}</li>`).join('');
-  if(!n)return `<h3>ทั้งชั้น 5 ห้อง</h3><table><tr><td>ห้องกลาง (ห้อง 2 3 4)</td><td>3.50 × 5.80 ม.<br>20.30 ตร.ม.</td></tr><tr><td>ห้องหัวท้าย (ห้อง 1 และ 5)</td><td>3.50 × 7.50 ม.<br>26.25 ตร.ม.</td></tr><tr><td>บันได</td><td>3.20 × 5.80 ม.</td></tr><tr><td>ห้องเก็บของใต้บันได (ชั้น 1)</td><td>1.60 × 3.70 ม.</td></tr><tr><td>ทางเดินหน้าห้อง</td><td>กว้าง 1.70 ม.</td></tr></table><p class="fp-k">ทุกห้องมี</p><ul>${li}</ul><p class="hint">คลิกที่ห้องในภาพหรือในแปลนด้านล่างเพื่อดูใกล้ ๆ</p>`;
+  if(!n)return `<h3>ทั้งชั้น 5 ห้อง</h3><table><tr><td>ห้องกลาง (ลำดับ 2 3 4)</td><td>3.50 × 5.80 ม.<br>20.30 ตร.ม.</td></tr><tr><td>ห้องหัวท้าย (ลำดับ 1 และ 5)</td><td>3.50 × 7.50 ม.<br>26.25 ตร.ม.</td></tr><tr><td>บันได</td><td>3.20 × 5.80 ม.</td></tr><tr><td>ห้องเก็บของใต้บันได (ชั้น 1)</td><td>1.60 × 3.70 ม.</td></tr><tr><td>ทางเดินหน้าห้อง</td><td>กว้าง 1.70 ม.</td></tr></table><p class="hint">เลขห้อง 3A1–3C5: 3 คืออาคารเฟส 3, A B C คือชั้น 1 2 3, ตัวท้ายคือลำดับห้องนับจากด้านทางสาธารณะ</p><p class="fp-k">ทุกห้องมี</p><ul>${li}</ul><p class="hint">คลิกที่ห้องในภาพหรือในแปลนด้านล่างเพื่อดูใกล้ ๆ</p>`;
   const r=ROOMS3[n-1],bd=r.end?'3.50 × 5.20':'3.50 × 3.50';
-  return `<h3>ห้อง ${n} <span>${r.end?'ห้องหัวท้าย':'ห้องกลาง'}</span></h3><p class="fp-big">${r.area.toFixed(2)} ตร.ม.</p><table>
+  return `<h3>ห้อง ${code(FP.fl,n)} <span>ชั้น ${FP.fl} · ${r.end?'ห้องหัวท้าย':'ห้องกลาง'}</span></h3><p class="fp-big">${r.area.toFixed(2)} ตร.ม.</p><table>
     <tr><td>ห้องนอน</td><td>${bd} ม.</td></tr><tr><td>มุมตู้เย็นหน้าระเบียง</td><td>1.10 × ${r.balw.toFixed(2)} ม.</td></tr>
     <tr><td>ห้องน้ำ</td><td>2.30 × ${r.bw.toFixed(2)} ม.<br><small>แห้ง 1.40 · เปียก 0.90</small></td></tr><tr><td>ระเบียง</td><td>1.20 × ${r.balw.toFixed(2)} ม.</td></tr>
     <tr><td>ประตูเข้าห้อง / ห้องน้ำ</td><td>0.90 / 0.80 ม.</td></tr></table><p class="fp-k">เครื่องใช้และอุปกรณ์</p><ul>${li}</ul>`;}
@@ -840,9 +854,9 @@ function fpControls(){const dom=FP.renderer.domElement,S=FP.S,pts=new Map(),ray=
   window.addEventListener('resize',fpResize);}
 function fpInit(){
   const vb=document.getElementById('fpviews');
-  [['all','ทั้งชั้น'],['top','มุมบน']].concat(ROOMS3.map(r=>['r'+r.n,'ห้อง '+r.n])).forEach(v=>{const b=document.createElement('button');b.className='v';b.type='button';b.textContent=v[1];b.dataset.k=v[0];b.addEventListener('click',()=>fpView(v[0]));vb.appendChild(b);});
-  const fb2=document.getElementById('fpfloors');[['gf','ชั้น 1'],['up','ชั้น 2 และ 3']].forEach(v=>{const b=document.createElement('button');b.className='v';b.type='button';b.textContent=v[1];b.dataset.f=v[0];b.addEventListener('click',()=>fpSetFloor(v[0]==='gf'));fb2.appendChild(b);});
-  document.querySelectorAll('#fpfloors button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='up'));
+  [['all','ทั้งชั้น'],['top','มุมบน']].concat(ROOMS3.map(r=>['r'+r.n,'ห้อง '+code(FP.fl,r.n)])).forEach(v=>{const b=document.createElement('button');b.className='v';b.type='button';b.textContent=v[1];b.dataset.k=v[0];b.addEventListener('click',()=>fpView(v[0]));vb.appendChild(b);});
+  const fb2=document.getElementById('fpfloors');[[1,'ชั้น 1'],[2,'ชั้น 2'],[3,'ชั้น 3']].forEach(v=>{const b=document.createElement('button');b.className='v';b.type='button';b.textContent=v[1];b.dataset.f=v[0];b.addEventListener('click',()=>fpSetFloor(v[0]));fb2.appendChild(b);});
+  document.querySelectorAll('#fpfloors button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===FP.fl));
   document.getElementById('fpwall').addEventListener('change',e=>fpMode(!e.target.checked));
   document.getElementById('fplbl').addEventListener('change',e=>{FP.showItems=e.target.checked;fpSelect(FP.sel);});
   document.getElementById('fp-info').innerHTML=fpInfo(0);
@@ -869,7 +883,7 @@ function drawPlan(){
     s+=RX(r.ward[0],r.ward[1],4.57,5.15,'fp-fur2')+LN(X(r.ward[0]),Y(4.57),X(r.ward[1]),Y(5.15),'thin');
     s+=RX(r.fridge[0],r.fridge[1],5.28,5.88,'fp-fur2')+LN(X(r.fridge[0]),Y(5.28),X(r.fridge[1]),Y(5.88),'thin')+LN(X(r.fridge[0]),Y(5.88),X(r.fridge[1]),Y(5.28),'thin');
     const sc=(r.slide[0]+r.slide[1])/2; s+=RX(sc-0.41,sc+0.41,6.03,6.25,'fp-ac');
-    const cf=r.far===r.u0?[r.u0+0.06,r.u0+0.34]:[r.u1-0.34,r.u1-0.06]; s+=RX(cf[0],cf[1],6.57,7.33,'fp-fur2')+`<circle cx="${X((cf[0]+cf[1])/2)}" cy="${Y(6.85)}" r="${0.12*k}" class="thin"/>`;
+    const cf=r.far===r.u0?[r.u0+0.05,r.u0+0.37]:[r.u1-0.37,r.u1-0.05]; s+=RX(cf[0],cf[1],6.57,7.33,'fp-ac');
     const b0=r.bf, b1=r.bf-r.sb*0.42; s+=RX(b0,b1,5.35,5.85,'fp-fur')+`<ellipse cx="${X((b0+b1)/2)}" cy="${Y(5.6)}" rx="${0.13*k}" ry="${0.17*k}" class="thin"/>`;
     s+=RX(r.bf,r.bf-r.sb*0.18,6.05,6.45,'fp-fur')+`<ellipse cx="${X(r.bf-r.sb*0.44)}" cy="${Y(6.25)}" rx="${0.25*k}" ry="${0.18*k}" class="fp-fur"/>`;
     s+=RX(r.bf-r.sb*0.2,r.bf-r.sb*0.3,6.9,7.22,'fp-heat')+`<circle cx="${X((r.bath[0]+r.bath[1])/2+r.sb*0.2)}" cy="${Y(7.1)}" r="3" class="thin"/>`+LN(X(r.bath[0]),Y(V_WET),X(r.bath[1]),Y(V_WET),'thin');});
@@ -893,7 +907,7 @@ function drawPlan(){
   s+=num(1,(r2.bed[0]+r2.bed[1])/2+0.35,2.87)+num(2,(r2.ward[0]+r2.ward[1])/2,4.86)+num(3,(r2.fridge[0]+r2.fridge[1])/2,5.58)+num(4,sc2,6.14)+num(5,6.8,6.95)
     +num(6,3.71,5.6)+num(7,3.94,6.25)+num(8,4.6,7.05)+num(9,sc2,6.62);
   // labels
-  ROOMS3.forEach(r=>{const c=(r.u0+r.u1)/2;s+=T(X(c),Y(4.25)-3,'ห้อง '+r.n,'t-b')+T(X(c),Y(4.25)+12,r.area.toFixed(2)+' ตร.ม.','t-s t-mut');});
+  ROOMS3.forEach(r=>{const c=(r.u0+r.u1)/2;s+=T(X(c),Y(4.25)-3,'ห้อง '+code(FP.fl,r.n),'t-b')+T(X(c),Y(4.25)+12,r.area.toFixed(2)+' ตร.ม.','t-s t-mut');});
   s+=T(X(FP.gf?9.4:8.6),Y(6.55),'บันได','t-s')+T(X(12),Y(0.85)+4,'ทางเดิน กว้าง 1.70','t-m t-mut');
   // dimensions
   const yt=Y(W)-30; for(let i=0;i<6;i++)s+=dimH(X(BAYS[i]),X(BAYS[i+1]),yt,fmt(BAYS[i+1]-BAYS[i])); s+=dimH(X(0),X(L),yt-24,'20.70','t-b');
@@ -902,7 +916,7 @@ function drawPlan(){
   s+=T(xr+46,Y(6.35),'ห้องน้ำ','t-s t-mut','middle',-90);
   s+=T(X(0),h-8,'← ทิศเหนือ (ด้านทางสาธารณะ)','t-s t-mut','start')+T(X(L),h-8,'ทิศใต้ (ด้านโรงจอดรถ) →','t-s t-mut','end');
   // click targets
-  ROOMS3.forEach(r=>{s+=`<rect x="${X(r.u0)}" y="${Y(W)}" width="${(r.u1-r.u0)*k}" height="${(W-r.v0)*k}" class="hit" data-room="${r.n}" tabindex="0" role="button" aria-label="ดูห้อง ${r.n} แบบ 3 มิติ"/>`;});
+  ROOMS3.forEach(r=>{s+=`<rect x="${X(r.u0)}" y="${Y(W)}" width="${(r.u1-r.u0)*k}" height="${(W-r.v0)*k}" class="hit" data-room="${r.n}" tabindex="0" role="button" aria-label="ดูห้อง ${code(FP.fl,r.n)} แบบ 3 มิติ"/>`;});
   const pe=document.getElementById('plan');pe.innerHTML=s+'</svg>';
   pe.querySelectorAll('.hit').forEach(hh=>{const go=()=>{if(window.__fpReady){fpView('r'+hh.dataset.room);document.getElementById('fpview').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}};
     hh.addEventListener('click',go);hh.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
@@ -918,7 +932,7 @@ function drawElev(){
   for(let f=0;f<NF;f++){const y0=G+f*FH;
     s+=rr(X1(3.5),y0,y0+FH-0.15,13.7*k,'f-wet');
     if(f===0)s+=rr(X1(7.4),y0,y0+2.05,0.8*k,'f-door');
-    ROOMS3.filter(r=>!r.end).forEach(r=>{s+=rr(X1(r.dop[0]),y0,y0+2.05,0.9*k,'f-door');r.win.forEach(q=>s+=rr(X1(q[0]),y0+1.0,y0+2.1,(q[1]-q[0])*k,'f-glass'));});
+    ROOMS3.filter(r=>!r.end).forEach(r=>{s+=rr(X1(r.dop[0]),y0,y0+2.05,0.9*k,'f-white')+T(X1(r.dop[0]+0.45),Yv(y0+2.25),code(f+1,r.n),'t-s');r.win.forEach(q=>s+=rr(X1(q[0]),y0+1.0,y0+2.1,(q[1]-q[0])*k,'f-glass'));});
     ROOMS3.filter(r=>r.end).forEach(r=>{r.win.forEach(q=>s+=rr(X1(q[0]),y0+1.0,y0+2.1,(q[1]-q[0])*k,'f-glass')); s+=rr(X1(r.u0),y0-0.3,y0+0.12,3.5*k,'f-blue');});
     if(f>0)s+=rr(X1(3.5),y0-0.32,y0+1.0,13.7*k,'f-blue'); else {s+=rr(X1(3.5),y0,y0+1.0,3.5*k,'f-blue')+rr(X1(10.2),y0,y0+1.0,7.0*k,'f-blue');}
   }
