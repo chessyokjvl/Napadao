@@ -26,6 +26,7 @@
   --fp-cor:#5b4433; --fp-bal:#3a4046; --fp-marble:#3b3e42;
   color-scheme:dark; }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
 .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 56px;display:flex;flex-direction:column;gap:24px}
@@ -63,6 +64,31 @@ button.v:focus-visible,input:focus-visible{outline:2px solid var(--accent);outli
 .sw.new{background:var(--new-fill);border-color:var(--new)} .sw.ex{background:var(--exist-fill)}
 .sw.cut{border:1.5px dashed var(--new);background:none} .sw.old{border:1.5px dashed var(--muted);background:none}
 .sw.lot{border:none;border-top:2px dashed var(--accent);height:0}
+/* admin + cost tracker */
+.hdr{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+#costs{border-color:var(--accent)}
+#costs h3{font-family:var(--display);font-weight:600;font-size:17px;margin:0}
+.ct-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.cbar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}.cbar span{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+@media (prefers-reduced-motion:reduce){.cbar span{transition:none}}
+.tbl{overflow-x:auto}.tbl table{min-width:760px}.tbl th{font-weight:600;color:var(--muted);font-size:13px;white-space:nowrap}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tbl td:last-child{text-align:right}
+.tbl tfoot td{font-weight:600;border-bottom:none}.tbl .note{color:var(--muted);font-size:12.5px}.tbl .empty{color:var(--muted);text-align:center!important;padding:18px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;white-space:nowrap;border:1px solid transparent}
+.st-plan{background:var(--exist-fill);color:var(--muted)}.st-doing{background:#dbe8f6;color:#1f4f86}.st-done{background:#fbe3cf;color:#8a4310}.st-paid{background:#d8efdc;color:#1f6b34}
+button.v.sm{padding:3px 10px;font-size:13px}button.v.pri{background:var(--accent);border-color:var(--accent);color:var(--sheet)}button.v.danger{border-color:var(--new);color:var(--new)}
+button.v:disabled{opacity:.6;cursor:wait}
+.modal{position:fixed;inset:0;background:rgba(10,16,22,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.mbox{background:var(--sheet);color:var(--ink);border-radius:8px;padding:20px;width:min(380px,100%);display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.3);max-height:100%;overflow:auto}
+.mbox.wide{width:min(640px,100%)}.mbox h3{font-family:var(--display);font-weight:600;font-size:20px;margin:0}
+.mbox label{font-size:13px;color:var(--muted);display:block;margin-bottom:2px}
+.mbox input,.mbox select,.mbox textarea{font:inherit;width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.mbox input:focus-visible,.mbox select:focus-visible,.mbox textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.fgrid .span2{grid-column:1/-1}.fgrid [hidden]{display:none}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr}}
+.mact{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:6px}.mact .grow{flex:1}
+.err{color:var(--new);margin:0;min-height:1.2em;font-size:14px}
 /* 3D floor plan */
 .fpbar{align-items:center;gap:8px 12px}.fpsep{width:1px;height:24px;background:var(--line)}
 #fpfloors button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
@@ -105,9 +131,51 @@ svg text{font-family:var(--body);fill:var(--ink)}
 <body>
 <div class="wrap">
 <header>
-  <h1>นภาดาวอพาร์ตเมนต์ เฟส 3 แบบ 15 ห้อง</h1>
+  <div class="hdr"><h1>นภาดาวอพาร์ตเมนต์ เฟส 3 แบบ 15 ห้อง</h1><button class="v" type="button" id="loginBtn">เข้าสู่ระบบผู้ดูแล</button></div>
   <p class="sub">5 ห้อง × 3 ชั้น ตามแปลนชั้นที่ปรับใหม่ (ห้องกว้าง 3.50 ม. พร้อมเครื่องใช้ไฟฟ้า) หน้าอาคารหันไปทางทิศตะวันตกเข้าหาลานหน้าเฟส 1 วางบนที่ดินบ้านไม้เดิม พร้อมที่จอดรถแบบจอดตรง 90 องศา ข้างเฟส 1 ข้างเฟส 3 และริมน้ำข้างเฟส 2 แบบจำลองนี้ปรับตามระยะที่วัดจริงหน้างานแล้ว</p>
 </header>
+
+<section class="sheet" id="costs" hidden aria-labelledby="costs-h">
+  <div class="sheet-head"><h2 id="costs-h">ติดตามค่าใช้จ่ายการก่อสร้าง เฟส 3</h2><small id="cost-store"></small></div>
+  <div class="facts" id="cost-sum"></div>
+  <div class="cbar" id="cost-bar-wrap" role="progressbar" aria-label="จ่ายแล้วเทียบประมาณการ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="cost-bar"></span></div>
+  <div class="ct-head"><h3>งวดงานก่อสร้าง · ผู้รับเหมา บ้านวิจิตร</h3><button class="v" type="button" id="add-contract">+ เพิ่มงวดงาน</button></div>
+  <div class="tbl"><table id="tbl-contract"></table></div>
+  <div class="ct-head"><h3>รายจ่ายอื่น ๆ</h3><button class="v" type="button" id="add-other">+ เพิ่มรายจ่าย</button></div>
+  <div class="tbl"><table id="tbl-other"></table></div>
+  <div class="btns"><button class="v" type="button" id="copy-tsv">คัดลอกตารางไปวางใน Excel</button></div>
+  <p class="hint" id="cost-msg" aria-live="polite"></p>
+</section>
+
+<div class="modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form class="mbox" id="loginForm">
+    <h3 id="loginTitle">เข้าสู่ระบบผู้ดูแล</h3>
+    <p class="hint">สำหรับบันทึกและติดตามค่าใช้จ่ายการก่อสร้าง ผู้ที่ไม่ได้เข้าสู่ระบบจะเห็นเฉพาะแบบอาคาร</p>
+    <label for="pw">รหัสผ่าน</label><input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required>
+    <p class="err" id="loginErr" aria-live="assertive"></p>
+    <div class="mact"><button class="v" type="button" data-close="loginModal">ยกเลิก</button><button class="v pri" type="submit" id="loginGo">เข้าสู่ระบบ</button></div>
+  </form>
+</div>
+<div class="modal" id="itemModal" hidden role="dialog" aria-modal="true" aria-labelledby="itemTitle">
+  <form class="mbox wide" id="itemForm">
+    <h3 id="itemTitle">เพิ่มรายการ</h3>
+    <input type="hidden" id="f-kind">
+    <div class="fgrid">
+      <div id="f-no-row"><label for="f-no">งวดที่</label><input id="f-no" type="number" min="0" step="1"></div>
+      <div class="span2"><label for="f-title">รายละเอียดงาน / รายการ</label><input id="f-title" type="text" maxlength="200" required></div>
+      <div id="f-cat-row"><label for="f-cat">หมวด</label><select id="f-cat"></select></div>
+      <div id="f-payee-row"><label for="f-payee">ผู้รับเงิน / ร้านค้า</label><input id="f-payee" type="text" maxlength="100"></div>
+      <div><label for="f-est">ประมาณการ (บาท)</label><input id="f-est" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label for="f-paid">จ่ายจริง (บาท)</label><input id="f-paid" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label for="f-due">กำหนด</label><input id="f-due" type="date"></div>
+      <div><label for="f-pdate">วันที่จ่าย</label><input id="f-pdate" type="date"></div>
+      <div><label for="f-status">สถานะ</label><select id="f-status"></select></div>
+      <div class="span2"><label for="f-note">หมายเหตุ</label><textarea id="f-note" rows="2" maxlength="500"></textarea></div>
+    </div>
+    <p class="err" id="itemErr" aria-live="assertive"></p>
+    <div class="mact"><button class="v danger" type="button" id="f-del">ลบรายการนี้</button><span class="grow"></span><button class="v" type="button" data-close="itemModal">ยกเลิก</button><button class="v pri" type="submit" id="f-save">บันทึก</button></div>
+  </form>
+</div>
 
 <div class="facts">
   <div class="fact"><b>15 ห้อง</b><span>5 ห้อง × 3 ชั้น</span></div>
@@ -152,6 +220,17 @@ svg text{font-family:var(--body);fill:var(--ink)}
       </table>
     </div>
   </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><h2>ระบบไฟฟ้าหน้าโครงการ</h2><small>เสาไฟฟ้า 3 ต้นบนแนวทางสาธารณะ ปุ่ม "เสาไฟและมิเตอร์" ในภาพ 3 มิติแสดงตำแหน่ง</small></div>
+  <div class="tbl"><table>
+    <tr><th>เสา</th><th>ตำแหน่ง</th><th>ปัจจุบัน</th><th>แผน</th></tr>
+    <tr><td><b>เสา 1</b></td><td>ริมสุดหน้าเฟส 1</td><td>มิเตอร์ไฟ 3 เฟส ของอาคารเฟส 1 และเฟส 2</td><td>คงเดิม</td></tr>
+    <tr><td><b>เสา 2</b></td><td>กลาง หน้าที่จอดข้างเฟส 3</td><td>มิเตอร์ไฟบ้านเจ้าของ</td><td>ขยายเขตแรงสูงมาลงหม้อแปลง 160 kVA ที่เสานี้ และติดตั้งมิเตอร์ไฟ 3 เฟส สำหรับอาคารเฟส 3 เดินสายจากเสานี้เข้าอาคาร</td></tr>
+    <tr><td><b>เสา 3</b></td><td>หน้าบ้านเจ้าของ</td><td>เสาแนวสายแรงต่ำ</td><td>–</td></tr>
+  </table></div>
+  <p class="hint">ตำแหน่งเสากะจากภาพที่แจ้ง ความสูงเสา ตำแหน่งหม้อแปลง และแนวสายเข้าอาคารในแบบจำลองเป็นภาพประกอบ ต้องให้การไฟฟ้าส่วนภูมิภาคสำรวจและออกแบบจริง สายเส้นประสีส้มคือแนวสายที่วางแผนไว้</p>
 </section>
 
 <section class="sheet">
@@ -268,8 +347,10 @@ const BAYS=[0,3.5,7,10.2,13.7,17.2,20.7], BATHS=[[2,3.5],[3.5,5],null,[12.2,13.7
 const LO=21.0;                             // measured overall length of phase 2 (grid 20.70 + end walls); phase 3 is the same block
 const P3={x0:19.22, z0:16.03};            // per PDF: 12.49 / 11.49 m from the public way
 const P2={x0:3.0, x1:10.7, z0:35.7};      // measured chain from the road: 6.2 + 17.5 + 11.2
-const P1={x0:0.8, x1:10.3, z0:7.0, z1:24.5};
+const P1={x0:1.4, x1:10.3, z0:7.0, z1:24.5};
 const SHED={x0:1.0, x1:8.6, z0:24.7, z1:35.5};
+const TANKS2=[[0.75,45.6],[1.9,45.6],[0.75,46.75],[1.9,46.75]], TANK1=[[0.75,15.75]];   // 1,000 L tanks against the west fence: 2 x 2 behind phase 2, one behind phase 1
+const POLES=[{n:1,x:-0.3,h:9},{n:2,x:29.6,h:12},{n:3,x:47.3,h:9}].map(p=>Object.assign(p,{z:roadS(p.x)-0.35}));
 const HOUSE=[{x0:32,x1:40,z0:13,z1:24},{x0:38,x1:46,z0:16.5,z1:26}], ANNEX={x0:40,x1:48,z0:26.5,z1:35};
 const CARPORT={x0:19.2, x1:25.2, z0:37.03, z1:60.33};   // measured: eave 8.5 m from the front of phase 2, roof 6 m deep, 23.3 m eave to eave
 const POSTX=24.2, POSTS=[0,1,2,3,4,5].map(i=>38.03+i*4.26);    // twin steel posts 1 m inside the east eave; the first one is to be removed
@@ -414,13 +495,44 @@ function build(){
   p3grp=apartment3();p3grp.scale.z=LO/L;p3grp.position.set(P3.x0,0,P3.z0);scene.add(p3grp);
   // owner's house: two-storey L-shape with metal lean-to roofs, single-storey annex behind (positions approximate)
   const gh=new THREE.Group();scene.add(gh);const rl=mat(0xb7c0c7), band=mat(0x8d8f96), ann=mat(0x7d8088), dk=mat(0x3a3c41);
+  // lean-to roof: high edge on the road side, falling to the back
+  const leanZ=(x0,x1,z0,z1,yH,yL)=>{const len=Math.hypot(z1-z0,yH-yL),b=box(gh,0,x1-x0,0,0.12,0,len,rl);b.position.set((x0+x1)/2,(yH+yL)/2,(z0+z1)/2);b.rotation.x=Math.atan2(yH-yL,z1-z0);};
   HOUSE.forEach((h,i)=>{box(gh,h.x0,h.x1,0,6.2,h.z0,h.z1,C.white);box(gh,h.x0-0.03,h.x1+0.03,2.95,3.3,h.z0-0.03,h.z1+0.03,band);
-    prism(gh,[[h.x0-0.7,7.0-i*0.5],[h.x0-0.7,7.12-i*0.5],[h.x1+0.7,6.42-i*0.5],[h.x1+0.7,6.3-i*0.5]],h.z0-0.6,h.z1+0.6,rl);
-    [h.z0+1.5,h.z0+5.2].forEach(z=>{box(gh,h.x0-0.05,h.x0,0.5,2.6,z,z+2.4,C.glass);box(gh,h.x0-0.05,h.x0,3.9,5.5,z+0.3,z+2.1,C.glass);});
-    box(gh,h.x0+1.5,h.x0+4.5,3.9,5.5,h.z0-0.05,h.z0,C.glass);});
+    leanZ(h.x0-0.6,h.x1+0.6,h.z0-0.9,h.z1+0.6,7.15-i*0.5,6.25-i*0.5);
+    [h.z0+3,h.z0+7].forEach(z=>box(gh,h.x0-0.05,h.x0,3.9,5.5,z,z+1.6,C.glass));});
+  // front facade facing the public way: entrance door with canopy, windows on both floors
+  {const h=HOUSE[0],z=h.z0-0.05,dw=mat(0x5a3b28);
+    box(gh,35.4,36.6,0,2.25,z-0.02,h.z0,dw); box(gh,33.0,34.9,0.85,2.35,z,h.z0,C.glass); box(gh,37.1,39.3,0.85,2.35,z,h.z0,C.glass);
+    box(gh,33.0,35.2,3.8,5.5,z,h.z0,C.glass); box(gh,36.6,39.3,3.8,5.5,z,h.z0,C.glass);
+    box(gh,34.4,37.6,2.6,2.74,h.z0-1.6,h.z0,dk); box(gh,34.5,34.62,0,2.6,h.z0-1.55,h.z0-1.43,C.steel); box(gh,37.38,37.5,0,2.6,h.z0-1.55,h.z0-1.43,C.steel);
+    box(gh,34.4,37.6,0,0.12,h.z0-1.6,h.z0,C.conc);
+    const h2=HOUSE[1]; box(gh,41.0,44.8,0.85,2.35,h2.z0-0.05,h2.z0,C.glass); box(gh,41.0,44.8,3.8,5.5,h2.z0-0.05,h2.z0,C.glass);}
   box(gh,30.6,32,3.3,6.0,13,16.6,ann); box(gh,30.2,32.2,6.0,6.12,12.6,17,dk);
   const an=ANNEX; box(gh,an.x0,an.x1,0,2.8,an.z0,an.z1,ann); box(gh,an.x0-0.5,an.x1+0.5,2.8,2.95,an.z0-0.5,an.z1+0.5,dk);
   car(gh,31.2,21.5,C.car1,0);
+  // 1,000 L water tanks on concrete pads against the west fence
+  const tkM=mat(0x2f5f9e), tank=(x,z)=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(0.54,0.54,1.4,24),tkM);t.position.set(x,0.85,z);t.castShadow=true;scene.add(t);
+    const d=new THREE.Mesh(new THREE.SphereGeometry(0.54,20,10,0,Math.PI*2,0,Math.PI/2),tkM);d.scale.y=0.35;d.position.set(x,1.55,z);scene.add(d);cyl0(x,1.74,z,0.14,0.08,0xdfe3e6);};
+  const cyl0=(x,y,z,r,h,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),mat(c));m.position.set(x,y,z);scene.add(m);};
+  box(scene,0.1,2.55,0,0.15,44.95,47.4,C.conc); TANKS2.forEach(t=>tank(t[0],t[1]));
+  box(scene,0.1,1.4,0,0.15,15.1,16.4,C.conc); TANK1.forEach(t=>tank(t[0],t[1]));
+  // electricity poles along the public way
+  const poleM=mat(0xb9b8b2), blk=new THREE.LineBasicMaterial({color:0x222222}), plan=new THREE.LineDashedMaterial({color:0xe0702c,dashSize:0.6,gapSize:0.35}), planM=mat(0xe0702c);
+  const wire=(a,b,m,sag)=>{const pts=[];for(let i=0;i<=16;i++){const t=i/16;pts.push(new THREE.Vector3(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-(sag||0)*4*t*(1-t),a[2]+(b[2]-a[2])*t));}
+    const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),m);if(m.isLineDashedMaterial)l.computeLineDistances();scene.add(l);};
+  const meter=(x,y,z,m)=>{box(scene,x-0.2,x+0.2,y,y+0.5,z,z+0.18,m||mat(0x9aa1a8));box(scene,x-0.12,x+0.12,y+0.22,y+0.4,z+0.18,z+0.19,C.glass);};
+  POLES.forEach(P=>{const g=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.15,P.h,12),poleM);g.position.set(P.x,P.h/2,P.z);g.castShadow=true;scene.add(g);
+    box(scene,P.x-0.06,P.x+0.06,6.9,8.3,P.z-0.12,P.z-0.08,C.steel);[7.0,7.35,7.7,8.05].forEach(y=>box(scene,P.x-0.05,P.x+0.05,y,y+0.08,P.z-0.25,P.z-0.12,C.white));});
+  [6.98,7.33,7.68,8.03].forEach(y=>{const pts=[[-14,roadS(-14)-0.55]].concat(POLES.map(P=>[P.x,P.z-0.2])).concat([[60,roadS(60)-0.55]]);
+    for(let i=0;i<pts.length-1;i++)wire([pts[i][0],y,pts[i][1]],[pts[i+1][0],y,pts[i+1][1]],blk,0.35);});
+  {const P=POLES[0];meter(P.x-0.22,2.1,P.z+0.12);meter(P.x+0.22,2.1,P.z+0.12);                                   // two 3-phase meters: phase 1 and phase 2
+    wire([P.x,6.9,P.z],[P1.x0+1.2,5.6,P1.z0],blk,0.4);}
+  {const P=POLES[1];meter(P.x-0.22,2.1,P.z+0.12);                                                                    // owner's house meter (existing)
+    meter(P.x+0.22,2.1,P.z+0.12,planM);                                                                              // phase 3 3-phase meter (planned)
+    wire([P.x,6.9,P.z],[35,5.8,HOUSE[0].z0],blk,0.4); wire([P.x,6.9,P.z],[P3.x0+0.4,5.6,P3.z0],plan,0.5);
+    box(scene,P.x-1.1,P.x+1.1,11.25,11.37,P.z-0.06,P.z+0.06,planM);[-0.95,0,0.95].forEach(d=>cyl0(P.x+d,11.5,P.z,0.06,0.25,0xe7ecef));    // HV crossarm (planned)
+    box(scene,P.x-0.5,P.x+0.5,8.6,9.8,P.z+0.18,P.z+0.88,mat(0x8e9a93)); [-0.3,0,0.3].forEach(d=>cyl0(P.x+d,10.0,P.z+0.53,0.05,0.4,0x6d5a48)); // 160 kVA transformer (planned)
+    for(let i=0;i<5;i++)box(scene,P.x-0.55,P.x+0.55,8.75+i*0.22,8.8+i*0.22,P.z+0.88,P.z+0.98,mat(0x7f8b84));}
   // existing carport: 23.3 m eave to eave, six posts, nine cars
   const gc=new THREE.Group();scene.add(gc);const cp=CARPORT, cr=mat(0x8c5b4c);
   POSTS.forEach((z,i)=>{if(i)box(gc,POSTX-0.12,POSTX+0.12,0,3.0,z-0.08,z+0.08,C.steel);});
@@ -451,7 +563,7 @@ function build(){
   person(scene,17.6,22,C.shirt);person(scene,11.2,31.5,C.shirt2);
   // labels
   labels.p3=label('เฟส 3 ใหม่ 15 ห้อง',P3.x0+W/2,TOP+4.2,P3.z0+LO/2,true);
-  label('เฟส 2',6.85,TOP+4.2,46); label('เฟส 1',5.5,11.2,15.5); label('บ้านเจ้าของ',39,10.8,19.5); label('โรงจอดรถเดิม เหลือ 7 คัน',22.2,5.8,52); label('ที่จอดใหม่หลังโรงจอด 6 คัน',33,5.4,44.5); label('ห้องเก็บของ ถังน้ำ',33.6,5.2,31); label('ทางสาธารณะ',26,2.6,0.2); label('ที่จอดใหม่ริมน้ำ 9 คัน',8,4.6,64.5);
+  label('เฟส 2',6.85,TOP+4.2,46); labels.push(fpLabel('เสาไฟ 1 · มิเตอร์ 3 เฟส เฟส 1 และ 2',POLES[0].x,10.4,POLES[0].z,0.9,'room',scene),fpLabel('เสาไฟ 2 · หม้อแปลง 160 kVA และมิเตอร์เฟส 3 (แผน)',POLES[1].x,13.4,POLES[1].z,0.9,'acc',scene),fpLabel('เสาไฟ 3',POLES[2].x,10.4,POLES[2].z,0.9,'room',scene),fpLabel('ถังน้ำ 1,000 ล. × 4',1.3,3.4,46.2,0.75,'room',scene),fpLabel('ถังน้ำ 1,000 ล.',0.75,3.2,15.75,0.75,'room',scene)); label('เฟส 1',5.5,11.2,15.5); label('บ้านเจ้าของ',39,10.8,19.5); label('โรงจอดรถเดิม เหลือ 7 คัน',22.2,5.8,52); label('ที่จอดใหม่หลังโรงจอด 6 คัน',33,5.4,44.5); label('ห้องเก็บของ ถังน้ำ',33.6,5.2,31); label('ทางสาธารณะ',26,2.6,0.2); label('ที่จอดใหม่ริมน้ำ 9 คัน',8,4.6,64.5);
   resize();
 }
 function place(){const sp=Math.sin(cam.ph),p=new THREE.Vector3(cam.t.x+cam.r*sp*Math.sin(cam.th),cam.t.y+cam.r*Math.cos(cam.ph),cam.t.z+cam.r*sp*Math.cos(cam.th));
@@ -471,6 +583,8 @@ const VIEWS=[
   ['tri','ที่จอดรถหลังโรงจอด',[32.5,40,49],[32.5,0,42.5],46],
   ['trilow','ทางเข้าผ่านโรงจอดรถ',[14.5,2.1,40.6],[34,1.2,40],66],
   ['parkall','ที่จอดรถทั้งหมด',[13,112,41],[13,0,38],40],
+  ['power','เสาไฟและมิเตอร์',[-9,6.5,-10],[24,5,4],56],
+  ['house','บ้านเจ้าของ (หน้าบ้าน)',[37,4.5,-2],[38,3.5,18],58],
   ['top','มองจากด้านบน',[21,135,39.2],[21,0,39],36]];
 function setView(k){const v=VIEWS.find(x=>x[0]===k);setCam(v[2],v[3],v[4]);document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));}
 function resize(){const w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();needs=true;}
@@ -507,9 +621,12 @@ function drawSite(){
   s+=rect(P1,'f-ex')+rect(SHED,'old')+rect({x0:P2.x0,x1:P2.x1,z0:P2.z0,z1:P2.z0+LO},'f-ex')+HOUSE.map(q=>rect(q,'f-ex')).join('')+rect(ANNEX,'f-ex')+rect(CARPORT,'f-ex')+rect(OLD,'old');
   const a3={x0:P3.x0,x1:P3.x0+W,z0:z0,z1:z0+LO}; s+=rect(a3,'f-new');
   STALLS.forEach(q=>{s+=poly(q.c,'thin',f);});
+  TANKS2.concat(TANK1).forEach(t=>{const q=f(t[0],t[1]);s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${0.54*k}" class="f-ex"/>`;});
+  POLES.forEach(P=>{const q=f(P.x,P.z);s+=`<circle cx="${q[0]}" cy="${q[1]}" r="7" style="fill:${P.n===2?'var(--new)':'var(--ink)'}"/>`+T(q[0],q[1]-11,'เสา '+P.n,'t-s');});
   let p; s+=rect(STORE,'f-ex')+rect(WING,'cut')+TANKS.map(t=>{const q=f(t[0],t[1]);return `<circle cx="${q[0]}" cy="${q[1]}" r="${0.55*k}" class="f-ex"/>`;}).join('');
   const c=q=>f((q.x0+q.x1)/2,(q.z0+q.z1)/2);
   p=c(P1); s+=T(p[0],p[1],'เฟส 1','t-b');
+  p=f(2.8,44.2); s+=T(p[0],p[1],'ถังน้ำ 4','t-s t-mut','start'); p=f(1.7,13.9); s+=T(p[0],p[1],'ถังน้ำ','t-s t-mut','start');
   p=c(SHED); s+=T(p[0],p[1]-2,'มอเตอร์ไซค์','t-s t-mut')+T(p[0],p[1]+12,'เครื่องซักผ้า','t-s t-mut');
   p=f(6.85,P2.z0+LO/2); s+=T(p[0],p[1]-4,'เฟส 2','t-b')+T(p[0],p[1]+12,'15 ห้อง','t-s t-mut');
   p=c(a3); s+=T(p[0],p[1]-12,'เฟส 3','t-b t-new')+T(p[0],p[1]+4,'15 ห้อง','t-m t-new')+T(p[0],p[1]+20,'7.50 × 21.00','t-s t-new');
@@ -701,13 +818,13 @@ function woodTex(){return cvTex(512,(c,s)=>{const n=4,h=s/n;for(let i=0;i<n;i++)
 function fb(g,x0,x1,y0,y1,z0,z1,m,ns){const b=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1-x0),y1-y0,Math.abs(z1-z0)),m);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);b.castShadow=!ns;b.receiveShadow=true;g.add(b);return b;}
 function cyl(g,r,h,x,y,z,m,sx,sz){const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,28),m);c.position.set(x,y,z);c.scale.set(sx||1,1,sz||1);c.castShadow=true;c.receiveShadow=true;g.add(c);return c;}
 function put(o,v,u,dir,y){o.position.set(v,y||0,u);o.rotation.y=Math.atan2(dir[0],dir[1]);FP.gItems.add(o);return o;}
-function fpLabel(text,x,y,z,h,st){const c=document.createElement('canvas'),ctx=c.getContext('2d'),fs=56,font=`600 ${fs}px "Chakra Petch","Sarabun","Loma",sans-serif`;
+function fpLabel(text,x,y,z,h,st,sc){const c=document.createElement('canvas'),ctx=c.getContext('2d'),fs=56,font=`600 ${fs}px "Chakra Petch","Sarabun","Loma",sans-serif`;
   ctx.font=font;const tw=ctx.measureText(text).width;c.width=Math.ceil(tw+fs*1.2);c.height=Math.ceil(fs*1.6);ctx.font=font;
   const bg=st==='item'?'rgba(255,255,255,0.95)':st==='acc'?'#c8452c':'rgba(24,36,47,0.88)',r=c.height/2;
   ctx.fillStyle=bg;ctx.beginPath();ctx.moveTo(r,0);ctx.arcTo(c.width,0,c.width,c.height,r);ctx.arcTo(c.width,c.height,0,c.height,r);ctx.arcTo(0,c.height,0,0,r);ctx.arcTo(0,0,c.width,0,r);ctx.fill();
   if(st==='item'){ctx.strokeStyle='rgba(24,36,47,0.25)';ctx.lineWidth=3;ctx.stroke();}
   ctx.fillStyle=st==='item'?'#18242f':'#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,c.width/2,c.height/2+3);
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));sp.scale.set(h*c.width/c.height,h,1);sp.position.set(x,y,z);sp.renderOrder=10;FP.scene.add(sp);return sp;}
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));sp.scale.set(h*c.width/c.height,h,1);sp.position.set(x,y,z);sp.renderOrder=10;(sc||FP.scene).add(sp);return sp;}
 function fpFloor(v0,v1,u0,u1,y,m,room){const g=new THREE.PlaneGeometry(v1-v0,u1-u0),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*(v1-v0)/1.2,uv.getY(i)*(u1-u0)/1.2);
   g.rotateX(-Math.PI/2);const me=new THREE.Mesh(g,m);me.position.set((v0+v1)/2,y,(u0+u1)/2);me.receiveShadow=true;FP.scene.add(me);if(room){me.userData.room=room;FP.pick.push(me);}return me;}
 
@@ -953,8 +1070,121 @@ function drawElev(){
   document.getElementById('elev').innerHTML=s+'</svg>';
 }
 
+/* ---------- admin login + construction cost tracker ----------
+   Storage, picked at login: Claude artifact db (inside Claude) -> Google Sheet via Apps Script (GitHub site) -> this browser only (localStorage). */
+// ใส่ Web app URL ของ Apps Script (ลงท้ายด้วย /exec) ระหว่างเครื่องหมายคำพูด
+const SHEET_API='https://script.google.com/macros/s/AKfycbyTsmCMNzrBN6ZUq7EFJNgAqIDIHYAmno1PsxZLOwqJGkiRKtMloXF0tGITqSgbD8o/exec';
+const COST={items:[],admin:false,be:null,unsub:null,edit:null};
+const PW_SHA='41177165eddb7d6d754a4f8e6f9758cf06f052c1b2448bd9b5e5e292ce38ea74';   // placeholder, replaced at build time
+const STATUS={plan:'รอดำเนินการ',doing:'กำลังทำ',done:'ตรวจรับแล้ว รอจ่าย',paid:'จ่ายแล้ว'};
+const CATS=['ไฟฟ้าและหม้อแปลง','ประปาและถังน้ำ','เฟอร์นิเจอร์','เครื่องใช้ไฟฟ้า','ใบอนุญาตและค่าธรรมเนียม','ออกแบบและควบคุมงาน','ที่จอดรถและงานภายนอก','อื่น ๆ'];
+const LS_KEY='napadao_phase3_costs_v1';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht=n=>(+n||0).toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionDigits:2});
+const thDate=d=>{if(!d)return '';const t=new Date(d+'T00:00:00');return isNaN(t)?esc(d):t.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});};
+const ss={get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v);}catch(e){}}};
+async function sha256(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(e){return null;}}
+function costMsg(t,bad){const m=$('cost-msg');if(m){m.textContent=t||'';m.classList.toggle('err',!!bad);}}
+function timeout(ms,v){return new Promise(r=>setTimeout(()=>r(v),ms));}
+
+/* ---- backends ---- */
+async function pickBackend(){
+  if(window.claude&&typeof window.claude.use==='function'){const db=await Promise.race([window.claude.use('db'),timeout(15000,null)]);if(db)return {kind:'db',db,label:'บันทึกไว้ในหน้านี้บน Claude (เห็นเฉพาะเจ้าของ)'};}
+  if(/^https:\/\/script\.google\.com\/.+\/exec$/.test(SHEET_API)){let j=null;try{j=await Promise.race([api({action:'ping'}),timeout(15000,null)]);}catch(e){}
+    if(j&&j.napadao)return {kind:'api',label:'บันทึกลง Google Sheet'};
+    throw new Error('เชื่อมต่อ Google Sheet ไม่สำเร็จ ตรวจ Web app URL และการ Deploy ของ Apps Script');}
+  return {kind:'local',label:'บันทึกเฉพาะในเบราว์เซอร์เครื่องนี้ (ยังไม่ได้ใส่ Web app URL ของ Google Sheet)'};
+}
+async function api(body){const r=await fetch(SHEET_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({token:ss.get('np_token')},body))});   // text/plain: no CORS preflight for Apps Script
+  let j=null;try{j=await r.json();}catch(e){}if(!r.ok||!j||j.error)throw new Error(j&&j.error?j.error:'เชื่อมต่อ Google Sheet ไม่สำเร็จ ('+r.status+')');return j;}
+const BE={
+  async load(){const b=COST.be;
+    if(b.kind==='db'){if(COST.unsub)return;let done=false;const t=setTimeout(()=>{if(!done)costMsg('ยังโหลดข้อมูลไม่ได้ ลองรีเฟรชหน้าอีกครั้ง',1);},10000);
+      COST.unsub=b.db.collection('costs').onSnapshot(snap=>{done=true;clearTimeout(t);COST.items=snap.docs.map(d=>Object.assign({},d.data()));renderCosts();},err=>{done=true;clearTimeout(t);costMsg('โหลดข้อมูลไม่สำเร็จ: '+(err&&err.message||err),1);});return;}
+    if(b.kind==='api'){const j=await api({action:'list'});COST.items=j.items||[];renderCosts();return;}
+    let a=[];try{a=JSON.parse(localStorage.getItem(LS_KEY)||'[]');}catch(e){}COST.items=Array.isArray(a)?a:[];renderCosts();},
+  async save(it){const b=COST.be;
+    if(b.kind==='db'){await b.db.collection('costs').doc(it.id).set(it);return;}
+    if(b.kind==='api'){const j=await api({action:'save',item:it});COST.items=j.items||[];renderCosts();return;}
+    const i=COST.items.findIndex(x=>x.id===it.id);if(i<0)COST.items.push(it);else COST.items[i]=it;localStorage.setItem(LS_KEY,JSON.stringify(COST.items));renderCosts();},
+  async del(id){const b=COST.be;
+    if(b.kind==='db'){await b.db.collection('costs').doc(id).delete();return;}
+    if(b.kind==='api'){const j=await api({action:'delete',id});COST.items=j.items||[];renderCosts();return;}
+    COST.items=COST.items.filter(x=>x.id!==id);localStorage.setItem(LS_KEY,JSON.stringify(COST.items));renderCosts();}
+};
+
+/* ---- login ---- */
+function openModal(id){const m=$(id);m.hidden=false;const f=m.querySelector('input:not([type=hidden]),select,textarea');if(f)setTimeout(()=>f.focus(),30);}
+function closeModal(id){$(id).hidden=true;}
+async function doLogin(pw){
+  $('loginErr').textContent='';$('loginGo').disabled=true;$('loginGo').textContent='กำลังตรวจสอบ...';
+  try{COST.be=await pickBackend();
+    if(COST.be.kind==='api'){const j=await api({action:'login',password:pw});ss.set('np_token',j.token);}
+    else{const h=await sha256(pw);if(h!==PW_SHA)throw new Error('รหัสผ่านไม่ถูกต้อง');}
+    ss.set('np_admin',COST.be.kind);closeModal('loginModal');$('pw').value='';await enterAdmin();}
+  catch(e){$('loginErr').textContent=e.message||'เข้าสู่ระบบไม่สำเร็จ';}
+  finally{$('loginGo').disabled=false;$('loginGo').textContent='เข้าสู่ระบบ';}
+}
+async function enterAdmin(){COST.admin=true;$('costs').hidden=false;$('loginBtn').textContent='ออกจากระบบ';$('cost-store').textContent=COST.be.label;document.body.classList.add('is-admin');
+  costMsg('กำลังโหลดข้อมูล...');try{await BE.load();if(COST.be.kind!=='db')costMsg('');}catch(e){costMsg(e.message,1);if(/token|เข้าสู่ระบบ/.test(e.message))logout();}
+  if(location.hash!=='#costs')$('costs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+function logout(){COST.admin=false;if(COST.unsub){try{COST.unsub();}catch(e){}COST.unsub=null;}COST.items=[];ss.set('np_admin',null);ss.set('np_token',null);
+  $('costs').hidden=true;$('loginBtn').textContent='เข้าสู่ระบบผู้ดูแล';document.body.classList.remove('is-admin');}
+
+/* ---- render ---- */
+function renderCosts(){if(!$('costs'))return;costMsg('');
+  const C1=COST.items.filter(x=>x.kind==='contract').sort((a,b)=>(+a.no||0)-(+b.no||0)), C2=COST.items.filter(x=>x.kind!=='contract').sort((a,b)=>String(a.due||'9').localeCompare(String(b.due||'9'))||String(a.title).localeCompare(String(b.title)));
+  const sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0), est=sum(COST.items,'est'), paid=sum(COST.items,'paid'), pct=est?Math.min(100,paid/est*100):0;
+  const nPaid=C1.filter(x=>x.status==='paid').length;
+  $('cost-sum').innerHTML=`<div class="fact"><b>${baht(est)}</b><span>ประมาณการรวม (บาท)</span></div><div class="fact"><b>${baht(paid)}</b><span>จ่ายแล้ว (บาท)</span></div>
+    <div class="fact"><b>${baht(est-paid)}</b><span>คงเหลือตามประมาณการ (บาท)</span></div><div class="fact"><b>${nPaid} / ${C1.length}</b><span>งวดงานบ้านวิจิตรที่จ่ายแล้ว</span></div>
+    <div class="fact"><b>${pct.toFixed(1)}%</b><span>จ่ายแล้วเทียบประมาณการ</span></div>`;
+  $('cost-bar').style.width=pct.toFixed(1)+'%';$('cost-bar-wrap').setAttribute('aria-valuenow',pct.toFixed(0));
+  const pill=s=>`<span class="pill st-${esc(s||'plan')}">${esc(STATUS[s]||STATUS.plan)}</span>`;
+  const row=(x,cols)=>`<tr>${cols}<td>${pill(x.status)}</td><td class="act"><button type="button" class="v sm" data-edit="${esc(x.id)}" aria-label="แก้ไข ${esc(x.title)}">แก้ไข</button></td></tr>`;
+  const foot=(a,span)=>`<tfoot><tr><td colspan="${span}">รวม ${a.length} รายการ</td><td class="num">${baht(sum(a,'est'))}</td><td class="num">${baht(sum(a,'paid'))}</td><td colspan="4"></td></tr></tfoot>`;
+  $('tbl-contract').innerHTML=`<thead><tr><th>งวด</th><th>รายละเอียดงาน</th><th class="num">ประมาณการ</th><th class="num">จ่ายจริง</th><th>กำหนด</th><th>วันที่จ่าย</th><th>สถานะ</th><th></th></tr></thead><tbody>`+
+    (C1.length?C1.map(x=>row(x,`<td>${esc(x.no)}</td><td>${esc(x.title)}${x.note?`<div class="note">${esc(x.note)}</div>`:''}</td><td class="num">${baht(x.est)}</td><td class="num">${x.paid?baht(x.paid):'–'}</td><td>${thDate(x.due)}</td><td>${thDate(x.paidDate)}</td>`)).join(''):`<tr><td colspan="8" class="empty">ยังไม่มีงวดงาน กด "เพิ่มงวดงาน" เพื่อเริ่มบันทึก</td></tr>`)+'</tbody>'+(C1.length?foot(C1,2):'');
+  $('tbl-other').innerHTML=`<thead><tr><th>รายการ</th><th>หมวด</th><th class="num">ประมาณการ</th><th class="num">จ่ายจริง</th><th>กำหนด</th><th>วันที่จ่าย</th><th>สถานะ</th><th></th></tr></thead><tbody>`+
+    (C2.length?C2.map(x=>row(x,`<td>${esc(x.title)}${x.note?`<div class="note">${esc(x.note)}</div>`:''}</td><td>${esc(x.cat)}${x.payee?`<div class="note">${esc(x.payee)}</div>`:''}</td><td class="num">${baht(x.est)}</td><td class="num">${x.paid?baht(x.paid):'–'}</td><td>${thDate(x.due)}</td><td>${thDate(x.paidDate)}</td>`)).join(''):`<tr><td colspan="8" class="empty">ยังไม่มีรายจ่ายอื่น กด "เพิ่มรายจ่าย" เพื่อเริ่มบันทึก</td></tr>`)+'</tbody>'+(C2.length?foot(C2,2):'');
+  document.querySelectorAll('#costs [data-edit]').forEach(b=>b.addEventListener('click',()=>openItem(COST.items.find(x=>x.id===b.dataset.edit))));
+}
+function openItem(it,kind){const k=it?it.kind:kind, c=k==='contract';COST.edit=it||null;
+  $('itemTitle').textContent=(it?'แก้ไข':'เพิ่ม')+(c?'งวดงาน บ้านวิจิตร':'รายจ่ายอื่น');
+  $('f-kind').value=k;$('f-no-row').hidden=!c;$('f-cat-row').hidden=c;$('f-payee-row').hidden=c;$('f-payee').value=it&&it.payee||'';
+  $('f-no').value=it?it.no:(c?(Math.max(0,...COST.items.filter(x=>x.kind==='contract').map(x=>+x.no||0))+1):'');
+  $('f-title').value=it?it.title:'';$('f-cat').value=it&&it.cat?it.cat:CATS[CATS.length-1];$('f-est').value=it&&it.est?it.est:'';$('f-paid').value=it&&it.paid?it.paid:'';
+  $('f-due').value=it&&it.due||'';$('f-pdate').value=it&&it.paidDate||'';$('f-status').value=it&&it.status||'plan';$('f-note').value=it&&it.note||'';
+  $('f-del').hidden=!it;$('itemErr').textContent='';openModal('itemModal');}
+async function saveItem(e){e.preventDefault();const k=$('f-kind').value,title=$('f-title').value.trim(),est=parseFloat($('f-est').value||'0'),paid=parseFloat($('f-paid').value||'0');
+  if(!title){$('itemErr').textContent='กรุณาใส่รายละเอียดงานหรือชื่อรายการ';return;}
+  if(est<0||paid<0||isNaN(est)||isNaN(paid)){$('itemErr').textContent='จำนวนเงินต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป';return;}
+  const status=$('f-status').value;
+  const it={id:COST.edit?COST.edit.id:('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),kind:k,no:k==='contract'?+($('f-no').value||0):'',title,cat:k==='contract'?'':$('f-cat').value,payee:k==='contract'?'บ้านวิจิตร':$('f-payee').value.trim(),
+    est,paid,due:$('f-due').value,paidDate:$('f-pdate').value,status,note:$('f-note').value.trim(),updated:new Date().toISOString()};
+  $('f-save').disabled=true;try{await BE.save(it);closeModal('itemModal');costMsg('บันทึกแล้ว');}catch(err){$('itemErr').textContent='บันทึกไม่สำเร็จ: '+err.message;}finally{$('f-save').disabled=false;}}
+async function delItem(){if(!COST.edit)return;const b=$('f-del');if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='กดอีกครั้งเพื่อยืนยันการลบ';return;}
+  b.dataset.confirm='';b.textContent='ลบรายการนี้';try{await BE.del(COST.edit.id);closeModal('itemModal');costMsg('ลบแล้ว');}catch(err){$('itemErr').textContent='ลบไม่สำเร็จ: '+err.message;}}
+async function copyTsv(){const rows=[['ประเภท','งวด','รายการ','หมวด','ผู้รับเงิน','ประมาณการ','จ่ายจริง','กำหนด','วันที่จ่าย','สถานะ','หมายเหตุ']].concat(
+  COST.items.map(x=>[x.kind==='contract'?'งวดงาน บ้านวิจิตร':'รายจ่ายอื่น',x.no,x.title,x.cat,x.payee,x.est,x.paid,x.due,x.paidDate,STATUS[x.status]||'',x.note]));
+  const t=rows.map(r=>r.map(v=>String(v==null?'':v).replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(t);costMsg('คัดลอกแล้ว นำไปวางใน Excel หรือ Google Sheets ได้เลย');}catch(e){costMsg('คัดลอกอัตโนมัติไม่ได้ในเบราว์เซอร์นี้',1);}}
+function costInit(){if(!$('costs'))return;
+  const sel=$('f-status');sel.innerHTML=Object.keys(STATUS).map(k=>`<option value="${k}">${STATUS[k]}</option>`).join('');$('f-cat').innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+  $('loginBtn').addEventListener('click',()=>{if(COST.admin)logout();else openModal('loginModal');});
+  $('loginForm').addEventListener('submit',e=>{e.preventDefault();doLogin($('pw').value);});
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
+  document.querySelectorAll('.modal').forEach(m=>m.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal(m.id);}));
+  $('add-contract').addEventListener('click',()=>openItem(null,'contract'));$('add-other').addEventListener('click',()=>openItem(null,'other'));
+  $('itemForm').addEventListener('submit',saveItem);$('f-del').addEventListener('click',delItem);$('copy-tsv').addEventListener('click',copyTsv);
+  $('f-paid').addEventListener('change',()=>{const p=+$('f-paid').value,e=+$('f-est').value;if(e>0&&p>=e)$('f-status').value='paid';if(!$('f-pdate').value&&p>0)$('f-pdate').value=new Date().toISOString().slice(0,10);});
+  const was=ss.get('np_admin');if(was){(async()=>{COST.be=await pickBackend();if(COST.be.kind===was)enterAdmin();else logout();})();}
+}
+
 /* ---------- wire up ---------- */
 function init(){
+  costInit();
   const has=id=>!!document.getElementById(id);
   if(has('site')){drawSite();drawPark();drawPark2();drawPark3();drawElev();}
   drawPlan();
