@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>นภาดาวอพาร์ตเมนต์ เฟส 3 แบบ 15 ห้อง</title>
+<title>Napadao Phase 3 Project</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -64,6 +64,15 @@ button.v:focus-visible,input:focus-visible{outline:2px solid var(--accent);outli
 .sw.new{background:var(--new-fill);border-color:var(--new)} .sw.ex{background:var(--exist-fill)}
 .sw.cut{border:1.5px dashed var(--new);background:none} .sw.old{border:1.5px dashed var(--muted);background:none}
 .sw.lot{border:none;border-top:2px dashed var(--accent);height:0}
+/* phase 3 colour picker */
+.paint{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.paint h3{font-family:var(--display);font-weight:600;font-size:17px;margin:0}
+.sw-btn{display:inline-flex;align-items:center;gap:8px}.sw-btn .chips{display:inline-flex}.sw-btn i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25);margin-left:-4px}.sw-btn i:first-child{margin-left:0}
+.paint-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 16px}
+.paint-in label{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.paint-in input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--sheet);cursor:pointer;flex:none}
+.paint-in span{display:flex;flex-direction:column;line-height:1.3}.paint-in b{font-weight:400;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;font-family:ui-monospace,Consolas,monospace}
+#paint-sets button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 /* admin + cost tracker */
 .hdr{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 #costs{border-color:var(--accent)}
@@ -131,7 +140,7 @@ svg text{font-family:var(--body);fill:var(--ink)}
 <body>
 <div class="wrap">
 <header>
-  <div class="hdr"><h1>นภาดาวอพาร์ตเมนต์ เฟส 3 แบบ 15 ห้อง</h1><button class="v" type="button" id="loginBtn">เข้าสู่ระบบผู้ดูแล</button></div>
+  <div class="hdr"><h1>Napadao Phase 3 Project</h1><button class="v" type="button" id="loginBtn">เข้าสู่ระบบผู้ดูแล</button></div>
   <p class="sub">5 ห้อง × 3 ชั้น ตามแปลนชั้นที่ปรับใหม่ (ห้องกว้าง 3.50 ม. พร้อมเครื่องใช้ไฟฟ้า) หน้าอาคารหันไปทางทิศตะวันตกเข้าหาลานหน้าเฟส 1 วางบนที่ดินบ้านไม้เดิม พร้อมที่จอดรถแบบจอดตรง 90 องศา ข้างเฟส 1 ข้างเฟส 3 และริมน้ำข้างเฟส 2 แบบจำลองนี้ปรับตามระยะที่วัดจริงหน้างานแล้ว</p>
 </header>
 
@@ -191,6 +200,12 @@ svg text{font-family:var(--body);fill:var(--ink)}
   <div id="viewer"></div>
   <div class="ctrl">
     <label for="lbl"><input type="checkbox" id="lbl" checked> แสดงชื่ออาคาร</label>
+  </div>
+  <div class="paint" id="paint">
+    <div class="ct-head"><h3>ทดลองสีอาคารเฟส 3</h3><div class="btns"><button class="v" type="button" id="paint-view">ดูอาคารเฟส 3</button><button class="v" type="button" id="paint-reset">คืนค่าสีเดิม</button></div></div>
+    <div class="btns" id="paint-sets" role="group" aria-label="ชุดสีสำเร็จรูป"></div>
+    <div class="paint-in" id="paint-inputs"></div>
+    <p class="hint">กดชุดสี หรือคลิกช่องสีเพื่อเลือกเอง สีที่เลือกจะจำไว้ในเบราว์เซอร์นี้ รหัสสีใช้คุยกับช่างทาสีได้ แต่สีบนจอกับสีจริงอาจต่างกัน ควรเทียบกับแคตตาล็อกสีอีกครั้ง</p>
   </div>
 </section>
 
@@ -355,7 +370,7 @@ const HOUSE=[{x0:32,x1:40,z0:13,z1:24},{x0:38,x1:46,z0:16.5,z1:26}], ANNEX={x0:4
 const CARPORT={x0:19.2, x1:25.2, z0:37.03, z1:60.33};   // measured: eave 8.5 m from the front of phase 2, roof 6 m deep, 23.3 m eave to eave
 const POSTX=24.2, POSTS=[0,1,2,3,4,5].map(i=>38.03+i*4.26);    // twin steel posts 1 m inside the east eave; the first one is to be removed
 const WING={x0:24.2,x1:30.4,z0:42.3,z1:48.6};                  // proposed roof extension hung from the existing posts
-const STORE={x0:33.8,x1:38.8,z0:28.5,z1:34.5}, TANKS=[29.3,30.6,31.9,33.2].map(x=>[x,30.2]), PUMP={x0:29.6,x1:31.2,z0:31.4,z1:32.4};
+const STORE={x0:33.8,x1:38.8,z0:28.5,z1:34.5}, TANKS=[[29.6,29.55],[30.75,29.55],[29.6,30.7],[30.75,30.7]], PUMP={x0:31.7,x1:32.7,z0:29.5,z1:30.7};
 const OLD={x0:18.6, x1:27.6, z0:15.5, z1:27};
 const LOT=[[0,0],[7.47,1.05],[15.9,3.13],[16.2,34.6],[47.1,39.4],[33.5,49.6],[17.9,61.8],[0,67.7]];
 const LOT22=[[15.9,3.13],[29.9,4.86],[31.9,37.04],[16.2,34.6]];
@@ -494,11 +509,22 @@ function build(){
   // phase 3
   p3grp=apartment3();p3grp.scale.z=LO/L;p3grp.position.set(P3.x0,0,P3.z0);scene.add(p3grp);
   // owner's house: two-storey L-shape with metal lean-to roofs, single-storey annex behind (positions approximate)
-  const gh=new THREE.Group();scene.add(gh);const rl=mat(0xb7c0c7), band=mat(0x8d8f96), ann=mat(0x7d8088), dk=mat(0x3a3c41);
+  const gh=new THREE.Group();scene.add(gh);
+  const ribTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#2b2d31';x.fillRect(0,0,64,64);x.fillStyle='#45484e';x.fillRect(0,0,6,64);x.fillStyle='#1d1f22';x.fillRect(6,0,3,64);
+    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t;})();
+  const blackSheet=w=>{const t=ribTex.clone();t.needsUpdate=true;t.repeat.set(Math.max(1,w/0.25),1);return new THREE.MeshLambertMaterial({map:t});};
+  const rl=blackSheet(9), band=mat(0x8d8f96), ann=mat(0x7d8088), dk=blackSheet(9);
+  const pvTex=(()=>{const c=document.createElement('canvas');c.width=128;c.height=256;const x=c.getContext('2d');x.fillStyle='#c9ced3';x.fillRect(0,0,128,256);x.fillStyle='#1b2b4d';x.fillRect(4,4,120,248);
+    x.strokeStyle='rgba(170,190,220,0.35)';x.lineWidth=1.5;for(let i=1;i<6;i++){x.beginPath();x.moveTo(4+i*20,4);x.lineTo(4+i*20,252);x.stroke();}for(let j=1;j<10;j++){x.beginPath();x.moveTo(4,4+j*24.8);x.lineTo(124,4+j*24.8);x.stroke();}
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;})();
+  const pvM=[mat(0xc9ced3),mat(0xc9ced3),new THREE.MeshLambertMaterial({map:pvTex}),mat(0xc9ced3),mat(0xc9ced3),mat(0xc9ced3)];
   // lean-to roof: high edge on the road side, falling to the back
-  const leanZ=(x0,x1,z0,z1,yH,yL)=>{const len=Math.hypot(z1-z0,yH-yL),b=box(gh,0,x1-x0,0,0.12,0,len,rl);b.position.set((x0+x1)/2,(yH+yL)/2,(z0+z1)/2);b.rotation.x=Math.atan2(yH-yL,z1-z0);};
-  HOUSE.forEach((h,i)=>{box(gh,h.x0,h.x1,0,6.2,h.z0,h.z1,C.white);box(gh,h.x0-0.03,h.x1+0.03,2.95,3.3,h.z0-0.03,h.z1+0.03,band);
-    leanZ(h.x0-0.6,h.x1+0.6,h.z0-0.9,h.z1+0.6,7.15-i*0.5,6.25-i*0.5);
+  const leanZ=(x0,x1,z0,z1,yH,yL,m)=>{const len=Math.hypot(z1-z0,yH-yL),b=box(gh,0,x1-x0,0,0.12,0,len,m||blackSheet(x1-x0));b.position.set((x0+x1)/2,(yH+yL)/2,(z0+z1)/2);b.rotation.x=Math.atan2(yH-yL,z1-z0);return b;};
+  HOUSE.forEach((h,i)=>{box(gh,h.x0,h.x1,0,6.2-i*0.5,h.z0,h.z1,C.white);box(gh,h.x0-0.03,h.x1+0.03,2.95,3.3,h.z0-0.03,h.z1+0.03,band);
+    const rf=leanZ(h.x0-0.6,h.x1+0.6,h.z0-0.9,h.z1+0.6,7.15-i*0.5,6.25-i*0.5);
+    if(i===0)for(let r=0;r<2;r++)for(let c=0;c<6;c++){const px=(c-2.5)*1.17,pz=(r-0.5)*2.34+0.6;      // 12 solar panels 1.13 x 2.28 m, 2 rows of 6, facing south
+      const pv=new THREE.Mesh(new THREE.BoxGeometry(1.13,0.04,2.28),pvM);pv.position.set(px,0.16,pz);pv.castShadow=true;rf.add(pv);
+      [-0.8,0.8].forEach(d=>{const rail=new THREE.Mesh(new THREE.BoxGeometry(1.13,0.08,0.05),C.steel);rail.position.set(px,0.1,pz+d);rf.add(rail);});}
     [h.z0+3,h.z0+7].forEach(z=>box(gh,h.x0-0.05,h.x0,3.9,5.5,z,z+1.6,C.glass));});
   // front facade facing the public way: entrance door with canopy, windows on both floors
   {const h=HOUSE[0],z=h.z0-0.05,dw=mat(0x5a3b28);
@@ -542,8 +568,8 @@ function build(){
   const cc=[0xe9e9e9,0x33475c,0x7a2e2e,0xb9bec4,0x2f3a36,0xd8d2c2,0x8f1f24,0x4a5a6b].map(c=>mat(c));
   for(let i=0;i<7;i++) car(gc,21.7,42.4+(i+0.5)*(cp.z1-42.4)/7,cc[(i*5+2)%cc.length],Math.PI/2);
   // water tanks, pump and the 5 x 6 m store between the back of phase 3 and the small house (positions approximate)
-  TANKS.forEach(t=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,1.45,20),mat(0x2f5f9e));m.position.set(t[0],0.83,t[1]);m.castShadow=true;scene.add(m);});
-  box(scene,PUMP.x0,PUMP.x1,0,0.9,PUMP.z0,PUMP.z1,C.steel); box(scene,29.0,33.6,0,0.1,29.4,32.6,conc);
+  TANKS.forEach(t=>tank(t[0],t[1]));
+  box(scene,PUMP.x0,PUMP.x1,0,0.9,PUMP.z0,PUMP.z1,C.steel); box(scene,28.9,33.0,0,0.1,28.85,31.4,conc);
   box(scene,STORE.x0,STORE.x1,0,2.8,STORE.z0,STORE.z1,C.white); box(scene,STORE.x0-0.4,STORE.x1+0.4,2.8,2.95,STORE.z0-0.4,STORE.z1+0.4,C.roof); box(scene,STORE.x0+1.5,STORE.x0+3.3,0,2.2,STORE.z1,STORE.z1+0.04,C.door);
   // road-side fence of the old-house plot and the owner's plot (entrance stays open on the west)
   for(let x=17.2;x<46;x+=2.4){const x1=Math.min(x+2.4,46),za=roadS(x)+0.35,zb=roadS(x1)+0.35;const f=box(scene,0,Math.hypot(x1-x,zb-za),0,1.1,-0.06,0.06,C.fence);f.position.set((x+x1)/2,0.55,(za+zb)/2);f.rotation.y=-Math.atan2(zb-za,x1-x);}
@@ -585,6 +611,7 @@ const VIEWS=[
   ['parkall','ที่จอดรถทั้งหมด',[13,112,41],[13,0,38],40],
   ['power','เสาไฟและมิเตอร์',[-9,6.5,-10],[24,5,4],56],
   ['house','บ้านเจ้าของ (หน้าบ้าน)',[37,4.5,-2],[38,3.5,18],58],
+  ['paint','อาคารเฟส 3 (ทดลองสี)',[11.6,8.5,3.5],[23,4.5,27],58],
   ['top','มองจากด้านบน',[21,135,39.2],[21,0,39],36]];
 function setView(k){const v=VIEWS.find(x=>x[0]===k);setCam(v[2],v[3],v[4]);document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));}
 function resize(){const w=el.clientWidth,h=el.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();needs=true;}
@@ -773,28 +800,51 @@ function stair3(g,y0,m,bx,cut){const n=10,rise=1.5/n,run=0.27,B=bx||box;
   B(g,1.9+n*run,W-0.15,y0+1.32,y0+1.5,7.05,10.15,m);
   for(let i=0;i<n;i++){const top=y0+1.5+(i+1)*rise,v1=1.9+n*run-i*run;if(cut&&top>cut)break;B(g,v1-run,v1,top-0.18,top,7.05,8.55,m);}}
 /* phase 3 block for the site model, built from the same walls */
+const P3M={};
+const PAINT_KEYS=[['wall','ผนังหลัก'],['accent','ราวกันตกและแถบคาด'],['col','เสาหน้าอาคาร'],['stripe','แถบแนวตั้งผนังหัวท้าย'],['roof','หลังคา']];
+const PAINT_SETS=[['เหมือนเฟส 2',{wall:'#f1f1ec',accent:'#8fa6c2',col:'#6f87a5',stripe:'#a9afb6',roof:'#4b525b'}],
+  ['ครีม น้ำตาล',{wall:'#efe6d6',accent:'#9a6b4b',col:'#7a5238',stripe:'#c9b59a',roof:'#5a3e30'}],
+  ['เทา ส้ม',{wall:'#e4e5e6',accent:'#e07a3f',col:'#5c6166',stripe:'#9aa0a6',roof:'#3c4146'}],
+  ['ขาว เขียวเสจ',{wall:'#f4f4ef',accent:'#8fa892',col:'#5f7a64',stripe:'#c3cfc0',roof:'#44524a'}],
+  ['ขาว กรมท่า',{wall:'#f6f6f3',accent:'#2f4a6d',col:'#2a3b52',stripe:'#b9c2cc',roof:'#2b2f36'}],
+  ['ชมพูเทา เข้าชุดเฟส 1',{wall:'#e9e2e2',accent:'#c4677a',col:'#7d7f85',stripe:'#b9a2a7',roof:'#5d4340'}]];
+const PAINT_DEF=PAINT_SETS[0][1];
+function paintLoad(){try{const v=JSON.parse(localStorage.getItem('np_p3_paint')||'null');if(v&&typeof v==='object')return Object.assign({},PAINT_DEF,v);}catch(e){}return Object.assign({},PAINT_DEF);}
+function paintApply(c,quiet){PAINT_KEYS.forEach(([k])=>{if(P3M[k]&&/^#[0-9a-f]{6}$/i.test(c[k]))P3M[k].color.set(c[k]).convertSRGBToLinear();const inp=document.getElementById('pc-'+k);if(inp){inp.value=c[k];const o=document.getElementById('pv-'+k);if(o)o.textContent=c[k].toUpperCase();}});
+  document.querySelectorAll('#paint-sets button').forEach(b=>b.setAttribute('aria-pressed',PAINT_KEYS.every(([k])=>PAINT_SETS[+b.dataset.i][1][k]===c[k])));
+  if(!quiet){try{localStorage.setItem('np_p3_paint',JSON.stringify(c));}catch(e){}}needs=true;}
+function paintInit(){const box=document.getElementById('paint');if(!box)return;
+  document.getElementById('paint-sets').innerHTML=PAINT_SETS.map((p,i)=>`<button type="button" class="v sw-btn" data-i="${i}"><span class="chips">${PAINT_KEYS.slice(0,3).map(([k])=>`<i style="background:${p[1][k]}"></i>`).join('')}</span>${p[0]}</button>`).join('');
+  document.getElementById('paint-inputs').innerHTML=PAINT_KEYS.map(([k,t])=>`<label for="pc-${k}"><input type="color" id="pc-${k}"><span>${t}<b id="pv-${k}"></b></span></label>`).join('');
+  document.querySelectorAll('#paint-sets button').forEach(b=>b.addEventListener('click',()=>paintApply(Object.assign({},PAINT_SETS[+b.dataset.i][1]))));
+  PAINT_KEYS.forEach(([k])=>document.getElementById('pc-'+k).addEventListener('input',()=>{const c=paintLoad();PAINT_KEYS.forEach(([q])=>c[q]=document.getElementById('pc-'+q).value);paintApply(c);}));
+  document.getElementById('paint-view').addEventListener('click',()=>setView('paint'));
+  document.getElementById('paint-reset').addEventListener('click',()=>paintApply(Object.assign({},PAINT_DEF)));
+  paintApply(paintLoad(),true);}
 function apartment3(){
+  P3M.wall=mat(0xf1f1ec);P3M.accent=mat(0x8fa6c2);P3M.col=mat(0x6f87a5);P3M.stripe=mat(0xa9afb6);P3M.roof=mat(0x4b525b);P3M.door=mat(0xf6f5f1);
+  paintApply(paintLoad(),true);
   const g=new THREE.Group(), WLG=planWalls(true), WLU=planWalls(false);
   box(g,0,W,0,G,0,L,C.grey);
   box(g,-0.35,0,0,0.37,BAYS[1],BAYS[5],C.conc); box(g,-0.7,-0.35,0,0.19,BAYS[1],BAYS[5],C.conc);
   for(let f=0;f<NF;f++){const y0=G+f*FH;
     box(g,0,W,y0+WH,y0+FH,0,L,C.slab);
     (f===0?WLG:WLU).forEach(wl=>{if(wl.cls==='post')return;
-      const m=wl.cls==='par'&&wl.f===0?C.blue:C.white;
+      const m=wl.cls==='par'&&wl.f===0?P3M.accent:P3M.wall;
       wallPieces(wl).forEach(p=>{const b=wallBox(wl,p);box(g,b[0],b[1],y0+p.y0,y0+p.y1,b[2],b[3],m);});
-      wl.ops.forEach(o=>{if(o.k==='bdoor')return;const mm=o.k==='door'?(wl.cls==='store'?C.door:C.white):C.glass;
+      wl.ops.forEach(o=>{if(o.k==='bdoor')return;const mm=o.k==='door'?(wl.cls==='store'?C.door:P3M.door):C.glass;
         if(wl.ax==='u')box(g,wl.f-0.03,wl.f+0.03,y0+o.y0,y0+o.y1,o.a,o.b,mm);else box(g,o.a,o.b,y0+o.y0,y0+o.y1,wl.f-0.03,wl.f+0.03,mm);});});
     if(f<NF-1)stair3(g,y0,C.slab);
-    box(g,W,W+0.03,y0-0.3,y0+0.12,0,L,C.blue);
-    box(g,-0.04,0,y0-0.3,y0+0.12,0,3.5,C.blue); box(g,-0.04,0,y0-0.3,y0+0.12,17.2,L,C.blue);
-    if(f>0)box(g,-0.03,0.12,y0-0.32,y0,BAYS[1],BAYS[5],C.blue);
+    box(g,W,W+0.03,y0-0.3,y0+0.12,0,L,P3M.accent);
+    box(g,-0.04,0,y0-0.3,y0+0.12,0,3.5,P3M.accent); box(g,-0.04,0,y0-0.3,y0+0.12,17.2,L,P3M.accent);
+    if(f>0)box(g,-0.03,0.12,y0-0.32,y0,BAYS[1],BAYS[5],P3M.accent);
   }
-  for(let i=1;i<6;i++) box(g,0,0.25,0,TOP,BAYS[i]-0.125,BAYS[i]+0.125,C.col);
-  box(g,0,0.14,TOP,TOP+1.0,0,L,C.white); box(g,W-0.14,W,TOP,TOP+0.4,0,L,C.white); box(g,-0.04,0,TOP-0.3,TOP+0.12,BAYS[1],BAYS[5],C.blue);
+  for(let i=1;i<6;i++) box(g,0,0.25,0,TOP,BAYS[i]-0.125,BAYS[i]+0.125,P3M.col);
+  box(g,0,0.14,TOP,TOP+1.0,0,L,P3M.wall); box(g,W-0.14,W,TOP,TOP+0.4,0,L,P3M.wall); box(g,-0.04,0,TOP-0.3,TOP+0.12,BAYS[1],BAYS[5],P3M.accent);
   const fin=[[-0.3,0],[W,0],[W,TOP+0.75],[-0.3,TOP+1.5]];
-  prism(g,fin,0,0.15,C.white); prism(g,fin,L-0.15,L,C.white);
-  prism(g,[[-0.9,TOP+1.3],[-0.9,TOP+1.4],[W+0.7,TOP+0.62],[W+0.7,TOP+0.52]],0.15,L-0.15,C.roof);
-  [[-0.03,0],[L,L+0.03]].forEach(zz=>{[[1.1,3.6,TOP+1.0,C.blue],[2.5,G,6.6,C.grey2],[4.2,3.6,TOP+0.9,C.blue],[5.7,6.6,TOP+0.7,C.grey2]].forEach(q=>box(g,q[0],q[0]+0.38,q[1],q[2],zz[0],zz[1],q[3]));});
+  prism(g,fin,0,0.15,P3M.wall); prism(g,fin,L-0.15,L,P3M.wall);
+  prism(g,[[-0.9,TOP+1.3],[-0.9,TOP+1.4],[W+0.7,TOP+0.62],[W+0.7,TOP+0.52]],0.15,L-0.15,P3M.roof);
+  [[-0.03,0],[L,L+0.03]].forEach(zz=>{[[1.1,3.6,TOP+1.0,P3M.accent],[2.5,G,6.6,P3M.stripe],[4.2,3.6,TOP+0.9,P3M.accent],[5.7,6.6,TOP+0.7,P3M.stripe]].forEach(q=>box(g,q[0],q[0]+0.38,q[1],q[2],zz[0],zz[1],q[3]));});
   return g;
 }
 
@@ -1185,6 +1235,7 @@ function costInit(){if(!$('costs'))return;
 /* ---------- wire up ---------- */
 function init(){
   costInit();
+  paintInit();
   const has=id=>!!document.getElementById(id);
   if(has('site')){drawSite();drawPark();drawPark2();drawPark3();drawElev();}
   drawPlan();
