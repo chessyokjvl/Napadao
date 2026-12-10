@@ -533,13 +533,57 @@ function build(){
       const pv=new THREE.Mesh(new THREE.BoxGeometry(1.13,0.04,2.28),pvM);pv.position.set(px,0.16,pz);pv.castShadow=true;rf.add(pv);
       [-0.8,0.8].forEach(d=>{const rail=new THREE.Mesh(new THREE.BoxGeometry(1.13,0.08,0.05),C.steel);rail.position.set(px,0.1,pz+d);rf.add(rail);});}
     [h.z0+3,h.z0+7].forEach(z=>box(gh,h.x0-0.05,h.x0,3.9,5.5,z,z+1.6,C.glass));});
-  // front facade facing the public way: entrance door with canopy, windows on both floors
-  {const h=HOUSE[0],z=h.z0-0.05,dw=mat(0x5a3b28);
-    box(gh,35.4,36.6,0,2.25,z-0.02,h.z0,dw); box(gh,33.0,34.9,0.85,2.35,z,h.z0,C.glass); box(gh,37.1,39.3,0.85,2.35,z,h.z0,C.glass);
-    box(gh,33.0,35.2,3.8,5.5,z,h.z0,C.glass); box(gh,36.6,39.3,3.8,5.5,z,h.z0,C.glass);
-    box(gh,34.4,37.6,2.6,2.74,h.z0-1.6,h.z0,dk); box(gh,34.5,34.62,0,2.6,h.z0-1.55,h.z0-1.43,C.steel); box(gh,37.38,37.5,0,2.6,h.z0-1.55,h.z0-1.43,C.steel);
-    box(gh,34.4,37.6,0,0.12,h.z0-1.6,h.z0,C.conc);
-    const h2=HOUSE[1]; box(gh,41.0,44.8,0.85,2.35,h2.z0-0.05,h2.z0,C.glass); box(gh,41.0,44.8,3.8,5.5,h2.z0-0.05,h2.z0,C.glass);}
+  // front facade (from photos): block 1 projects toward the road, grey board cladding upstairs, stone-tile corner pillar, teak double door with steps;
+  // block 2 (white, set back) has a brown wood strip; the glass room sits in the inner corner of the L, the koi pond along block 1's east wall
+  {const h=HOUSE[0],h2=HOUSE[1],z=h.z0, grey=mat(0x6f747b), batt=mat(0x5b6067), stone=mat(0xb9a58c), teak=mat(0xb8662e), fr=mat(0x1f2124), gl=mat(0x51697d,{transparent:true,opacity:0.75}), wood=mat(0x8a4f2c), step=mat(0x55585d);
+    box(gh,h.x0-0.02,h.x1+0.02,3.3,6.2,z-0.06,z,grey); box(gh,h.x1,h.x1+0.06,3.3,6.2,z,h2.z0,grey);                       // upper floor cladding, north and east faces
+    for(let x=h.x0+0.3;x<h.x1-2.2;x+=0.45)box(gh,x,x+0.04,3.3,6.2,z-0.09,z-0.06,batt); for(let zz=z+2.3;zz<h2.z0;zz+=0.45)box(gh,h.x1+0.06,h.x1+0.09,3.3,6.2,zz,zz+0.04,batt);
+    box(gh,h.x0-0.02,h.x1+0.08,3.05,3.3,z-0.12,h2.z0,mat(0x55585d));                                                    // floor band
+    box(gh,h.x1-0.75,h.x1+0.12,0,3.05,z-0.12,z+0.75,stone); for(let y=0.18;y<3;y+=0.18)box(gh,h.x1-0.76,h.x1+0.13,y,y+0.015,z-0.13,z+0.76,mat(0x9c8a73));   // stone-tile corner pillar
+    box(gh,h.x1+0.06,h.x1+0.09,0,3.05,z+0.75,h2.z0-2.0,mat(0x5d6066));                                                // dark grey panel on block 1's east wall (pond side)
+    box(gh,37.7,39.15,0,2.45,z-0.05,z,teak); box(gh,38.42,38.44,0,2.45,z-0.07,z-0.05,mat(0x6b3a1a));                     // teak double door
+    box(gh,37.4,39.3,0,0.18,z-1.1,z,step); box(gh,37.4,39.3,0,0.36,z-0.6,z,step);                                       // two steps
+    box(gh,35.2,37.3,0.5,2.6,z-0.05,z,C.glass); box(gh,33.0,34.8,0.9,2.3,z-0.05,z,C.glass);                            // ground-floor glazing
+    box(gh,35.0,37.0,4.1,5.5,z-0.1,z-0.06,C.glass); [35.0,35.67,36.33,37.0].forEach(x=>box(gh,x-0.03,x+0.03,4.1,5.5,z-0.12,z-0.09,fr));
+    // upper corner glass room with balcony railing (north and east faces)
+    box(gh,37.6,h.x1-0.1,3.45,6.0,z-0.06,z-0.02,gl); box(gh,h.x1+0.06,h.x1+0.1,3.45,6.0,z+0.1,z+2.2,gl);
+    for(let x=37.6;x<=h.x1;x+=0.6)box(gh,x-0.03,x+0.03,3.45,6.0,z-0.08,z-0.02,fr); for(let zz=z+0.1;zz<=z+2.21;zz+=0.7)box(gh,h.x1+0.05,h.x1+0.12,3.45,6.0,zz-0.03,zz+0.03,fr);
+    box(gh,37.5,h.x1+0.45,3.3,3.42,z-0.45,z,mat(0x55585d)); box(gh,37.5,h.x1+0.45,4.35,4.42,z-0.45,z-0.4,fr);
+    for(let x=37.55;x<=h.x1+0.45;x+=0.14)box(gh,x,x+0.025,3.42,4.35,z-0.44,z-0.41,fr);
+    box(gh,h.x1,h.x1+0.45,3.3,3.42,z,z+2.3,mat(0x55585d)); box(gh,h.x1+0.4,h.x1+0.45,4.35,4.42,z,z+2.3,fr); for(let zz=z+0.05;zz<z+2.3;zz+=0.14)box(gh,h.x1+0.41,h.x1+0.44,3.42,4.35,zz,zz+0.025,fr);
+    // block 2: brown wood strip beside the glass room, windows
+    box(gh,h2.x0+2.0,h2.x0+3.2,0.2,6.0,h2.z0-0.06,h2.z0,wood); for(let y=0.35;y<6;y+=0.22)box(gh,h2.x0+2.0,h2.x0+3.2,y,y+0.02,h2.z0-0.08,h2.z0-0.06,mat(0x6e3c20));
+    box(gh,h2.x0+3.9,h2.x0+5.6,3.9,5.3,h2.z0-0.05,h2.z0,C.glass); box(gh,h2.x0+3.6,h2.x0+6.6,0.6,2.5,h2.z0-0.05,h2.z0,C.glass);
+    box(gh,h2.x0+3.6,h2.x1,2.95,3.3,h2.z0-0.06,h2.z0,mat(0x55585d)); box(gh,h2.x0+3.2,h2.x1,5.45,5.6,h2.z0-0.06,h2.z0,mat(0x55585d));
+    // glass room in the inner corner of the L (black aluminium frame, own small roof)
+    {const gx0=h.x1, gx1=h.x1+2.0, gz0=h2.z0-2.1, gz1=h2.z0;
+      box(gh,gx0,gx1,0,0.18,gz0,gz1,C.conc);
+      box(gh,gx0+0.05,gx1,0.18,2.85,gz0,gz0+0.04,gl); box(gh,gx1-0.04,gx1,0.18,2.85,gz0,gz1,gl);
+      [gx0+0.05,gx0+1.0,gx1-0.04].forEach(x=>box(gh,x-0.03,x+0.03,0.18,2.95,gz0-0.03,gz0+0.05,fr)); [gz0,gz0+1.05,gz1-0.05].forEach(zz=>box(gh,gx1-0.06,gx1+0.02,0.18,2.95,zz-0.03,zz+0.03,fr));
+      box(gh,gx0,gx1+0.02,2.25,2.31,gz0-0.03,gz0+0.05,fr); box(gh,gx1-0.06,gx1+0.02,2.25,2.31,gz0,gz1,fr);
+      box(gh,gx0,gx1+0.35,2.95,3.08,gz0-0.35,gz1,mat(0x3a2a22)); box(gh,gx0,gx1+0.35,2.85,2.95,gz0-0.37,gz0-0.33,wood);}
+    // owner's garden in front of block 2, east of the glass room (from the owner's sketch): filter-pond system against the wall (under the deck),
+    // koi pond with the rock waterfall in front of it, marble table and benches in front of the glass room, concrete walkway along block 1's east wall
+    {const rim=mat(0xb8b9b4), water=mat(0x14262a,{transparent:true,opacity:0.92}), rock=mat(0x9d998f), rock2=mat(0x7b776f), deck=mat(0x4a4744), wf=mat(0xbfe3ea,{transparent:true,opacity:0.8}), wall2=h2.z0;
+      box(gh,h.x1,h.x1+1.3,0,0.1,z-0.5,wall2-2.1,C.conc);                                                                       // concrete walkway beside block 1
+      // filter-pond system: concrete chambers against block 2, covered by the composite deck (one hatch shown open)
+      const fx0=h.x1+2.05, fx1=h.x1+5.8, fz0=wall2-1.15, fz1=wall2-0.02;
+      box(gh,fx0,fx1,0,0.5,fz0,fz1,rim); [0,1,2,3].forEach(k=>{const a=fx0+0.12+k*(fx1-fx0-0.24)/4, b=a+(fx1-fx0-0.24)/4-0.1; box(gh,a,b,0.4,0.505,fz0+0.12,fz1-0.12,k===1?mat(0x2b4f8a):water);});
+      box(gh,fx0,fx1,0.5,0.56,fz0,fz1,deck); for(let x=fx0+0.08;x<fx1;x+=0.16)box(gh,x,x+0.015,0.56,0.565,fz0,fz1,mat(0x34322f));
+      const hx=fx0+0.12+(fx1-fx0-0.24)/4; box(gh,hx,hx+(fx1-fx0-0.24)/4-0.1,0.5,0.57,fz0+0.12,fz1-0.12,mat(0x2b4f8a));                // open hatch: filter mats
+      // koi pond in front of the filter system, waterfall at the east end fed from the filters
+      const x0=h.x1+2.25, x1=h.x1+4.7, z1=fz0-0.2, z0=z1-1.35;
+      box(gh,x0-0.2,x1+0.2,0,0.5,z0-0.2,z0,rim); box(gh,x0-0.2,x1+0.2,0,0.5,z1,z1+0.2,rim); box(gh,x0-0.2,x0,0,0.5,z0,z1,rim); box(gh,x1,x1+0.2,0,0.5,z0,z1,rim);
+      box(gh,x0,x1,0.02,0.4,z0,z1,water);
+      [[x0+0.4,z0+0.4,0xf07a2a],[x0+0.9,z0+0.85,0xf3efe6],[x0+1.4,z0+0.35,0xe8a53a],[x0+0.7,z1-0.25,0xd94b2b],[x0+1.9,z0+0.7,0xf3efe6],[x0+1.2,z1-0.35,0xe8c45a]].forEach(([x,zz,c],i)=>{const f=new THREE.Mesh(new THREE.SphereGeometry(0.5,12,8),mat(c)); f.scale.set(0.42,0.06,0.13); f.position.set(x,0.39,zz); f.rotation.y=i*0.8; gh.add(f);});
+      [[x1+0.6,z0+0.1,0.45,rock],[x1+0.85,z0+0.75,0.45,rock2],[x1+0.55,z1+0.05,0.38,rock],[x1+1.05,z0+0.35,0.35,rock2],[x1+0.8,z0+0.45,0.3,rock,0.75],[x1+0.4,z0-0.35,0.3,rock]].forEach(([x,zz,r,m,y])=>{const k=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),m);k.position.set(x,(y||0)+r*0.65,zz);k.rotation.set(x,zz,0);k.castShadow=true;gh.add(k);});
+      [0,1,2].forEach(k=>{box(gh,x1-0.05+k*0.28,x1+0.28+k*0.28,0.42+k*0.22,0.5+k*0.22,z0+0.3,z0+1.0,rock2); box(gh,x1-0.08+k*0.28,x1-0.02+k*0.28,0.3+k*0.22,0.5+k*0.22,z0+0.35,z0+0.95,wf);});   // stepped cascade
+      [[h.x1+1.6,z0-1.3,1.0],[x1+1.6,z0-0.6,1.2],[x0+0.4,z0-0.9,0.8],[h2.x0+8.0,wall2-0.6,1.0],[h.x1+1.95,z0+0.4,0.6]].forEach(([x,zz,hh])=>{const b=new THREE.Mesh(new THREE.IcosahedronGeometry(hh*0.5,1),C.leaf2);b.position.set(x,hh*0.45,zz);b.scale.y=0.85;gh.add(b);});
+      // marble table with three curved benches, in front of the glass room
+      {const st=mat(0xd3cfc6), tx=h.x1+2.6, tz=z0-1.6; const t=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.08,24),st);t.position.set(tx,0.72,tz);gh.add(t);
+        const l=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.2,0.68,12),st);l.position.set(tx,0.34,tz);gh.add(l);
+        [0,2.1,4.2].forEach(a=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,0.07,20,1,false,a,1.05),st);b.position.set(tx,0.42,tz);gh.add(b);const c=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.85,0.4,20,1,true,a,1.05),st);c.position.set(tx,0.2,tz);gh.add(c);});}}
+    car(gh,36.4,10.6,C.car1,0);}
   box(gh,30.6,32,3.3,6.0,13,16.6,ann); box(gh,30.2,32.2,6.0,6.12,12.6,17,dk);
   const an=ANNEX; box(gh,an.x0,an.x1,0,2.8,an.z0,an.z1,ann); box(gh,an.x0-0.5,an.x1+0.5,2.8,2.95,an.z0-0.5,an.z1+0.5,dk);
   car(gh,31.2,21.5,C.car1,0);
@@ -613,7 +657,7 @@ function build(){
   person(scene,17.6,22,C.shirt);person(scene,11.2,31.5,C.shirt2);
   // labels
   labels.p3=label('เฟส 3 ใหม่ 15 ห้อง',P3.x0+W/2,TOP+4.2,P3.z0+LO/2,true);
-  label('เฟส 2',6.85,TOP+4.2,46); labels.push(fpLabel('เสาไฟ 1 · มิเตอร์ 3 เฟส เฟส 1 และ 2 · หม้อแปลง 160 kVA (แผน)',POLES[0].x,13.4,POLES[0].z,0.9,'acc',scene),fpLabel('เสาไฟ 2 · มิเตอร์บ้าน และมิเตอร์ 3 เฟส เฟส 3 (แผน)',POLES[1].x,10.4,POLES[1].z,0.9,'room',scene),fpLabel('ระบบน้ำบ้านเจ้าของ (แผน) · ถัง 1,000 ล. 2 ถัง กรอง ปั๊ม',31.5,3.4,9.2,0.7,'acc',scene),fpLabel('รั้วระแนง 1.5 ม.',27.6,2.3,20,0.6,'room',scene),fpLabel('ถังน้ำ 1,000 ล. × 4',1.3,3.4,46.2,0.75,'room',scene),fpLabel('ถังน้ำ 1,000 ล.',0.75,3.2,15.75,0.75,'room',scene)); label('เฟส 1',5.5,11.2,15.5); label('บ้านเจ้าของ',39,10.8,19.5); label('โรงจอดรถเดิม 9 คัน',22.2,5.8,52); label('ที่จอดใหม่หลังโรงจอด 6 คัน',33,5.4,44.5); label('ห้องเก็บของ ถังน้ำ',33.6,5.2,31); label('ทางสาธารณะ',26,2.6,0.2); label('ที่จอดใหม่ริมน้ำ 9 คัน',8,4.6,64.5);
+  label('เฟส 2',6.85,TOP+4.2,46); labels.push(fpLabel('เสาไฟ 1 · มิเตอร์ 3 เฟส เฟส 1 และ 2 · หม้อแปลง 160 kVA (แผน)',POLES[0].x,13.4,POLES[0].z,0.9,'acc',scene),fpLabel('เสาไฟ 2 · มิเตอร์บ้าน และมิเตอร์ 3 เฟส เฟส 3 (แผน)',POLES[1].x,10.4,POLES[1].z,0.9,'room',scene),fpLabel('ระบบน้ำบ้านเจ้าของ (แผน) · ถัง 1,000 ล. 2 ถัง กรอง ปั๊ม',31.5,3.4,9.2,0.7,'acc',scene),fpLabel('รั้วระแนง 1.5 ม.',27.6,2.3,20,0.6,'room',scene),fpLabel('บ่อปลาคาร์ฟ น้ำตก บ่อกรอง และห้องกระจก',43.4,3.4,14.6,0.6,'room',scene),fpLabel('ถังน้ำ 1,000 ล. × 4',1.3,3.4,46.2,0.75,'room',scene),fpLabel('ถังน้ำ 1,000 ล.',0.75,3.2,15.75,0.75,'room',scene)); label('เฟส 1',5.5,11.2,15.5); label('บ้านเจ้าของ',39,10.8,19.5); label('โรงจอดรถเดิม 9 คัน',22.2,5.8,52); label('ที่จอดใหม่หลังโรงจอด 6 คัน',33,5.4,44.5); label('ห้องเก็บของ ถังน้ำ',33.6,5.2,31); label('ทางสาธารณะ',26,2.6,0.2); label('ที่จอดใหม่ริมน้ำ 9 คัน',8,4.6,64.5);
   resize();
 }
 function place(){const sp=Math.sin(cam.ph),p=new THREE.Vector3(cam.t.x+cam.r*sp*Math.sin(cam.th),cam.t.y+cam.r*Math.cos(cam.ph),cam.t.z+cam.r*sp*Math.cos(cam.th));
@@ -670,6 +714,7 @@ function drawSite(){
   let a=f(-4,bankZ(-4)),b=f(25.5,bankZ(25.5)); s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="1.6"/>`;
   const rect=(q,c)=>poly([[q.x0,q.z0],[q.x1,q.z0],[q.x1,q.z1],[q.x0,q.z1]],c,f);
   s+=rect(P1,'f-ex')+rect(SHED,'old')+rect({x0:P2.x0,x1:P2.x1,z0:P2.z0,z1:P2.z0+LO},'f-ex')+HOUSE.map(q=>rect(q,'f-ex')).join('')+rect(ANNEX,'f-ex')+rect(CARPORT,'f-ex')+rect(OLD,'old');
+  s+=poly([[42.25,13.6],[44.7,13.6],[44.7,14.95],[42.25,14.95]],'f-water',f)+rect({x0:42.05,x1:45.8,z0:15.35,z1:16.48},'f-ex')+rect({x0:40,x1:42,z0:14.4,z1:16.5},'f-ex');
   const a3={x0:P3.x0,x1:P3.x0+W,z0:z0,z1:z0+LO}; s+=rect(a3,'f-new');
   STALLS.forEach(q=>{s+=poly(q.c,'thin',f);});
   TANKS2.concat(TANK1).forEach(t=>{const q=f(t[0],t[1]);s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${0.54*k}" class="f-ex"/>`;});
