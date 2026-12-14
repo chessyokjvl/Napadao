@@ -189,9 +189,9 @@ svg text{font-family:var(--body);fill:var(--ink)}
 <div class="facts">
   <div class="fact"><b>15 ห้อง</b><span>5 ห้อง × 3 ชั้น</span></div>
   <div class="fact"><b>7.50 × 21.00 ม.</b><span>ขนาดอาคารตามแปลนใหม่ (แนวเสา 20.70)</span></div>
-  <div class="fact"><b>32 คัน</b><span>ที่จอดรวมทั้งโครงการ (ใหม่ 23 + โรงจอดรถเดิม 9)</span></div>
+  <div class="fact"><b>33 คัน</b><span>ที่จอดรวมทั้งโครงการ (ใหม่ 24 + โรงจอดรถเดิม 9) และมอเตอร์ไซค์ 37 คัน</span></div>
   <div class="fact"><b id="f-set">8.00 / 7.00 ม.</b><span>ระยะจากทางสาธารณะ (มุมตะวันตก / ตะวันออก)</span></div>
-  <div class="fact"><b>23 คัน</b><span>ที่จอดใหม่ (ข้างเฟส 3 จอด 4 ข้างเฟส 1 จอด 4 ริมน้ำ 9 หลังโรงจอด 6)</span></div>
+  <div class="fact"><b>24 คัน</b><span>ที่จอดใหม่ (หน้าเฟส 3 จอด 1 หน้าเฟส 1 จอด 2 ริมน้ำ 10 หลังโรงจอด 11)</span></div>
 </div>
 
 <section class="sheet">
@@ -242,7 +242,9 @@ svg text{font-family:var(--body);fill:var(--ink)}
   <div class="tbl"><table>
     <tr><th>เสา</th><th>ตำแหน่ง</th><th>ปัจจุบัน</th><th>แผน</th></tr>
     <tr><td><b>เสา 1</b></td><td>ริมสุดหน้าเฟส 1</td><td>มิเตอร์ไฟ 3 เฟส ของอาคารเฟส 1 และเฟส 2</td><td>ขยายเขตแรงสูงมาลงหม้อแปลง 160 kVA ที่เสานี้</td></tr>
-    <tr><td><b>เสา 2</b></td><td>หน้าเฟส 3 ริมต้นแนวรั้วปูน</td><td>มิเตอร์ไฟบ้านเจ้าของ</td><td>ติดตั้งมิเตอร์ไฟ 3 เฟส สำหรับอาคารเฟส 3 รับไฟแรงต่ำจากหม้อแปลงที่เสา 1 แล้วเดินสายจากเสานี้เข้าอาคาร</td></tr>
+    <tr><td><b>เสา 2</b></td><td>หน้าเฟส 3 ริมต้นแนวรั้วปูน</td><td>มิเตอร์ไฟบ้านเจ้าของ</td><td>ติดตั้งมิเตอร์ไฟ 3 เฟส สำหรับอาคารเฟส 3 รับไฟแรงต่ำจากหม้อแปลงที่เสา 1 แล้วดึงสายจากเสานี้เข้ามุมอาคารเฟส 3 ด้านหลังที่ใกล้เสาที่สุด ยกขึ้นไปใต้หลังคาแล้วเดินไปเข้าตู้ MDB ที่ล็อคบันได สายเข้าบ้านเจ้าของดึงเข้าด้านข้างบ้านฝั่งที่ติดเฟส 3</td></tr>
+    <tr><td><b>เสาหลังเฟส 1</b></td><td>ระหว่างเฟส 1 กับเฟส 2 ชิดรั้วตะวันตก ใกล้เฟส 2 (ตรงร้านซักผ้า)</td><td>มีอยู่แล้ว ปักตอนสร้างเฟส 2 รับสายจากมิเตอร์ที่เสา 1 แล้วดึงเข้ามุมอาคารเฟส 2 ด้านหลังที่ใกล้เสาที่สุด ยกขึ้นไปใต้หลังคาแล้วเดินไปเข้าตู้ MDB ที่ล็อคบันได</td><td>-</td></tr>
+    <tr><td colspan="4">ทั้ง 3 อาคาร (เฟส 1 เฟส 2 เฟส 3) ใช้ไฟ 3 เฟส</td></tr>
   </table></div>
   <p class="hint">ตำแหน่งเสากะจากภาพที่แจ้ง ความสูงเสา ตำแหน่งหม้อแปลง และแนวสายเข้าอาคารในแบบจำลองเป็นภาพประกอบ ต้องให้การไฟฟ้าส่วนภูมิภาคสำรวจและออกแบบจริง สายเส้นประสีส้มคือแนวสายที่วางแผนไว้</p>
 </section>
@@ -257,26 +259,34 @@ svg text{font-family:var(--body);fill:var(--ink)}
   <div class="two">
     <div class="draw" id="park"></div>
     <div style="display:flex;flex-direction:column;gap:16px">
-      <h2 style="font-size:17px">ด้านเหนือ ข้างเฟส 1 และข้างเฟส 3</h2>
+      <h2 style="font-size:17px">ด้านเหนือ หน้าเฟส 1 และหน้าเฟส 3</h2>
       <table>
         <tr><th>ตำแหน่ง</th><th>จำนวน</th></tr>
-        <tr><td>ชิดผนังเฟส 3 ด้านถนน (ช่อง 1 ถึง 4)</td><td>4 คัน</td></tr>
-        <tr><td>ข้างเฟส 1 เปิดเข้าจากถนน (ช่อง 5 ถึง 8)</td><td>4 คัน</td></tr>
-        <tr><td>ริมน้ำ หันท้ายให้แนวเขตตะวันตก (ช่อง 9 ถึง 14)</td><td>6 คัน</td></tr>
-        <tr><td>ริมน้ำ ปลายถนนภายใน (ช่อง 15 ถึง 17)</td><td>3 คัน</td></tr>
-        <tr><td>หลังโรงจอดรถ แถวหันหัวเข้าริมน้ำ (ช่อง 18 ถึง 21)</td><td>4 คัน</td></tr>
-        <tr><td>หลังโรงจอดรถ ปลายทางวิ่ง (ช่อง 22 ถึง 23)</td><td>2 คัน</td></tr>
-        <tr><td><b>รวมที่จอดใหม่</b></td><td><b>23 คัน</b></td></tr>
-        <tr><td>โรงจอดรถเดิม (ไม่ต้องตัดเสา)</td><td>9 คัน</td></tr>
-        <tr><td><b>รวมทั้งโครงการ</b></td><td><b>32 คัน</b></td></tr>
+        <tr><td>หน้าเฟส 3 ขนานกับรั้วริมถนน (ช่อง 1)</td><td>1 คัน</td></tr>
+        <tr><td>ลานปูนหน้าเฟส 1 (ช่อง 2 ถึง 3)</td><td>2 คัน</td></tr>
+        <tr><td>ริมน้ำ หันท้ายให้แนวเขตตะวันตก (ช่อง 4 ถึง 5)</td><td>2 คัน</td></tr>
+        <tr><td>ริมน้ำ เรียงขั้นบันไดจากรั้ว (ช่อง 6 ถึง 8)</td><td>3 คัน</td></tr>
+        <tr><td>ริมน้ำ จอดเฉียงตั้งฉากกับลำน้ำ (ช่อง 9 ถึง 13)</td><td>5 คัน</td></tr>
+        <tr><td>หลังโรงจอดรถ แถวหันหัวเข้าริมน้ำ (ช่อง 14 ถึง 18)</td><td>5 คัน</td></tr>
+        <tr><td>หลังโรงจอดรถ แถวชิดรั้วบ้านเจ้าของ (ช่อง 19 ถึง 23)</td><td>5 คัน</td></tr>
+        <tr><td>หลังโรงจอดรถ ปลายทางวิ่ง (ช่อง 24)</td><td>1 คัน</td></tr>
+        <tr><td><b>รวมที่จอดใหม่</b></td><td><b>24 คัน</b></td></tr>
+        <tr><td>โรงจอดรถเดิม จอดเฉียงประมาณ 60 องศา</td><td>9 คัน</td></tr>
+        <tr><td><b>รวมทั้งโครงการ</b></td><td><b>33 คัน</b></td></tr>
+        <tr><td>มอเตอร์ไซค์ หน้าเฟส 3 (หันเข้าผนังอาคาร 8 หันเข้ารั้ว 5)</td><td>13 คัน</td></tr>
+        <tr><td>มอเตอร์ไซค์ ใต้หลังคาระหว่างเฟส 1 กับเฟส 2</td><td>24 คัน</td></tr>
       </table>
       <ul class="notes">
-        <li><b>ข้างเฟส 3 ด้านถนน:</b> ช่องจอด 4 ช่องเรียงชิดผนังด้านเหนือของเฟส 3 หัวรถชนอาคาร ท้ายรถเหลือลานถึงแนวรั้วเดิม 1.3 ถึง 2.5 ม. ตัดช่องริมตะวันตกออกแล้วเพื่อไม่ให้ขวางทางเข้าออกรวม รื้อรั้วริมถนนตั้งแต่ทางเข้าจนถึงก่อนเสาไฟต้นที่ 2 ประมาณ 1 ม. ต่อจากนั้นเป็นรั้วปูนที่รื้อไม่ได้</li>
-        <li><b>ข้างเฟส 1:</b> ลานคอนกรีตลึก 6.20 ม. พอสำหรับช่องจอด 5.00 ม. แต่ขอบถนนเฉียงเข้าหาอาคาร ช่องริมตะวันออกจะเหลือระยะเผื่อน้อยที่สุด ขาออกต้องถอยลงทางสาธารณะ</li>
+        <li><b>ไม่รื้อรั้วริมถนน:</b> รั้วเดิมหน้าเฟส 1 และหน้าแปลงเฟส 3 คงไว้ทั้งหมด รถทุกคันเข้าออกทางเข้าเดิมระหว่างเฟส 1 กับเฟส 3</li>
+        <li><b>หน้าเฟส 3:</b> จอดรถยนต์ 1 คัน ขนานกับรั้วริมถนน ด้านนอกสุดใกล้ทางเข้า ช่อง 5.00 × 2.40 ม. ถัดเข้าไปตามแนวรั้วเป็นที่จอดมอเตอร์ไซค์ 5 ช่องหันเข้ารั้ว และแถวที่หันหน้าเข้าผนังด้านเหนือของเฟส 3 อีก 8 ช่อง ช่องละ 0.90 × 2.00 ม. ตีเส้นสีขาว</li>
+        <li><b>ใต้หลังคาระหว่างเฟส 1 กับเฟส 2:</b> ร้านซักผ้าหยอดเหรียญ เครื่องซักผ้า 2 เครื่อง และเครื่องอบผ้า 1 เครื่อง วางเรียงหน้ากระดาน หันหลังให้เสาไฟ ด้านหลังมีฉากกั้น และตั้งตัวกรองน้ำท่อใหญ่ 2 ท่อ ที่เหลือเป็นที่จอดมอเตอร์ไซค์ 24 ช่อง ช่องละ 0.90 × 2.00 ม. ตีเส้นสีขาว แถวชิดเฟส 1 เว้นช่วงหลังไว้เป็นทางเดินขึ้นบันไดเฟส 1</li>
+        <li><b>มิเตอร์น้ำประปารายห้อง:</b> เฟส 1 มี 2 จุด จุดละ 4 ตัว อยู่ตรงแนวผนังระหว่างห้อง 1 กับ 2 และห้อง 3 กับ 4 ด้านหลังอาคาร (ห้องชั้นล่างและชั้นบนของ 2 ห้องนั้น) เฟส 2 และเฟส 3 มีอาคารละ 5 จุด จุดละ 3 ตัว ตั้งด้านหลังอาคารตรงแนวห้องแต่ละแนว สำหรับห้องในแนวนั้นทั้ง 3 ชั้น</li>
+        <li><b>หน้าเฟส 1:</b> ลานปูนจอดรถได้ 2 คัน เรียงข้างกัน ขนานกับถนน หน้ารถอยู่แนวเดียวกับขอบด้านหน้าของอาคารเฟส 1 ตั้งแต่ท้ายรถไปจนถึงรั้วตรงเสาหม้อแปลงเป็นพื้นหญ้าและต้นไม้</li>
+        <li><b>แปลนเฟส 1:</b> ห้องกว้าง 4 ม. ทุกห้อง ด้านหลังห้องมีห้องน้ำและระเบียงขนาด 2.0 × 1.5 ม. ชั้นล่างห้องหัวมุม 2 ห้องขนาด 4 × 7 ม. ประตูหันเข้าหากันข้ามทางเดิน ห้องกลางชั้นล่างและ 3 ห้องแรกของชั้นบน (นับจากบันได) ขนาด 4 × 5 ม. ประตูหันออกหน้าอาคาร หน้าต่างอยู่ฝั่งเดียวกันทุกห้อง มีทางเดินหน้าห้องกว้าง 2 ม. ห้องด้านในสุดชั้นบนขนาด 4 × 7 ม. ประตูหันหาทางเดินหน้าห้อง ใต้บันไดเป็นห้องเก็บของ ประตูอยู่ด้านข้างอาคารฝั่งที่จอดมอเตอร์ไซค์ ห้องเก็บของใต้บันไดกินพื้นที่ถึงแนวเสาหน้าสุด ทางเดินชั้นล่างช่องที่ติดห้องกระจกมีบันไดขึ้น 3 ขั้นยื่นออกมา มีไฟกิ่งที่เสาทั้งสองข้าง ช่องที่เหลือมีราวกันตก ชั้นบนมีไฟกิ่งใต้หลังคาที่มุมอาคารทั้ง 4 มุม ผนังชั้นสองด้านถนนเป็นผนังปูนสีชมพูเรียบ ไม่มีหน้าต่าง ติดป้ายอักษรโลหะสีเงิน 3 บรรทัด กลางอาคาร "นภาดาว" (เยื้องซ้ายเล็กน้อย) "อพาร์ตเมนต์" และบ้านเลขที่ "๘๕" ห้องหัวมุมชั้นล่างด้านถนนเป็นห้องกระจก (เดิมใช้เป็นสำนักงานเจ้าของหอ ตอนนี้ให้เช่าแล้ว) ประตูเข้าห้องฝั่งทางเดินเป็นกระจกบานสวิงคู่ ด้านหน้าอาคารเป็นบานเลื่อนสลับ 2 บานกับบานฟิกซ์ริมซ้ายขวา ด้านที่ติดที่จอดรถ 2 คันเป็นบานสวิงคู่ (ปิดไว้ ไม่ได้ใช้) ถัดเข้าไปเป็นหน้าต่างกระจกบานเลื่อน ด้านในมีผ้าม่านชุดใหญ่</li>
         <li><b>ทางเข้าบ้านเจ้าของ:</b> หลังสร้างเฟส 3 เสร็จ ใช้ประตูรั้วบานเลื่อนหน้าบ้านเป็นทางเข้า อยู่ระหว่างรั้วปูนสองช่วง ไม่ต้องผ่านลานจอดรถของอพาร์ตเมนต์</li>
         <li><b>ที่จอดโซนบ้านเจ้าของ (ไม่นับรวมกับหอพัก):</b> ประมาณ 5 คัน หน้าบ้าน 2 คันจอดขนานกับถนนเรียงข้างกัน คันหนึ่งชิดรั้วริมถนน อีกคันอยู่หน้าบ้าน ทั้งสองคันอยู่ฝั่งตะวันตกของประตูรั้วบานเลื่อน จึงไม่บังทางเข้าออกและประตูหน้าบ้าน ช่องว่างระหว่างบ้านกับลำน้ำจอด 3 คัน ถอยเข้าจอดให้ท้ายรถหันไปทางลำน้ำ ห่างรั้วริมถนน 3 ม. รั้วปูนริมถนนต่อยาวไปถึงริมน้ำ</li>
-        <li><b>ระบบน้ำบ้านเจ้าของ:</b> ถัง 1,000 ล. 2 ถัง ปั๊มน้ำ และชุดกรอง ตั้งหลังสุด ข้างอาคารชั้นเดียวด้านหลัง ฝั่งลำน้ำ</li>
-        <li><b>รั้วระแนงแบ่งโซน:</b> มีประตูให้เจ้าของบ้านเดินทะลุไปโซนหอพัก 2 จุด คือประตูหน้าข้างที่จอดรถข้างเฟส 3 และประตูหลังข้างถังน้ำของเฟส 3 รั้วสูง 1.5 ม. เริ่มจากปลายรั้วปูนข้างเสาไฟต้นที่ 2 ลงไปตามด้านหลังเฟส 3 อ้อมหลังถังน้ำและปั๊มของเฟส 3 ไปตามด้านข้างและด้านใต้ของห้องเก็บของ แล้วไปจบที่ริมลำน้ำ ถังน้ำและปั๊มของเฟส 3 อยู่ฝั่งหอพัก ส่วนห้องเก็บของอยู่ฝั่งบ้าน รั้วห่างผนังด้านหลังเฟส 3 ประมาณ 0.9 ม.</li>
+        <li><b>ระบบน้ำบ้านเจ้าของ:</b> ถัง 1,000 ล. 2 ถัง ปั๊มน้ำ และชุดกรอง ตั้งชิดอาคารชั้นเดียวของบ้าน (ตำแหน่งห้องเก็บของเดิม) ห้องเก็บของ 5 × 6 ม. (ยังไม่ได้สร้าง) ขยับมาทางเฟส 3 ให้ชุดถังน้ำอยู่ตรงกลางระหว่างอาคารชั้นเดียวกับห้องเก็บของ</li>
+        <li><b>รั้วระแนงแบ่งโซน:</b> สูง 1.5 ม. เริ่มจากปลายรั้วปูนข้างเสาไฟต้นที่ 2 ลงไปตามด้านหลังเฟส 3 ห่างผนังประมาณ 0.9 ม. โป่งออกเฉพาะตรงถังน้ำ 4 ถังของเฟส 3 ที่อยู่หลังล็อคบันได แล้วชิดอาคารต่อไปจนสุดขอบอาคารเฟส 3 ด้านใน จากนั้นอ้อมไปตามด้านข้างและด้านใต้ของห้องเก็บของ แล้วไปจบที่ริมลำน้ำ ประตูให้เจ้าของบ้านเดินทะลุไปโซนหอพักมี 2 จุด คือประตูหน้าข้างที่จอดหน้าเฟส 3 และประตูหลังข้างห้องเก็บของ เปิดออกไปยังช่องทางรถระหว่างเฟส 3 กับโรงจอดรถเดิม</li>
       </ul>
     </div>
   </div>
@@ -285,11 +295,12 @@ svg text{font-family:var(--body);fill:var(--ink)}
     <div style="display:flex;flex-direction:column;gap:16px">
       <h2 style="font-size:17px">ริมน้ำ ข้างเฟส 2</h2>
       <ul class="notes">
-        <li><b>ผังที่ได้มากที่สุดคือแบบผสม:</b> แถวหันท้ายให้แนวเขตตะวันตก 6 คัน บวกแถวจอดตรงจากปลายถนนภายใน 3 คัน รวม 9 คัน</li>
-        <li><b>ทำไมไม่จอดตั้งฉากกับผนังข้างอาคารทั้งแถว:</b> ได้เพียง 4 คันชิดผนัง กับอีก 2 คันฝั่งริมน้ำ รวม 6 คัน เพราะพื้นดินสอบเข้าทางตะวันออก</li>
-        <li><b>ทางวิ่ง:</b> ลงจากถนนภายใน เลี้ยวขวาหลังอาคาร แล้วเลี้ยวซ้ายเข้าทางวิ่งกว้าง 6.00 ม. ช่อง 9 ถึง 14 ถอยเข้าจอดเพื่อให้หันหน้าออก</li>
-        <li><b>ระยะเผื่อริมตลิ่ง:</b> ทุกช่องห่างขอบพื้นดินที่วัดได้อย่างน้อย 1 ม. ถ้าตลิ่งทรุดหรือขอบจริงไม่เป็นเส้นตรง ช่อง 14 และ 15 ถึง 17 จะได้รับผลก่อน</li>
-        <li><b>ที่ดินเกินโฉนด:</b> ช่อง 12 ถึง 14 ทั้งช่อง และท้ายช่อง 15 ถึง 17 อยู่นอกแนวเขตตามโฉนด ควรใช้เป็นลานจอดผิวกรวดที่รื้อได้ ไม่สร้างหลังคาหรือโครงสร้างถาวร และถามสำนักงานที่ดินก่อนลงทุน</li>
+        <li><b>ผังใหม่ได้ 10 คัน (เดิม 9):</b> แถวหันท้ายให้แนวเขตตะวันตก 2 คัน (ช่อง 4 ถึง 5) ช่อง 6 ถึง 8 จอดขนานกับรั้ว หัวรถหันไปทางลำน้ำ เรียงเป็นขั้นบันไดจากรั้วขึ้นไปทางตะวันออก ขั้นละ 1.56 ม. ตามแนวตลิ่ง และช่อง 9 ถึง 13 จอดเฉียงตั้งฉากกับลำน้ำ ทุกช่องปิดด้านริมน้ำ หน้ารถห่างขอบพื้นดินที่วัดได้ประมาณ 1 ม.</li>
+        <li><b>ที่กลับรถ:</b> ตัดช่องชิดรั้วช่องที่ 3 เดิมออก หน้าช่อง 6 และ 7 จึงมีที่ว่างประมาณ 7.2 ม. และ 5.6 ม. เข้าออกได้สะดวกขึ้น</li>
+        <li><b>ทางวิ่ง:</b> ลงจากถนนภายใน แล้ววิ่งเฉียงลงไปทางตะวันตกเฉียงใต้ขนานกับแถวจอดเฉียง ช่อง 9 ถึง 13 เลี้ยวเข้าจากทางวิ่งได้ไม่ต้องหักมาก ช่อง 4 ถึง 5 ถอยเข้าจอดเพื่อให้หันหน้าออก</li>
+        <li><b>ระยะห่างโรงจอดรถเดิม:</b> แถวจอดเฉียงขยับไปทางตะวันตก 3 ม. ช่อง 13 ไม่ล้ำเข้าใต้โรงจอดรถเดิมแล้ว มุมช่องห่างมุมชายคาประมาณ 0.6 ม.</li>
+        <li><b>ระยะเผื่อริมตลิ่ง:</b> ถ้าตลิ่งทรุดหรือขอบจริงไม่เป็นเส้นตรง ช่อง 12 และ 13 ที่ปลายแถวฝั่งตะวันออกจะได้รับผลก่อน</li>
+        <li><b>ที่ดินเกินโฉนด:</b> ช่อง 6 ถึง 13 เกือบทั้งหมดอยู่นอกแนวเขตตามโฉนด ควรใช้เป็นลานจอดผิวกรวดที่รื้อได้ ไม่สร้างหลังคาหรือโครงสร้างถาวร และถามสำนักงานที่ดินก่อนลงทุน</li>
       </ul>
     </div>
   </div>
@@ -299,8 +310,8 @@ svg text{font-family:var(--body);fill:var(--ink)}
       <h2 style="font-size:17px">พื้นที่สามเหลี่ยมหลังโรงจอดรถ</h2>
       <ul class="notes">
         <li><b>ทางเข้า:</b> เมื่อขยับเฟส 3 ขึ้นไปทางถนน จะเกิดช่องว่าง 4.50 ม. ระหว่างปลายเฟส 3 กับชายคาโรงจอดรถ ใช้เป็นทางรถเข้าพื้นที่หลังโรงจอดได้โดยไม่ต้องตัดเสา โรงจอดรถเดิมยังจอดได้ 9 คัน</li>
-        <li><b>ผัง:</b> ทางวิ่งกว้าง 6.00 ม. ต่อจากช่องเปิดไปทางตะวันออก มีแถวหันหัวเข้าริมน้ำ 4 คัน และ 2 คันที่ปลายทางวิ่ง รวม 6 คัน</li>
-        <li><b>หลังคาต่อใหม่:</b> ปีกหลังคาที่ต่อจากเสาเดิมสองต้นจะคลุมช่อง 18 และ 19 ถ้าต้องการให้จอดใต้ปีกใหม่แบบหันชนกับแถวเดิม จะได้ใต้หลังคา 3 คัน แต่รวมทั้งพื้นที่เหลือ 5 คัน</li>
+        <li><b>ผังใหม่ได้ 11 คัน (เดิม 6):</b> ทางวิ่งกว้าง 6.00 ม. ต่อจากช่องเปิดไปทางตะวันออก ด้านเหนือเป็นแถวจอดหัวชนรั้วบ้านเจ้าของ 5 คัน ด้านใต้เป็นแถวหันหัวไปทางลำน้ำ 5 คัน (ขยับลงไปทางริมน้ำ 3.8 ม.) และ 1 คันที่ปลายทางวิ่ง แถวด้านใต้ช่อง 16 ถึง 18 เลยแนวเขตตามโฉนดออกไปบางส่วน แต่ยังห่างลำน้ำมากกว่า 2 ม.</li>
+        <li><b>หลังคาต่อใหม่:</b> ขยับปีกหลังคาที่ต่อจากเสาเดิมลงไปตามแถวด้านใต้ คลุมช่อง 14 และ 15</li>
         <li><b>ทางกว้าง 4.50 ม.:</b> รถวิ่งได้ทีละคัน ควรห้ามจอดตลอดแนวช่องนี้</li>
         <li><b>ยังไม่ได้วัด:</b> ผังนี้ใช้แนวเขตตามโฉนดเป็นขอบ ถ้าพื้นดินจริงยื่นเลยโฉนดเหมือนด้านใต้ จะเพิ่มช่องได้อีก ส่วนตำแหน่งถังน้ำ ปั๊ม และห้องเก็บของ วางตามที่แจ้งโดยประมาณ</li>
       </ul>
@@ -322,7 +333,7 @@ svg text{font-family:var(--body);fill:var(--ink)}
   <div class="sheet-head" style="margin-top:8px"><h2 id="plan-title">แปลนพื้น ชั้น 2 และ 3</h2><small>ตัดที่ความสูง 1.20 ม. ทิศเหนืออยู่ด้านซ้าย ทางเดินอยู่ด้านล่าง</small></div>
   <div class="draw" id="plan"></div>
   <ol class="fp-legend">
-    <li>เตียง 6 ฟุต</li><li>ตู้เสื้อผ้า</li><li>ตู้เย็น</li><li>แอร์ 9,000 BTU เหนือประตูบานเลื่อน</li><li>คอยล์ร้อนแขวนผนังสูงที่ระเบียง</li>
+    <li>เตียง 6 ฟุต</li><li>ตู้เสื้อผ้า</li><li>ตู้เย็น</li><li>แอร์ 9,000 BTU เหนือประตูบานเลื่อน</li><li>คอยล์ร้อนแขวนผนังสูงฝั่งประตูกระจกที่ระเบียง หันข้างเป่าไปทางผนังห้องน้ำ</li>
     <li>อ่างล้างหน้า</li><li>ชักโครก</li><li>โซนเปียก เครื่องทำน้ำอุ่น ช่องท่อ 0.20 ม.</li><li>ประตูบานเลื่อนกระจก 1.40 × 2.00 ม.</li>
   </ol>
   <p class="hint">หมายเลขแสดงเฉพาะในห้อง 2 ห้องอื่นวางเครื่องใช้แบบเดียวกัน เส้นประสีฟ้าคือของที่อยู่สูงกว่าระดับตัด (แอร์ คอยล์ร้อน หน้าต่างบานเกล็ดห้องน้ำ)</p>
@@ -365,13 +376,22 @@ const P3={x0:19.22, z0:11.535};            // moved north: 8.00 m (west/front co
 const P2={x0:3.0, x1:10.7, z0:35.7};      // measured chain from the road: 6.2 + 17.5 + 11.2
 const P1={x0:1.4, x1:10.3, z0:7.0, z1:24.5};
 const SHED={x0:1.0, x1:8.6, z0:24.7, z1:35.5};
-const TANKS2=[[0.75,45.6],[1.9,45.6],[0.75,46.75],[1.9,46.75]], TANK1=[[0.75,15.75]];   // 1,000 L tanks against the west fence: 2 x 2 behind phase 2, one behind phase 1
+const NPOLE={x:0.6,z:32.3,h:9};   // existing pole (put up with phase 2) between phase 1 and phase 2, nearer phase 2, beside the west fence
+const MDB3=[P3.x0+W,P3.z0+10.3], MDB2=[P2.x1-W,P2.z0+LO-8.6*LO/L];   // main distribution boards at the stair bays, on the back walls
+const CORNER3=[P3.x0+W,P3.z0], CORNER2=[P2.x1-W,P2.z0];   // rear corners nearest the poles: the 3-phase service enters here and rises under the roof to the MDB
+const RC=[1.75,5.25,11.95,15.45,18.95];   // room-column centres along a phase 2/3 block (local u)
+const WMETERS3=RC.map(u=>[P3.x0+W,P3.z0+u*LO/L]), WMETERS2=RC.map(u=>[P2.x1-W,P2.z0+LO-u*LO/L]), WMETERS1=[[P1.x0,P1.z0+4],[P1.x0,P1.z0+12]];   // at the back of the rooms   // room water meters: 5 points x 3 (phases 2, 3), 2 points x 4 (phase 1)
+const LAUNDRY=[{z0:31.0,z1:31.72,h:1.05,t:'w'},{z0:31.82,z1:32.54,h:1.05,t:'w'},{z0:32.64,z1:33.42,h:1.85,t:'d'}], LX=[1.4,2.18];   // coin laundry in a row, backs to the new pole, facing east
+const LSCREEN={x0:1.22,x1:1.3,z0:30.8,z1:33.7}, LFILT=[[0.86,31.05],[0.86,33.45]];   // screen behind the machines, 2 big water filters behind it
+const SHED_MOTO=[].concat([0,1,2,3].map(i=>({x0:4.8+i*0.9,z0:24.75,z1:26.75,o:'s'})),[0,1,2,3,4,5,6,7].map(i=>({x0:1.2+i*0.9,z0:28.15,z1:30.15,o:'n'})),[0,1,2,3,4,5].map(i=>({x0:3.0+i*0.9,z0:30.15,z1:32.15,o:'s'})),[0,1,2,3,4,5].map(i=>({x0:3.0+i*0.9,z0:33.55,z1:35.55,o:'n'}))).map(m=>Object.assign(m,{x1:m.x0+0.9}));   // 24 motorcycle stalls under the shed roof
+const TANKS2=[[0.75,45.6],[1.9,45.6],[0.75,46.75],[1.9,46.75]], TANK1=[[0.75,15.2],[0.75,16.35]];   // 1,000 L tanks against the west fence: 2 x 2 behind phase 2, two behind phase 1
 const POLES=[{n:1,x:-0.3,h:12},{n:2,x:28.6,h:9}].map(p=>Object.assign(p,{z:roadS(p.x)-0.35}));
 const HOUSE=[{x0:32,x1:40,z0:13,z1:24},{x0:38,x1:46,z0:16.5,z1:26}], ANNEX={x0:40,x1:48,z0:26.5,z1:35};
 const CARPORT={x0:19.2, x1:25.2, z0:37.03, z1:60.33};   // measured: eave 8.5 m from the front of phase 2, roof 6 m deep, 23.3 m eave to eave
+const CP_D=[0.866,0.5], CP_Z=[0,1,2,3,4,5,6,7,8].map(i=>38.63+2.51*i), CP_X=21.75;   // old carport: 9 cars angled about 60 degrees to the aisle, facing south-east
 const POSTX=24.2, POSTS=[0,1,2,3,4,5].map(i=>38.03+i*4.26);    // twin steel posts 1 m inside the east eave; all six kept
-const WING={x0:24.2,x1:30.4,z0:42.3,z1:48.6};                  // proposed roof extension hung from the existing posts
-const STORE={x0:33.8,x1:38.8,z0:28.5,z1:34.5}, TANKS=[[29.6,29.55],[30.75,29.55],[29.6,30.7],[30.75,30.7]], PUMP={x0:31.7,x1:32.7,z0:29.5,z1:30.7};
+const WING={x0:24.2,x1:30.4,z0:46.4,z1:52.4};                  // proposed roof extension hung from the existing posts
+const STORE={x0:32.0,x1:37.0,z0:28.5,z1:34.5}, TANKS=[[27.35,19.56],[28.5,19.56],[27.35,20.71],[28.5,20.71]], PUMP={x0:27.0,x1:28.0,z0:21.35,z1:22.05};   // storeroom (planned, not built yet) moved toward phase 3; phase 3 tanks 2 x 2 behind the stair bay like phase 2
 const OLD={x0:18.6, x1:27.6, z0:15.5, z1:27};
 const LOT=[[0,0],[7.47,1.05],[15.9,3.13],[16.2,34.6],[47.1,39.4],[33.5,49.6],[17.9,61.8],[0,67.7]];
 const LOT22=[[15.9,3.13],[29.9,4.86],[31.9,37.04],[16.2,34.6]];
@@ -384,23 +404,29 @@ const fmt=n=>n.toFixed(2);
 function stalls90(o,e,n,count){const out=[],P=(a,t)=>[o[0]+e[0]*a+n[0]*t,o[1]+e[1]*a+n[1]*t];
   for(let k=0;k<count;k++){const a=k*2.4;out.push({c:[P(a,5),P(a+2.4,5),P(a+2.4,0),P(a,0)],d:[-n[0],-n[1]]});}return out;}
 const southNose=r=>({c:[[r[0]+2.4,r[1]],[r[0],r[1]],[r[0],r[1]+5],[r[0]+2.4,r[1]+5]],d:[0,1]});
-const WALL_X0=27.6, GATE=[34.0,40.4], WALL_X1=52.7;   // concrete wall kept from 1 m west of pole 2; sliding gate in front of the owner's house
-const ROW3=stalls90([17.8,P3.z0-0.3],[1,0],[0,-1],4);   // 1-4: noses against the north end wall of phase 3, open toward the public way; the westmost stall was dropped to keep the entrance clear
-const OWN_DOORS=[{seg:0,a:11.7,b:12.7},{seg:1,a:27.75,b:28.75}];   // owner's doors through the slatted fence: front (by the phase 3 stalls) and back (by the phase 3 tanks)
-const OWN_FENCE=[[27.6,roadS(27.6)+0.35],[27.6,28.7],[33.3,28.7],[33.3,35.6],[51.2,35.6]];   // 1.5 m slatted fence: owner's house zone vs apartment zone
-const WMETER=[29.6,roadS(29.6)+0.05];   // owner's water meter, just past pole 2
 const RU=[0.9917,0.1288], RW=[-0.1288,0.9917], wallPt=(x,off)=>[x+RW[0]*off,roadS(x)+0.35+RW[1]*off];
+const WALL_X0=27.6, GATE=[34.0,40.4], WALL_X1=52.7;   // concrete wall kept from 1 m west of pole 2; sliding gate in front of the owner's house
+const ROW3=stalls90(wallPt(17.4,0.4),RW,RU,1);   // 1: parallel to the kept road fence, in front of phase 3 (outermost only)
+const MOTO2=[0,1,2,3,4].map(i=>{const P=wallPt(22.75,0.3), a=[P[0]+RU[0]*0.9*i,P[1]+RU[1]*0.9*i], b=[a[0]+RU[0]*0.9,a[1]+RU[1]*0.9]; return {c:[a,b,[b[0]+RW[0]*2,b[1]+RW[1]*2],[a[0]+RW[0]*2,a[1]+RW[1]*2]]};});   // motorcycle stalls facing the road fence, where the inner car stall was
+const MOTO=[0,1,2,3,4,5,6,7].map(i=>({x0:19.35+i*0.9,x1:20.25+i*0.9,z0:P3.z0-2.0,z1:P3.z0-0.05}));   // motorcycle stalls facing the north end wall of phase 3
+const OWN_DOORS=[{seg:0,a:11.7,b:12.7},{seg:6,a:33.6,b:34.6}];   // front door by the phase 3 parking; back door beside the storeroom, opening onto the gap between phase 3 and the old carport   // owner's doors through the slatted fence: front (by the phase 3 stalls) and back (by the phase 3 tanks)
+const OWN_FENCE=[[27.6,roadS(27.6)+0.35],[27.6,18.6],[29.5,18.6],[29.5,22.45],[27.6,22.45],[27.6,32.6],[31.6,32.6],[31.6,35.6],[51.2,35.6]];   // hugs phase 3, bulges only round its tanks, runs to the south end of phase 3   // 1.5 m slatted fence: owner's house zone vs apartment zone
+const WMETER=[29.6,roadS(29.6)+0.05];   // owner's water meter, just past pole 2
 const OWN_STALLS=stalls90(wallPt(28.8,0.5),RW,RU,1).concat(stalls90(wallPt(28.8,3.1),RW,RU,1),
   stalls90([52.8,roadS(50)+0.35+3.0],[0,1],[-1,0],3).map(q=>Object.assign(q,{d:[-1,0]})));   // owner's zone: 2 side by side west of the gate (one against the road wall, one in front of the house) + 3 backed in, rear to the river, 3 m from the road wall
-const OWN_WTANKS=[[48.85,27.35],[50.05,27.35]], OWN_WSET={x0:48.15,x1:50.75,z0:26.6,z1:31.0};   // owner's water set at the very back, beside the single-storey annex: 2 x 1,000 L, pump, filters
-const ROW1=[0,1,2,3].map(k=>southNose([0.6+k*2.4,1.8]));                        // 6-9: beside phase 1, straight off the road
-const ROWW=[0,1,2,3,4,5].map(k=>({c:[[5.3,57.2+k*2.4],[5.3,59.6+k*2.4],[0.3,59.6+k*2.4],[0.3,57.2+k*2.4]],d:[1,0]}));  // 10-15: backs to the west boundary
-const ROWE=[[11.3,62.2],[13.7,60.7],[16.1,59.1]].map(southNose);                // 16-18: straight in from the internal road
-const ROWH=[0,1,2,3].map(k=>southNose([25.3+k*2.4,43.0]));                      // 19-22: triangle behind the carport, noses to the stream
-const ROWC=[38.5,40.9].map(z=>({c:[[35.2,z],[35.2,z+2.4],[40.2,z+2.4],[40.2,z]],d:[1,0]}));   // 23-24: end of the new aisle
-const STALLS=ROW3.concat(ROW1,ROWW,ROWE,ROWH,ROWC), mid=q=>[(q.c[0][0]+q.c[2][0])/2,(q.c[0][1]+q.c[2][1])/2];
-const FLOW_IN=[[[19.8,-1.4],[21.2,1.8],[21.3,6.6]],[[35.6,0.4],[36.0,4.4],[37.0,7.4],[44.4,9.2],[46.6,11.2],[46.9,15.6]],[[14.6,7.2],[14.6,55.5],[13.4,58.8],[10.6,59.9],[8.9,62],[8.9,70.4]],[[15.6,53.7],[15.6,59.8]],[[14.6,30.5],[15.6,33.4],[18,34.2],[27.2,34.2],[28.4,35.6],[28.6,39.6],[36.6,40.4]],[[3.8,-3.4],[4.8,-2.3],[5.0,1.0]]];
-const FLOW_OUT=[[[23.7,6.6],[23.9,2.8],[26,1.1],[31.4,1.6]],[[46.0,15.6],[45.8,11.6],[43.8,10.2],[40.2,9.6],[39.2,6.6],[38.6,0.6]],[[7.5,70.4],[7.5,61.8],[9.4,58.8],[11.9,58.3],[12.7,55.6],[12.6,36],[12.3,9.6]],[[33.8,41.9],[29.9,41.7],[29.8,36.6],[27.8,35.7],[18,35.7],[13.8,34.8],[12.6,31.8]],[[7.4,1.2],[7.7,-1.9],[9,-2.9]]];
+const OWN_WTANKS=[[39.3,29.25],[39.3,30.45]], OWN_WSET={x0:37.2,x1:39.95,z0:28.6,z1:32.0};   // owner's water set between the single-storey annex and the planned storeroom: 2 x 1,000 L, pump, filters
+const ROW1=stalls90([10.3,2.2],[0,1],[-1,0],2);                                  // 3-4: concrete pad in front of phase 1, side by side, noses on the line of phase 1's front edge
+const ROWW=[0,1].map(k=>({c:[[5.3,57.2+k*2.4],[5.3,59.6+k*2.4],[0.3,59.6+k*2.4],[0.3,57.2+k*2.4]],d:[1,0]}));  // 4-5: backs to the west boundary
+const BU=[0.8387,-0.5446], BV=[0.5446,0.8387];   // along / toward the measured river edge behind phase 2
+const ROWR=[0,1,2].map(k=>{const x=0.3+k*2.4; return southNose([x,bankZ(x+2.4)-1.2-5]);})   // 6-8: stepped like a staircase from the west fence, parallel to the fence, noses about 1 m from the measured edge
+  .concat([0,1,2,3,4].map(i=>{const t=8.4+2.4*i, Q=[3.6-BV[0]+BU[0]*t, bankZ(3.6)-BV[1]+BU[1]*t], E=[Q[0]+BU[0]*2.4,Q[1]+BU[1]*2.4];
+  return {c:[[E[0]-BV[0]*5,E[1]-BV[1]*5],[Q[0]-BV[0]*5,Q[1]-BV[1]*5],Q,E],d:BV};}));   // 9-13: angled, perpendicular to the river, closed end on the river side
+const ROWH=[0,1,2,3,4].map(k=>southNose([25.4+k*2.4,46.8]));                     // 14-18: triangle behind the carport, noses toward the stream
+const ROWN=[0,1,2,3,4].map(k=>({c:[[31.8+k*2.4,40.8],[34.2+k*2.4,40.8],[34.2+k*2.4,35.8],[31.8+k*2.4,35.8]],d:[0,-1]}));   // 19-23: noses to the owner's fence, across a 6 m aisle
+const ROWC=[41.2].map(z=>({c:[[43.6,z],[43.6,z+2.4],[48.6,z+2.4],[48.6,z]],d:[1,0]}));   // 24: end of the aisle, nose toward the river
+const STALLS=ROW3.concat(ROW1,ROWW,ROWR,ROWH,ROWN,ROWC), mid=q=>[(q.c[0][0]+q.c[2][0])/2,(q.c[0][1]+q.c[2][1])/2];
+const FLOW_IN=[[[14.6,-2.6],[14.6,6.4],[15.9,8.6],[26.4,8.9]],[[35.6,0.4],[36.0,4.4],[37.0,7.4],[44.4,9.2],[46.6,11.2],[46.9,15.6]],[[14.6,7.2],[14.6,55.5],[13.2,58.4],[9.0,61.6],[4.2,64.6],[2.6,66.4]],[[14.6,30.5],[15.6,33.4],[18,34.2],[27.2,34.2],[28.6,36.6],[29.4,42.6],[43.0,43.2]]];
+const FLOW_OUT=[[[26.0,9.2],[16.4,9.3],[13.4,8.4],[12.4,5.8],[12.2,-2.4]],[[46.0,15.6],[45.8,11.6],[43.8,10.2],[40.2,9.6],[39.2,6.6],[38.6,0.6]],[[5.0,66.4],[6.2,64.2],[10.6,61.2],[12.4,58.4],[12.7,55.6],[12.6,36],[12.3,9.6]],[[43.0,44.6],[31.0,44.6],[28.2,42.8],[27.9,37.6],[26.6,35.7],[18,35.7],[13.8,34.8],[12.6,31.8]]];
 
 /* ---------- 3D ---------- */
 const el=document.getElementById('viewer');
@@ -455,6 +481,7 @@ function apartment(){
         const edge=(b[0]===u0)?b[1]:b[0]; box(g,5.4,W,y0,yc,edge-0.05,edge+0.05,C.white);
         box(g,5.4,5.52,y0,yc,bal[0],bal[1],C.white); box(g,5.5,5.56,y0,y0+2.05,bal[0]+0.25,bal[1]-0.25,C.glass);
         box(g,W-0.1,W,y0,y0+1.0,bal[0],bal[1],C.white); box(g,W,W+0.03,y0-0.3,y0+0.12,u0,u1,C.blue);
+        {const far=(b[0]===u0)?u1:u0, sf=(b[0]===u0)?1:-1; condUnit(g,5.58,far-sf*0.04,-sf,y0+2.12);}   // condensing unit high on the glass-door wall, sideways, blowing toward the bathroom wall
       }else{ box(g,W-0.1,W,y0,y0+1.0,u0,u1,C.white); box(g,W,W+0.03,y0-0.3,y0+0.12,u0,u1,C.blue); }
     }
     if(f>0){ box(g,0,0.1,y0,y0+1.0,BAYS[1],BAYS[5],C.blue); box(g,-0.03,0.12,y0-0.32,y0,BAYS[1],BAYS[5],C.blue); }
@@ -498,27 +525,81 @@ function build(){
   flat(scene,[[10.4,roadS(10.4)],[15.9,3.13],[30,roadS(30)+0.3],[30.8,16.5],[17.3,16.5],[17.3,57.4],[10.9,57.4],[10.9,35.4],[8.6,35.4],[8.6,24.6],[10.4,24.6]],0.02,conc);
   flat(scene,[[0.6,24.6],[8.6,24.6],[8.6,35.5],[0.6,35.5]],0.02,conc);
   flat(scene,[[17.3,36.9],[25.4,36.9],[25.4,60.6],[17.3,60.6]],0.015,grav);
-  flat(scene,[[25.4,37.0],[33.5,37.2],[40.6,38.3],[40.6,44.2],[35.1,48.4],[33.5,49.4],[25.4,49.4]],0.016,newg);
-  flat(scene,[[0.1,56.9],[10.9,56.9],[10.9,57.4],[17.3,57.4],[17.3,60.6],[19.2,60.6],[19.2,bankZ(19.2)-0.6],[0.1,bankZ(0.1)-0.6]],0.018,newg);
+  flat(scene,[[25.4,35.7],[48.9,35.7],[49.3,44.2],[38.2,52.4],[25.4,52.4]],0.016,newg);
+  flat(scene,[[0.1,56.9],[10.9,56.9],[10.9,57.4],[17.3,57.4],[17.3,60.6],[20.6,60.6],[21.7,bankZ(21.7)-0.6],[0.1,bankZ(0.1)-0.6]],0.018,newg);
   flat(scene,[[18.4,15.6],[27.8,15.6],[27.8,37.0],[18.4,37.0]],0.022,conc);
   flat(scene,WATER,-0.01,mat(0x7fa9bd,dbl));
   flat(scene,[[46,roadS(46)+0.35],[52.7,roadS(52.7)+0.35],[53.4,16.5],[53.6,25.2],[46,25.2]],0.016,conc);            // owner's yard beside the house down to the river
   {const e=52.75, za=roadS(e)-7.5+0.3, zb=roadS(e)-0.3; box(scene,e-0.12,e+0.12,0,0.75,za,zb,mat(0xf1f1ec)); for(let z=za+0.3;z<zb;z+=0.9)box(scene,e-0.13,e+0.13,0.25,0.55,z,z+0.45,mat(0xc0392b));}   // dead-end barrier at the river
   // phase 1 (measured: 6.2 m from the road, 17.5 m long): 4 rooms x 4.00 m per floor = 8 rooms, stair 1.50 m wide at the south end by the parking
-  const g1=new THREE.Group();scene.add(g1);const a=P1, zr=a.z1-1.5;
-  box(g1,a.x0,a.x1,0,0.3,a.z0,a.z1,C.grey); box(g1,a.x0,8.8,0.3,3.2,a.z0,zr,C.p1g); box(g1,a.x0,a.x1,3.2,3.42,a.z0,zr,C.slab); box(g1,8.75,a.x1,3.2,3.42,zr,a.z1,C.slab); box(g1,a.x0,8.8,3.42,6.3,a.z0,zr,C.pink);
+  // back zone 1.5 m deep: bathroom 2.0 x 1.5 and balcony 2.0 x 1.5 per room. Ground floor: corner rooms 4 x 7 (doors facing each other across the walkway),
+  // middle rooms 4 x 5 with a 2 m walkway in front. Upper floor: the 3 rooms from the stair are 4 x 5 on the walkway, the innermost room is 4 x 7.
+  const g1=new THREE.Group();scene.add(g1);const a=P1, zr=a.z1-1.5, XB=a.x0+1.5, XF=9.9, XW=7.9;
+  const glassRoom1=(z0,z1,y,top)=>{const gl=mat(0x9fbccc,{transparent:true,opacity:0.32}), fr=mat(0x2b2e31), cu=mat(0xe9dcc4), wl=C.p1g, yh=y+2.45;
+    const V=(x,z)=>box(g1,x-0.03,x+0.03,y,yh,z-0.03,z+0.03,fr), H=(x0,x1,z0_,z1_,yy)=>box(g1,x0,x1,yy-0.03,yy+0.03,z0_,z1_,fr);
+    // front of the building (x = XF): fixed | sliding | sliding | fixed
+    box(g1,XF-0.03,XF+0.03,y,yh,z0,z0+1,gl); box(g1,XF+0.03,XF+0.09,y,yh,z0+0.95,z0+2.05,gl); box(g1,XF-0.03,XF+0.03,y,yh,z0+1.95,z0+3.05,gl); box(g1,XF-0.03,XF+0.03,y,yh,z0+3,z1,gl);
+    [z0,z0+1,z0+2,z0+3,z1].forEach(z=>V(XF,z)); H(XF-0.03,XF+0.09,z0,z1,y+0.03); H(XF-0.03,XF+0.09,z0,z1,yh); box(g1,XF-0.05,XF+0.05,yh,top,z0,z1,wl);
+    // walkway side (z = z1, 2 m): double swing glass doors = entrance
+    box(g1,XW,XF,y,yh,z1-0.03,z1+0.03,gl); [XW,XW+1,XF].forEach(x=>V(x,z1)); H(XW,XF,z1-0.03,z1+0.03,yh); box(g1,XW,XF,yh,top,z1-0.05,z1+0.05,wl);
+    [XW+0.9,XW+1.1].forEach(x=>box(g1,x-0.02,x+0.02,y+0.8,y+1.3,z1+0.03,z1+0.08,mat(0xb8bcc0)));
+    // side by the 2 parked cars (z = z0): double swing doors at the front (kept shut), sliding windows further in
+    box(g1,XW,XF,y,yh,z0-0.03,z0+0.03,gl); [XW,XW+1,XF].forEach(x=>V(x,z0)); H(XW,XF,z0-0.03,z0+0.03,yh);
+    box(g1,XB,XW,y,y+0.85,z0-0.05,z0+0.05,wl); box(g1,XB,XW,y+0.85,yh,z0-0.03,z0+0.03,gl); [XB,XB+1.25,XB+2.5,XB+3.75,XW].forEach(x=>V(x,z0)); H(XB,XW,z0-0.03,z0+0.03,y+0.85); H(XB,XW,z0-0.03,z0+0.03,yh);
+    box(g1,XB,XF,yh,top,z0-0.05,z0+0.05,wl);
+    // big curtains inside for privacy (partly drawn)
+    box(g1,XF-0.2,XF-0.12,y+0.05,yh,z0+0.1,z0+1.6,cu); box(g1,XF-0.2,XF-0.12,y+0.05,yh,z1-1.3,z1-0.1,cu);
+    box(g1,XB+0.1,XW-0.6,y+0.05,yh,z0+0.12,z0+0.2,cu); box(g1,XW+0.1,XF-0.25,y+0.05,yh,z0+0.12,z0+0.2,cu);
+    box(g1,XB,XF,yh-0.06,yh-0.02,z0+0.1,z0+0.22,fr); box(g1,XF-0.22,XF-0.1,yh-0.06,yh-0.02,z0,z1,fr);};
+  box(g1,a.x0,a.x1,0,0.3,a.z0,a.z1,C.grey); box(g1,a.x0,a.x1,3.2,3.42,a.z0,zr,C.slab); box(g1,8.75,a.x1,3.2,3.42,zr,a.z1,C.slab);
+  const BATH1=[[9,11],[11,13],[17,19],[19,21]].map(b=>[b[0]+a.z0-7,b[1]+a.z0-7]);
+  [{y:0.3,top:3.2,m:C.p1g,full:[0,3]},{y:3.42,top:6.3,m:C.pink,full:[0]}].forEach(F=>{
+    for(let r=0;r<4;r++){const z0=a.z0+r*4, z1=z0+4, full=F.full.includes(r), xr=full?XF:XW, b=BATH1[r], bal=b[0]===z0?[b[1],z1]:[z0,b[0]];
+      if(F.y<1&&r===0) glassRoom1(z0,z1,F.y,F.top);                                                                // front-most ground room: glass room (former owner's office, now let)
+      else{ box(g1,XB,xr,F.y,F.top,z0,z1,F.m);                                                                      // room
+      if(!full){box(g1,xr,xr+0.05,F.y+0.9,F.y+2.1,z0+0.5,z0+2.1,C.glass); box(g1,xr,xr+0.06,F.y,F.y+2.05,z1-1.4,z1-0.5,C.door);}   // 4 x 5 rooms: window first, then door
+      else{box(g1,xr,xr+0.05,F.y+0.9,F.y+2.1,z0+1.0,z0+3.0,C.glass); const dz=(r===0)?z1:z0, s0=(r===0)?0:-0.06; box(g1,XW+0.25,XW+1.15,F.y,F.y+2.05,dz+s0,dz+s0+0.06,C.door);} }   // corner rooms: door on the side facing the walkway
+      box(g1,a.x0,XB,F.y,F.top,b[0],b[1],F.m); box(g1,a.x0-0.03,a.x0,F.y+1.6,F.y+2.1,b[0]+0.6,b[1]-0.6,C.glass);       // bathroom 2.0 x 1.5 with a small window
+      box(g1,a.x0,a.x0+0.1,F.y,F.y+1.0,bal[0],bal[1],F.m); box(g1,XB-0.03,XB,F.y,F.y+2.05,(bal[0]+bal[1])/2-0.7,(bal[0]+bal[1])/2+0.7,C.glass);   // balcony 2.0 x 1.5: parapet + glass door
+      const far=b[0]===z0?z1:z0, dir=b[0]===z0?-1:1; condUnit(g1,XB-0.79,far,dir,F.y+2.1);}                          // condensing unit sideways toward the bathroom wall
+    [a.z0,a.z0+8,zr].forEach(z=>box(g1,a.x0,XB,F.y,F.top,z-0.05,z+0.05,F.m));                                         // balcony end / divider walls
+  });
   [a.z0,a.z0+4,a.z0+8,a.z0+12,zr,a.z1].forEach(z=>{const c=Math.min(Math.max(z,a.z0+0.21),a.z1-0.21); box(g1,a.x1-0.42,a.x1,0,3.2,c-0.21,c+0.21,C.brick); box(g1,a.x1-0.36,a.x1-0.06,3.42,6.3,c-0.15,c+0.15,C.pink);});
-  for(let r=0;r<4;r++){const z=a.z0+r*4; [0,3.42].forEach(y=>{box(g1,8.8,8.87,y+0.3,y+2.35,z+0.6,z+1.5,C.door); box(g1,8.8,8.86,y+1.0,y+2.25,z+1.95,z+3.5,C.glass);}); box(g1,a.x0-0.06,a.x0,4.4,5.6,z+1.4,z+2.6,C.glass); box(g1,a.x0-0.06,a.x0,1.1,2.3,z+1.4,z+2.6,C.glass);}
-  box(g1,a.x1-0.12,a.x1-0.06,3.42,4.35,a.z0+0.2,a.z1-0.2,C.wood); box(g1,8.8,a.x1-0.1,3.42,4.35,a.z1-0.08,a.z1-0.02,C.wood);    // upper walkway and landing railing
+  box(g1,XF,a.x1-0.36,3.42,6.3,a.z0,a.z0+4,C.pink);                                                                    // upper innermost room reaches the front
+  box(g1,a.x1-0.12,a.x1-0.06,3.42,4.35,a.z0+4.2,a.z1-0.2,C.wood); box(g1,8.8,a.x1-0.1,3.42,4.35,a.z1-0.08,a.z1-0.02,C.wood);    // upper walkway (2 m) and landing railing
   {const N=18,run=4.7,x0=8.75-run; for(let k=0;k<N;k++){const x=x0+k*run/N; box(g1,x,x+run/N+0.01,0.3,0.3+(k+1)*2.92/N,zr+0.04,a.z1-0.04,C.slab);}
     const ln=Math.hypot(run,3.12),hr=new THREE.Mesh(new THREE.BoxGeometry(ln,0.06,0.06),C.wood); hr.position.set(x0+run/2,0.3+1.56+0.9,a.z1-0.1); hr.rotation.z=Math.atan2(3.12,run); g1.add(hr);
     [x0+0.05,8.7].forEach((x,j)=>box(g1,x-0.03,x+0.03,0.3+j*3.12,1.2+j*3.12,a.z1-0.13,a.z1-0.07,C.wood));}                        // straight stair 1.50 m wide up to the walkway
-  box(g1,2.2,4.6,0.9,2.9,a.z0-0.05,a.z0,C.glass); box(g1,5.6,8.4,0.5,2.9,a.z0-0.06,a.z0,mat(0x2c2f33)); box(g1,a.x0,8.8,3.05,3.42,a.z0-0.04,a.z0,C.p1g);
+  box(g1,8.75,a.x1,0.3,3.2,zr+0.02,a.z1,C.p1g);                                                                        // storeroom under the stair runs out to the front columns
+  box(g1,7.45,8.35,0.3,2.3,a.z1-0.02,a.z1+0.04,C.door);                                                                 // storeroom under the stair, door on the side by the motorcycle parking
+  {const rl=C.wood; box(g1,a.x1-0.1,a.x1-0.04,0.3,1.2,a.z0+8.21,a.z0+11.79,rl); box(g1,a.x1-0.1,a.x1-0.04,1.12,1.2,a.z0+8.21,a.z0+11.79,mat(0x5a3b28));   // ground walkway railing (bay not next to the glass room)
+    [0.1,0.2].forEach((h,k)=>box(g1,a.x1,a.x1+0.9-k*0.3,0,h,a.z0+5.0,a.z0+7.0,C.conc));                                   // 3 small steps up to the walkway (top step = floor)
+    const lampM=mat(0xfff1c2,{emissive:0xffd27a,emissiveIntensity:0.9}), dk=mat(0x2b2d30);
+    const lamp=(x,y,z,dx,dz)=>{box(g1,x-0.05,x+0.05,y-0.12,y+0.12,z-0.05,z+0.05,dk); const L=0.38, ax=x+dx*L/2, az=z+dz*L/2;
+      box(g1,ax-Math.abs(dx)*L/2-0.02,ax+Math.abs(dx)*L/2+0.02,y-0.02,y+0.02,az-Math.abs(dz)*L/2-0.02,az+Math.abs(dz)*L/2+0.02,dk);
+      const sh=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.13,0.16,16),dk); sh.position.set(x+dx*L,y-0.06,z+dz*L); g1.add(sh);
+      const bu=new THREE.Mesh(new THREE.SphereGeometry(0.075,12,8),lampM); bu.position.set(x+dx*L,y-0.16,z+dz*L); g1.add(bu);};
+    [a.z0+4,a.z0+8].forEach(z=>lamp(a.x1+0.02,2.45,z,1,0));                                                             // bracket lamps on the two columns at the steps
+    [[a.x0,a.z0,-0.7,-0.7],[a.x1,a.z0,0.7,-0.7],[a.x0,a.z1,-0.7,0.7],[a.x1,a.z1,0.7,0.7]].forEach(([x,z,dx,dz])=>lamp(x+dx*0.06,5.85,z+dz*0.06,dx,dz));}   // bracket lamps at the 4 upper corners under the eaves
+  {const cv=document.createElement('canvas'); cv.width=1600; cv.height=900; const tex=new THREE.CanvasTexture(cv); tex.encoding=THREE.sRGBEncoding; tex.anisotropy=8;   // silver metal letters on the plain pink end wall facing the road, 3 stepped lines (as photographed)
+    const draw=()=>{const c=cv.getContext('2d'); c.clearRect(0,0,1600,900);
+      [['นภาดาว',640,250],['อพาร์ตเมนต์',800,540],['๘๕',800,820]].forEach(([t,x,y])=>{let sz=210; c.font=`700 ${sz}px "Chakra Petch","Sarabun",sans-serif`; const w=c.measureText(t).width; if(w>1540){sz=Math.floor(sz*1540/w); c.font=`700 ${sz}px "Chakra Petch","Sarabun",sans-serif`;}
+        c.textAlign='center'; c.textBaseline='alphabetic'; c.fillStyle='rgba(40,20,25,0.45)'; c.fillText(t,x+8,y+8);
+        const gr=c.createLinearGradient(0,y-sz,0,y); gr.addColorStop(0,'#ffffff'); gr.addColorStop(0.35,'#c9ced3'); gr.addColorStop(0.55,'#f5f7f9'); gr.addColorStop(0.8,'#9aa3ab'); gr.addColorStop(1,'#e6e9ec');
+        c.lineWidth=6; c.strokeStyle='#6f7880'; c.strokeText(t,x,y); c.fillStyle=gr; c.fillText(t,x,y);});
+      tex.needsUpdate=true;};
+    draw(); if(document.fonts&&document.fonts.load){document.fonts.load('700 210px "Chakra Petch"').then(draw).catch(()=>{});}
+    const sign=new THREE.Mesh(new THREE.PlaneGeometry(4.0,2.25),new THREE.MeshLambertMaterial({map:tex,transparent:true,emissive:0x222222}));
+    sign.rotation.y=Math.PI; sign.position.set((a.x0+a.x1)/2,4.85,a.z0-0.025); g1.add(sign);}
   hip(g1,a.x0-0.8,a.x1+0.6,a.z0-0.8,a.z1+0.8,6.3,8.3,C.p1roof);
   // motorcycle / laundry shed between phase 1 and phase 2 (measured gap 11.2 m)
   const sh=SHED; box(scene,sh.x0-0.3,sh.x1+0.3,2.7,2.8,sh.z0,sh.z1,C.steel);
   [[sh.x0,sh.z0+0.2],[sh.x1,sh.z0+0.2],[sh.x0,sh.z1-0.2],[sh.x1,sh.z1-0.2],[sh.x1,(sh.z0+sh.z1)/2]].forEach(q=>box(scene,q[0]-0.05,q[0]+0.05,0,2.7,q[1]-0.05,q[1]+0.05,C.steel));
-  const mb=mat(0x26292d); for(let i=0;i<7;i++){box(scene,3.2+i*0.75,3.7+i*0.75,0,1.05,30.6,32.5,mb);} box(scene,1.3,2.0,0,1.0,25.4,26.1,C.white); box(scene,2.2,2.9,0,1.0,25.4,26.1,C.white);
+  LAUNDRY.forEach(m=>{box(scene,LX[0],LX[1],0,m.h,m.z0,m.z1,mat(0xf4f5f3)); box(scene,LX[1]-0.1,LX[1]+0.01,m.h-0.12,m.h,m.z0,m.z1,mat(0x5d7a96));   // coin laundry, facing east
+    const dr=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.03,20),mat(0x30363c)); dr.rotation.z=Math.PI/2; dr.position.set(LX[1]+0.01,m.t==='d'?1.25:0.55,(m.z0+m.z1)/2); scene.add(dr);});
+  box(scene,LSCREEN.x0,LSCREEN.x1,0,2.0,LSCREEN.z0,LSCREEN.z1,mat(0xd9dcd8));                                                        // screen behind the machines
+  LFILT.forEach(([x,z])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,1.6,20),mat(0x2f6fb0));c.position.set(x,0.9,z);c.castShadow=true;scene.add(c);
+    const t=new THREE.Mesh(new THREE.SphereGeometry(0.18,16,8,0,Math.PI*2,0,Math.PI/2),mat(0x2f6fb0));t.position.set(x,1.7,z);scene.add(t); box(scene,x-0.04,x+0.04,1.75,1.95,z-0.04,z+0.04,mat(0x444a50));});
   // phase 2 = same plan turned 180 degrees (corridor faces east); measured overall length 21 m
   const g2=apartment();g2.rotation.y=Math.PI;g2.scale.z=LO/L;g2.position.set(P2.x1,0,P2.z0+LO);scene.add(g2);
   // phase 3
@@ -600,10 +681,10 @@ function build(){
   {const W_=OWN_WSET, tkM=mat(0x2f5f9e), pipeM=mat(0x2f6fb0);                                                 // owner's water set beside the back of the house (2 x 1,000 L, pump, filters)
     box(gh,W_.x0,W_.x1,0,0.12,W_.z0,W_.z1,mat(0xd3d2cb));
     OWN_WTANKS.forEach(([x,z])=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(0.54,0.54,1.4,24),tkM);t.position.set(x,0.82,z);t.castShadow=true;gh.add(t);const c=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.06,16),mat(0xf1f1ec));c.position.set(x,1.55,z);gh.add(c);});
-    box(gh,48.4,49.1,0.12,0.62,28.6,29.3,C.steel); box(gh,48.45,49.05,0.62,0.7,28.65,29.25,mat(0x2f6fb0));                           // pump
-    [[49.75,28.95],[50.2,28.95]].forEach(([x,z])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,1.3,16),pipeM);c.position.set(x,0.77,z);gh.add(c);});   // filter columns
-    box(gh,48.35,48.47,0.3,1.3,29.7,30.8,mat(0xe8ecef)); [29.95,30.25,30.55].forEach(z=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.5,10),mat(0x6fa8d6));c.position.set(48.55,0.8,z);gh.add(c);});
-    box(gh,48.2,48.26,0.15,0.2,27.35,30.8,pipeM); box(gh,48.0,48.2,0.15,0.2,30.7,30.76,pipeM);} box(gh,30.2,32.2,6.0,6.12,12.6,17,dk);
+    box(gh,37.55,38.25,0.12,0.62,28.85,29.55,C.steel); box(gh,37.6,38.2,0.62,0.7,28.9,29.5,mat(0x2f6fb0));                          // pump
+    [[37.75,30.3],[38.2,30.3]].forEach(([x,z])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,1.3,16),pipeM);c.position.set(x,0.77,z);gh.add(c);});   // filter columns
+    box(gh,37.4,38.5,0.3,1.3,31.25,31.37,mat(0xe8ecef)); [37.65,37.95,38.25].forEach(x=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.5,10),mat(0x6fa8d6));c.position.set(x,0.8,31.15);gh.add(c);});
+    box(gh,38.25,39.95,0.15,0.2,29.2,29.26,pipeM); box(gh,39.89,39.95,0.15,0.2,29.2,31.0,pipeM);} box(gh,30.2,32.2,6.0,6.12,12.6,17,dk);
   const an=ANNEX; box(gh,an.x0,an.x1,0,2.8,an.z0,an.z1,ann); box(gh,an.x0-0.5,an.x1+0.5,2.8,2.95,an.z0-0.5,an.z1+0.5,dk);
 
   // 1,000 L water tanks on concrete pads against the west fence
@@ -611,7 +692,7 @@ function build(){
     const d=new THREE.Mesh(new THREE.SphereGeometry(0.54,20,10,0,Math.PI*2,0,Math.PI/2),tkM);d.scale.y=0.35;d.position.set(x,1.55,z);scene.add(d);cyl0(x,1.74,z,0.14,0.08,0xdfe3e6);};
   const cyl0=(x,y,z,r,h,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),mat(c));m.position.set(x,y,z);scene.add(m);};
   box(scene,0.1,2.55,0,0.15,44.95,47.4,C.conc); TANKS2.forEach(t=>tank(t[0],t[1]));
-  box(scene,0.1,1.4,0,0.15,15.1,16.4,C.conc); TANK1.forEach(t=>tank(t[0],t[1]));
+  box(scene,0.1,1.4,0,0.15,14.55,17.0,C.conc); TANK1.forEach(t=>tank(t[0],t[1]));
   // electricity poles along the public way
   const poleM=mat(0xb9b8b2), blk=new THREE.LineBasicMaterial({color:0x222222}), plan=new THREE.LineDashedMaterial({color:0xe0702c,dashSize:0.6,gapSize:0.35}), planM=mat(0xe0702c);
   const wire=(a,b,m,sag)=>{const pts=[];for(let i=0;i<=16;i++){const t=i/16;pts.push(new THREE.Vector3(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-(sag||0)*4*t*(1-t),a[2]+(b[2]-a[2])*t));}
@@ -622,13 +703,19 @@ function build(){
   [6.98,7.33,7.68,8.03].forEach(y=>{const pts=[[-14,roadS(-14)-0.55]].concat(POLES.map(P=>[P.x,P.z-0.2]));
     for(let i=0;i<pts.length-1;i++)wire([pts[i][0],y,pts[i][1]],[pts[i+1][0],y,pts[i+1][1]],blk,0.35);});
   {const P=POLES[0];meter(P.x-0.22,2.1,P.z+0.12);meter(P.x+0.22,2.1,P.z+0.12);                                   // two 3-phase meters: phase 1 and phase 2
-    wire([P.x,6.9,P.z],[P1.x0+1.2,5.6,P1.z0],blk,0.4);
+    wire([P.x,6.9,P.z],[P1.x0+0.05,5.6,P1.z0+0.05],blk,0.4);
     box(scene,P.x-1.1,P.x+1.1,11.25,11.37,P.z-0.06,P.z+0.06,planM);[-0.95,0,0.95].forEach(d=>cyl0(P.x+d,11.5,P.z,0.06,0.25,0xe7ecef));    // HV crossarm (planned)
     box(scene,P.x-0.5,P.x+0.5,8.6,9.8,P.z+0.18,P.z+0.88,mat(0x8e9a93)); [-0.3,0,0.3].forEach(d=>cyl0(P.x+d,10.0,P.z+0.53,0.05,0.4,0x6d5a48)); // 160 kVA transformer (planned)
     for(let i=0;i<5;i++)box(scene,P.x-0.55,P.x+0.55,8.75+i*0.22,8.8+i*0.22,P.z+0.88,P.z+0.98,mat(0x7f8b84));}
   {const P=POLES[1];meter(P.x-0.22,2.1,P.z+0.12);                                                                    // owner's house meter (existing)
     meter(P.x+0.22,2.1,P.z+0.12,planM);                                                                              // phase 3 3-phase meter (planned)
-    wire([P.x,6.9,P.z],[35,5.8,HOUSE[0].z0],blk,0.4); wire([P.x,6.9,P.z],[P3.x0+0.4,5.6,P3.z0],plan,0.5);}
+    wire([P.x,6.9,P.z],[HOUSE[0].x0,5.4,19.0],blk,0.4); wire([P.x,6.9,P.z],[CORNER3[0]+0.06,7.0,CORNER3[1]+0.1],plan,0.4);}                        // house: into the side facing phase 3; phase 3: to the MDB at the back of the stair bay
+  {const N=NPOLE, g=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.15,N.h,12),poleM); g.position.set(N.x,N.h/2,N.z); g.castShadow=true; scene.add(g);   // existing pole by the coin laundry
+    box(scene,N.x-0.06,N.x+0.06,6.4,7.6,N.z-0.12,N.z+0.12,C.steel); [6.5,6.85,7.2].forEach(y=>box(scene,N.x-0.05,N.x+0.05,y,y+0.08,N.z-0.25,N.z+0.25,C.white));
+    const P=POLES[0]; wire([P.x+0.2,6.6,P.z],[N.x,6.6,N.z],blk,0.5); wire([N.x,6.5,N.z],[CORNER2[0]-0.06,6.6,CORNER2[1]+0.1],blk,0.3);}                // meter at the transformer pole -> existing pole -> phase 2 MDB
+  [[MDB3,CORNER3,1],[MDB2,CORNER2,-1]].forEach(([m,c,sg])=>{const cm=mat(0x5f646b), yT=TOP-0.35, X=(a,b)=>[Math.min(a,b),Math.max(a,b)];   // MDB + conduit: up the rear corner, along under the eaves, down to the MDB
+    const [a0,a1]=X(m[0],m[0]+sg*0.28); box(scene,a0,a1,1.1,2.2,m[1]-0.4,m[1]+0.4,mat(0x9aa1a8));
+    const [c0,c1]=X(c[0],c[0]+sg*0.09); box(scene,c0,c1,6.4,yT,c[1]+0.06,c[1]+0.15,cm); box(scene,c0,c1,yT-0.09,yT,c[1]+0.06,m[1]+0.04,cm); box(scene,c0,c1,2.2,yT,m[1]-0.04,m[1]+0.04,cm);});
   // existing carport: 23.3 m eave to eave, six posts, nine cars
   const gc=new THREE.Group();scene.add(gc);const cp=CARPORT, cr=mat(0x8c5b4c);
   POSTS.forEach(z=>box(gc,POSTX-0.12,POSTX+0.12,0,3.0,z-0.08,z+0.08,C.steel));
@@ -636,12 +723,17 @@ function build(){
   prism(gc,[[WING.x0,3.14],[WING.x0,3.24],[WING.x1,3.62],[WING.x1,3.52]],WING.z0,WING.z1,mat(0xc58f72,{transparent:true,opacity:0.5})).castShadow=false;
   box(gc,WING.x1-0.5,WING.x1-0.38,0,3.5,WING.z0+0.3,WING.z0+0.42,C.steel); box(gc,WING.x1-0.5,WING.x1-0.38,0,3.5,WING.z1-0.42,WING.z1-0.3,C.steel);
   const cc=[0xe9e9e9,0x33475c,0x7a2e2e,0xb9bec4,0x2f3a36,0xd8d2c2,0x8f1f24,0x4a5a6b].map(c=>mat(c));
-  for(let i=0;i<9;i++) car(gc,21.7,cp.z0+(i+0.5)*(cp.z1-cp.z0)/9,cc[(i*5+2)%cc.length],Math.PI/2);
+  CP_Z.forEach((z,i)=>car(gc,CP_X,z,cc[(i*5+2)%cc.length],Math.atan2(CP_D[0],CP_D[1])));
+  {const wm=mat(0xffffff); CP_Z.map(z=>z-1.255).concat([CP_Z[8]+1.255]).forEach(zm=>{const a=[19.6,zm-1.53],b=[24.9,zm+1.53],m=box(gc,0,Math.hypot(b[0]-a[0],b[1]-a[1]),0.03,0.05,-0.05,0.05,wm);m.castShadow=false;m.position.set((a[0]+b[0])/2,0.04,(a[1]+b[1])/2);m.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);});}
   // water tanks, pump and the 5 x 6 m store between the back of phase 3 and the small house (positions approximate)
   TANKS.forEach(t=>tank(t[0],t[1]));
-  box(scene,PUMP.x0,PUMP.x1,0,0.9,PUMP.z0,PUMP.z1,C.steel); box(scene,28.9,33.0,0,0.1,28.85,31.4,conc);
-  box(scene,STORE.x0,STORE.x1,0,2.8,STORE.z0,STORE.z1,C.white); box(scene,STORE.x0-0.4,STORE.x1+0.4,2.8,2.95,STORE.z0-0.4,STORE.z1+0.4,C.roof); box(scene,STORE.x0+1.5,STORE.x0+3.3,0,2.2,STORE.z1,STORE.z1+0.04,C.door);
-  // road frontage: removed from the entrance to 1 m west of pole 2; from there a concrete wall that stays, with the owner's sliding gate in front of the house
+  box(scene,PUMP.x0,PUMP.x1,0,0.9,PUMP.z0,PUMP.z1,C.steel); box(scene,26.75,29.2,0,0.1,18.85,22.2,conc);
+  box(scene,STORE.x0,STORE.x1,0,2.8,STORE.z0,STORE.z1,mat(0xf3e2dc)); box(scene,STORE.x0-0.4,STORE.x1+0.4,2.8,2.95,STORE.z0-0.4,STORE.z1+0.4,C.roof); box(scene,STORE.x0+1.5,STORE.x0+3.3,0,2.2,STORE.z1,STORE.z1+0.04,C.door);
+  // road frontage: nothing is removed. Old light fence in front of phase 1 and of the phase 3 plot (entrance gap between them), concrete wall from 1 m west of pole 2, owner's sliding gate
+  [[-0.9,11.0],[17.2,WALL_X0]].forEach(([xa,xb])=>{for(let x=xa;x<xb-0.01;x+=2.4){const x1=Math.min(x+2.4,xb),za=roadS(x)+0.35,zb=roadS(x1)+0.35;const f=box(scene,0,Math.hypot(x1-x,zb-za),0,1.1,-0.06,0.06,C.fence);f.position.set((x+x1)/2,0.55,(za+zb)/2);f.rotation.y=-Math.atan2(zb-za,x1-x);box(scene,x-0.07,x+0.07,0,1.25,za-0.07,za+0.07,C.fence);}});
+  flat(scene,[[-0.9,roadS(-0.9)+0.45],[5.15,roadS(5.15)+0.45],[5.15,6.95],[-0.9,6.95]],0.025,mat(0x86a865));              // grass and trees from the car tails to the fence at the transformer
+  flat(scene,[[5.15,roadS(5.15)+0.45],[10.35,roadS(10.35)+0.45],[10.35,6.95],[5.15,6.95]],0.022,C.conc);                         // concrete pad for 2 cars in front of phase 1
+  [[0.9,3.6,5.5,1],[3.3,2.4,4.5],[2.6,5.4,4,1]].forEach(t=>tree(scene,t[0],t[1],t[2],t[3]?C.leaf2:C.leaf));
   {const seg=(xa,xb,h,m,y0=0)=>{const za=roadS(xa)+0.35,zb=roadS(xb)+0.35,g=box(scene,0,Math.hypot(xb-xa,zb-za),0,h,-0.08,0.08,m);g.position.set((xa+xb)/2,y0+h/2,(za+zb)/2);g.rotation.y=-Math.atan2(zb-za,xb-xa);return g;};
     const wallM=mat(0xd8d4c9), gateM=mat(0x8d969e);
     [[WALL_X0,GATE[0]],[GATE[1],WALL_X1]].forEach(([a,b])=>{seg(a,b,1.5,wallM); for(let x=a;x<=b+0.01;x+=Math.max((b-a)/Math.ceil((b-a)/3),0.1)){const z=roadS(x)+0.35;box(scene,x-0.12,x+0.12,0,1.62,z-0.12,z+0.12,wallM);}});
@@ -660,6 +752,27 @@ function build(){
   // parking stalls
   const wm=mat(0xffffff);const stripe=(a,b)=>{const m=box(scene,0,Math.hypot(b[0]-a[0],b[1]-a[1]),0.03,0.05,-0.05,0.05,wm);m.castShadow=false;m.position.set((a[0]+b[0])/2,0.04,(a[1]+b[1])/2);m.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);};
   STALLS.forEach(q=>{stripe(q.c[1],q.c[2]);stripe(q.c[2],q.c[3]);stripe(q.c[3],q.c[0]);});
+  MOTO2.forEach((q,i)=>{stripe(q.c[0],q.c[3]); if(i===MOTO2.length-1)stripe(q.c[1],q.c[2]); stripe(q.c[3],q.c[2]);
+    if(i!==2){const g=new THREE.Group(),m=mid({c:[q.c[0],null,q.c[2]]}),bc=[0x1f4e8c,0x2b2d31,0,0xb8322a,0xe6e6e1][i];
+      box(g,-0.14,0.14,0.32,0.75,-0.6,0.55,mat(bc)); box(g,-0.17,0.17,0.72,0.82,-0.25,0.35,mat(0x1c1c1c)); box(g,-0.35,0.35,0.95,0.99,-0.66,-0.62,mat(0x3a3a3a)); box(g,-0.03,0.03,0.4,0.98,-0.62,-0.55,mat(0x3a3a3a));
+      [-0.62,0.62].forEach(z=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.09,16),mat(0x151515));w.rotation.z=Math.PI/2;w.position.set(0,0.3,z);g.add(w);});
+      g.position.set(m[0],0,m[1]); g.rotation.y=Math.atan2(RW[0],RW[1]); scene.add(g);}});
+  {const wmM=mat(0x2f62a8), dial=mat(0xf1f1ec), pipe=mat(0x8a8f94), base=mat(0xcfcdc6);                        // room water meters
+    const rack=(x,z,dx,n,cols)=>{const rows=Math.ceil(n/cols); box(scene,Math.min(x,x+dx*0.5),Math.max(x,x+dx*0.5),0,0.12,z-0.45,z+0.45,base);
+      for(let k=0;k<n;k++){const c=k%cols, r=Math.floor(k/cols), zz=z-0.27+c*(0.54/Math.max(cols-1,1)), y=0.35+r*0.3, xx=x+dx*0.25;
+        box(scene,xx-0.07,xx+0.07,y,y+0.12,zz-0.1,zz+0.1,wmM); const d=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.02,14),dial); d.position.set(xx,y+0.13,zz); scene.add(d);}
+      box(scene,Math.min(x,x+dx*0.25),Math.max(x,x+dx*0.25),0.12,0.95,z-0.02,z+0.02,pipe);};
+    WMETERS3.forEach(p=>rack(p[0]+0.05,p[1],1,3,3)); WMETERS2.forEach(p=>rack(p[0]-0.05,p[1],-1,3,3)); WMETERS1.forEach(p=>rack(p[0]-0.05,p[1],-1,4,2));}
+  SHED_MOTO.forEach((m,i)=>{stripe([m.x0,m.z0],[m.x0,m.z1]); stripe([m.x1,m.z0],[m.x1,m.z1]); const open=m.o==='s'?m.z1:m.z0; stripe([m.x0,open],[m.x1,open]);
+    if(i%3!==1){const g=new THREE.Group(),bc=[0x2b2d31,0xb8322a,0x1f4e8c,0xe6e6e1,0x2b2d31][i%5];
+      box(g,-0.14,0.14,0.32,0.75,-0.6,0.55,mat(bc)); box(g,-0.17,0.17,0.72,0.82,-0.25,0.35,mat(0x1c1c1c)); box(g,-0.35,0.35,0.95,0.99,0.62,0.66,mat(0x3a3a3a));
+      [-0.62,0.62].forEach(z=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.09,16),mat(0x151515));w.rotation.z=Math.PI/2;w.position.set(0,0.3,z);g.add(w);});
+      g.position.set((m.x0+m.x1)/2,0,(m.z0+m.z1)/2); g.rotation.y=(open===m.z1?Math.PI:0); scene.add(g);}});
+  MOTO.forEach((m,i)=>{stripe([m.x0,m.z0],[m.x0,m.z1]); if(i===MOTO.length-1)stripe([m.x1,m.z0],[m.x1,m.z1]); stripe([m.x0,m.z0],[m.x1,m.z0]);
+    if([0,1,3,4,6].includes(i)){const g=new THREE.Group(),cx=(m.x0+m.x1)/2,bc=[0x2b2d31,0xb8322a,0x1f4e8c,0x2b2d31,0xe6e6e1][[0,1,3,4,6].indexOf(i)];
+      box(g,-0.14,0.14,0.32,0.75,-0.6,0.55,mat(bc)); box(g,-0.17,0.17,0.72,0.82,-0.25,0.35,mat(0x1c1c1c)); box(g,-0.35,0.35,0.95,0.99,0.62,0.66,mat(0x3a3a3a)); box(g,-0.03,0.03,0.4,0.98,0.55,0.62,mat(0x3a3a3a));
+      [-0.62,0.62].forEach(z=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.09,16),mat(0x151515));w.rotation.z=Math.PI/2;w.position.set(0,0.3,z);g.add(w);});
+      g.position.set(cx,0,(m.z0+m.z1)/2+0.05); g.rotation.y=(i%2?0.06:-0.05); scene.add(g);}});
   STALLS.forEach((q,i)=>{const m=mid(q);car(scene,m[0],m[1],cc[(i*3+1)%cc.length],Math.atan2(q.d[0],q.d[1]));});
   OWN_STALLS.forEach((q,i)=>{if(i>=2){stripe(q.c[1],q.c[2]);stripe(q.c[2],q.c[3]);stripe(q.c[3],q.c[0]);} const m=mid(q);car(scene,m[0],m[1],[C.car1,cc[3],cc[1],cc[2],cc[7]][i],Math.atan2(q.d[0],q.d[1]));});
   const flow=(pts,col)=>{const fm=new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide});
@@ -674,7 +787,7 @@ function build(){
   person(scene,17.6,22,C.shirt);person(scene,11.2,31.5,C.shirt2);
   // labels
   labels.p3=label('เฟส 3 ใหม่ 15 ห้อง',P3.x0+W/2,TOP+4.2,P3.z0+LO/2,true);
-  label('เฟส 2',6.85,TOP+4.2,46); labels.push(fpLabel('เสาไฟ 1 · มิเตอร์ 3 เฟส เฟส 1 และ 2 · หม้อแปลง 160 kVA (แผน)',POLES[0].x,13.4,POLES[0].z,0.9,'acc',scene),fpLabel('เสาไฟ 2 · มิเตอร์บ้าน และมิเตอร์ 3 เฟส เฟส 3 (แผน)',POLES[1].x,10.4,POLES[1].z,0.9,'room',scene),fpLabel('รั้วระแนง 1.5 ม.',27.6,2.3,20,0.6,'room',scene),fpLabel('ประตูหน้า',27.6,2.1,12.2,0.5,'acc',scene),fpLabel('ประตูหลัง',28.25,2.1,28.7,0.5,'acc',scene),fpLabel('คอยล์ร้อนแอร์ 4 ตัว',31.4,1.6,15.6,0.5,'room',scene),fpLabel('ที่จอดบ้านเจ้าของ 3 คัน',50.3,2.6,14.5,0.6,'room',scene),fpLabel('ถังน้ำ 1,000 ล. 2 ถัง กรอง ปั๊ม',49.4,2.6,28.6,0.55,'room',scene),fpLabel('ซอยตัน สิ้นสุดที่ลำน้ำ',51.0,1.8,roadS(51)-3.6,0.6,'room',scene),fpLabel('บ่อปลาคาร์ฟ น้ำตก บ่อกรอง และห้องกระจก',43.4,3.4,14.6,0.6,'room',scene),fpLabel('ถังน้ำ 1,000 ล. × 4',1.3,3.4,46.2,0.75,'room',scene),fpLabel('ถังน้ำ 1,000 ล.',0.75,3.2,15.75,0.75,'room',scene)); label('เฟส 1',5.5,11.2,15.5); label('บ้านเจ้าของ',39,10.8,19.5); label('โรงจอดรถเดิม 9 คัน',22.2,5.8,52); label('ที่จอดใหม่หลังโรงจอด 6 คัน',33,5.4,44.5); label('ห้องเก็บของ ถังน้ำ',33.6,5.2,31); label('ทางสาธารณะ',26,2.6,0.2); label('ที่จอดใหม่ริมน้ำ 9 คัน',8,4.6,64.5);
+  label('เฟส 2',6.85,TOP+4.2,46); labels.push(fpLabel('เสาไฟ 1 · มิเตอร์ 3 เฟส เฟส 1 และ 2 · หม้อแปลง 160 kVA (แผน)',POLES[0].x,13.4,POLES[0].z,0.9,'acc',scene),fpLabel('เสาไฟ 2 · มิเตอร์บ้าน และมิเตอร์ 3 เฟส เฟส 3 (แผน)',POLES[1].x,10.4,POLES[1].z,0.9,'room',scene),fpLabel('รั้วระแนง 1.5 ม.',27.6,2.3,20,0.6,'room',scene),fpLabel('ประตูหน้า',27.6,2.1,12.2,0.5,'acc',scene),fpLabel('ประตูหลัง',31.6,2.1,34.1,0.5,'acc',scene),fpLabel('คอยล์ร้อนแอร์ 4 ตัว',31.4,1.6,15.6,0.5,'room',scene),fpLabel('ที่จอดบ้านเจ้าของ 3 คัน',50.3,2.6,14.5,0.6,'room',scene),fpLabel('ถังน้ำบ้าน 1,000 ล. 2 ถัง กรอง ปั๊ม',38.6,2.6,30.4,0.55,'room',scene),fpLabel('ถังน้ำเฟส 3 · 1,000 ล. 4 ถัง',28.6,2.3,20.1,0.55,'room',scene),fpLabel('ตู้ MDB เฟส 3',MDB3[0]+0.4,2.8,MDB3[1],0.5,'acc',scene),fpLabel('ตู้ MDB เฟส 2',MDB2[0]-0.4,2.8,MDB2[1],0.5,'acc',scene),fpLabel('เสาไฟ (มีอยู่แล้ว)',NPOLE.x,9.8,NPOLE.z,0.6,'room',scene),fpLabel('ซักผ้าหยอดเหรียญ 2 · อบผ้า 1 · กรองน้ำ 2',1.8,3.3,32.2,0.55,'room',scene),fpLabel('มอเตอร์ไซค์ 24 คัน',5.6,3.3,29.6,0.55,'room',scene),fpLabel('มิเตอร์น้ำ 15 ตัว (5 จุด × 3)',P3.x0+W+0.5,1.7,P3.z0+15.6,0.5,'room',scene),fpLabel('มิเตอร์น้ำ 15 ตัว (5 จุด × 3)',P2.x1-W-0.5,1.7,P2.z0+LO-15.6,0.5,'room',scene),fpLabel('มิเตอร์น้ำ 8 ตัว (2 จุด × 4)',P1.x0-0.5,1.7,P1.z0+8,0.5,'room',scene),fpLabel('ที่จอดมอเตอร์ไซค์ 13 คัน',23.6,1.7,8.0,0.6,'acc',scene),fpLabel('จอดรถ 2 คัน (หน้าเฟส 1)',7.8,2.4,4.6,0.6,'room',scene),fpLabel('ซอยตัน สิ้นสุดที่ลำน้ำ',51.0,1.8,roadS(51)-3.6,0.6,'room',scene),fpLabel('บ่อปลาคาร์ฟ น้ำตก บ่อกรอง และห้องกระจก',43.4,3.4,14.6,0.6,'room',scene),fpLabel('ถังน้ำ 1,000 ล. × 4',1.3,3.4,46.2,0.75,'room',scene),fpLabel('ถังน้ำ 1,000 ล. × 2',0.75,3.2,15.75,0.75,'room',scene),fpLabel('ห้องเก็บของใต้บันได',7.9,2.7,P1.z1+0.3,0.5,'room',scene),fpLabel('ห้องกระจก (เดิมเป็นสำนักงาน ตอนนี้ให้เช่า)',6.9,2.9,P1.z0-0.3,0.5,'room',scene)); label('เฟส 1',5.5,11.2,15.5); label('บ้านเจ้าของ',39,10.8,19.5); label('โรงจอดรถเดิม 9 คัน',22.2,5.8,52); label('ที่จอดใหม่หลังโรงจอด 11 คัน',36,5.4,43.5); label('ห้องเก็บของ (แผน)',34.5,4.4,31.5); label('ทางสาธารณะ',26,2.6,0.2); label('ที่จอดใหม่ริมน้ำ 10 คัน',8,4.6,64.5);
   resize();
 }
 function place(){const sp=Math.sin(cam.ph),p=new THREE.Vector3(cam.t.x+cam.r*sp*Math.sin(cam.th),cam.t.y+cam.r*Math.cos(cam.ph),cam.t.z+cam.r*sp*Math.cos(cam.th));
@@ -736,14 +849,20 @@ function drawSite(){
   STALLS.forEach(q=>{s+=poly(q.c,'thin',f);});
   TANKS2.concat(TANK1).forEach(t=>{const q=f(t[0],t[1]);s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${0.54*k}" class="f-ex"/>`;});
   {const ln=(xa,xb,st)=>{const a=f(xa,roadS(xa)+0.35),b=f(xb,roadS(xb)+0.35);return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="${st}"/>`;};
-    s+=ln(WALL_X0,GATE[0],'stroke:var(--ink);stroke-width:3.5')+ln(GATE[1],WALL_X1,'stroke:var(--ink);stroke-width:3.5')+ln(GATE[0],GATE[1],'stroke:var(--new);stroke-width:3.5;stroke-dasharray:6 3');
+    s+=ln(-0.9,11.0,'stroke:var(--ink);stroke-width:2')+ln(17.2,WALL_X0,'stroke:var(--ink);stroke-width:2')+ln(WALL_X0,GATE[0],'stroke:var(--ink);stroke-width:3.5')+ln(GATE[1],WALL_X1,'stroke:var(--ink);stroke-width:3.5')+ln(GATE[0],GATE[1],'stroke:var(--new);stroke-width:3.5;stroke-dasharray:6 3');
     const g=f((GATE[0]+GATE[1])/2,roadS((GATE[0]+GATE[1])/2)+0.35); s+=T(g[0],g[1]+15,'ประตูบานเลื่อน','t-s t-new','middle',7.4); s+=ownSvg(f,k); const r=f(30.6,20.5); s+=T(r[0],r[1],'รั้วระแนง 1.5 ม.','t-s','middle',-90);}
   POLES.forEach(P=>{const q=f(P.x,P.z);s+=`<circle cx="${q[0]}" cy="${q[1]}" r="7" style="fill:${P.n===1?'var(--new)':'var(--ink)'}"/>`+T(q[0],q[1]-11,'เสา '+P.n,'t-s');});
-  let p; s+=rect(STORE,'f-ex')+rect(WING,'cut')+TANKS.map(t=>{const q=f(t[0],t[1]);return `<circle cx="${q[0]}" cy="${q[1]}" r="${0.55*k}" class="f-ex"/>`;}).join('');
+  {const pl=(pts)=>`<polyline points="${pts.map(p=>f(p[0],p[1]).join(',')).join(' ')}" fill="none" style="stroke:var(--new);stroke-width:1.6;stroke-dasharray:5 3"/>`;
+    s+=pl([[POLES[0].x,POLES[0].z],[NPOLE.x,NPOLE.z],CORNER2,MDB2]).replace('stroke:var(--new)','stroke:var(--ink)').replace('stroke-dasharray:5 3','stroke-dasharray:none')+pl([[POLES[1].x,POLES[1].z],CORNER3,MDB3]);
+    WMETERS3.concat(WMETERS2,WMETERS1).forEach(m=>{const a=f(m[0],m[1]); s+=`<circle cx="${a[0]}" cy="${a[1]}" r="3" style="fill:var(--accent)"/>`;});
+    const q=f(NPOLE.x,NPOLE.z); s+=`<circle cx="${q[0]}" cy="${q[1]}" r="6" style="fill:var(--ink)"/>`+T(q[0]-8,q[1]+4,'เสา (เดิม)','t-s','end');
+    [[MDB2,'MDB'],[MDB3,'MDB']].forEach(([m,t])=>{const a=f(m[0],m[1]); s+=`<rect x="${a[0]-4}" y="${a[1]-4}" width="8" height="8" style="fill:var(--new)"/>`;});
+    SHED_MOTO.forEach(m=>{s+=poly([[m.x0,m.z0],[m.x1,m.z0],[m.x1,m.z1],[m.x0,m.z1]],'thin',f);}); LAUNDRY.forEach(m=>{s+=poly([[LX[0],m.z0],[LX[1],m.z0],[LX[1],m.z1],[LX[0],m.z1]],'f-ex',f);}); s+=poly([[LSCREEN.x0-0.05,LSCREEN.z0],[LSCREEN.x1+0.05,LSCREEN.z0],[LSCREEN.x1+0.05,LSCREEN.z1],[LSCREEN.x0-0.05,LSCREEN.z1]],'f-ex',f);}
+  let p; s+=rect(STORE,'f-new')+rect(WING,'cut')+TANKS.map(t=>{const q=f(t[0],t[1]);return `<circle cx="${q[0]}" cy="${q[1]}" r="${0.55*k}" class="f-ex"/>`;}).join('');
   const c=q=>f((q.x0+q.x1)/2,(q.z0+q.z1)/2);
   p=c(P1); s+=T(p[0],p[1]-7,'เฟส 1','t-b')+T(p[0],p[1]+9,'8 ห้อง 2 ชั้น','t-s t-mut');
-  p=f(2.8,44.2); s+=T(p[0],p[1],'ถังน้ำ 4','t-s t-mut','start'); p=f(1.7,13.9); s+=T(p[0],p[1],'ถังน้ำ','t-s t-mut','start');
-  p=c(SHED); s+=T(p[0],p[1]-2,'มอเตอร์ไซค์','t-s t-mut')+T(p[0],p[1]+12,'เครื่องซักผ้า','t-s t-mut');
+  p=f(2.8,44.2); s+=T(p[0],p[1],'ถังน้ำ 4','t-s t-mut','start'); p=f(1.7,13.6); s+=T(p[0],p[1],'ถังน้ำ 2','t-s t-mut','start');
+  
   p=f(6.85,P2.z0+LO/2); s+=T(p[0],p[1]-4,'เฟส 2','t-b')+T(p[0],p[1]+12,'15 ห้อง','t-s t-mut');
   p=c(a3); s+=T(p[0],p[1]-12,'เฟส 3','t-b t-new')+T(p[0],p[1]+4,'15 ห้อง','t-m t-new')+T(p[0],p[1]+20,'7.50 × 21.00','t-s t-new');
   p=f(39.5,20.5); s+=T(p[0],p[1],'บ้านเจ้าของ','t-b'); p=c(ANNEX); s+=T(p[0],p[1]+4,'อาคารชั้นเดียว','t-s t-mut');
@@ -770,7 +889,8 @@ function ownSvg(f,k){ // owner's slatted fence + water meter
   const m=f(WMETER[0],WMETER[1]); s+=`<rect x="${m[0]-4}" y="${m[1]-3}" width="8" height="6" style="fill:#2c4a6b"/>`;
   return s;}
 function parkBits(f,k){ // shared: stalls with numbers + cars, flow lines
-  let s='';
+  let cpl=''; CP_Z.map(z=>z-1.255).concat([CP_Z[8]+1.255]).forEach(zm=>{const a=f(19.6,zm-1.53),b=f(24.9,zm+1.53); cpl+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="thin"/>`;});
+  let s=cpl;
   STALLS.forEach((q,i)=>{s+=`<polyline points="${[q.c[1],q.c[2],q.c[3],q.c[0]].map(p=>f(p[0],p[1]).join(',')).join(' ')}" class="thin" style="stroke-width:1.8;fill:var(--exist-fill)"/>`;
     const m=mid(q),d=q.d,w=[-d[1],d[0]],cr=(a,b)=>f(m[0]+d[0]*a+w[0]*b,m[1]+d[1]*a+w[1]*b).join(',');
     s+=`<polygon points="${cr(2.2,0.6)} ${cr(2.2,-0.6)} ${cr(1.9,-0.88)} ${cr(-2.2,-0.88)} ${cr(-2.2,0.88)} ${cr(1.9,0.88)}" style="fill:var(--sheet);stroke:var(--ink);stroke-width:1.1"/>`+
@@ -787,17 +907,18 @@ function drawPark(){
   const rect=(a,c)=>poly([[a.x0,a.z0],[a.x1,a.z0],[a.x1,a.z1],[a.x0,a.z1]],c,f);
   s+=rect(P1,'f-ex')+rect({x0:P3.x0,x1:P3.x0+W,z0:P3.z0,z1:P3.z0+LO},'f-new');
   let a=f(WALL_X0,roadS(WALL_X0)+0.35),b=f(33,roadS(33)+0.35); s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="4"/>`;
-  a=f(17.2,roadS(17.2)+0.35);b=f(WALL_X0,roadS(WALL_X0)+0.35); s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="cut" stroke-width="2.5"/>`;
+  a=f(17.2,roadS(17.2)+0.35);b=f(WALL_X0,roadS(WALL_X0)+0.35); s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="2.5"/>`;
+  MOTO.forEach(m=>{s+=poly([[m.x0,m.z0],[m.x1,m.z0],[m.x1,m.z1],[m.x0,m.z1]],'thin',f);}); MOTO2.forEach(q=>{s+=poly(q.c,'thin',f);});
+  {const t=f(22.95,P3.z0+0.9); s+=T(t[0],t[1],'↑ มอเตอร์ไซค์ 8 คัน','t-s t-mut'); const t2=f(25.0,roadS(25)+3.45); s+=T(t2[0],t2[1],'มอเตอร์ไซค์ 5 คัน','t-s t-mut','middle',7.4);}
+  s+=poly([[-0.9,roadS(-0.9)+0.45],[5.15,roadS(5.15)+0.45],[5.15,6.95],[-0.9,6.95]],'f-grass',f);
   POLES.forEach(P=>{const q=f(P.x,P.z);s+=`<circle cx="${q[0]}" cy="${q[1]}" r="6" style="fill:${P.n===1?'var(--new)':'var(--ink)'}"/>`+T(q[0]+(P.n===1?-9:9),q[1]-7,'เสา '+P.n,'t-s',P.n===1?'end':'start');});
-  a=f(0.1,roadS(0.1)+0.15);b=f(10.3,roadS(10.3)+0.15); s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="cut" stroke-width="2.5"/>`;
+  a=f(-0.9,roadS(-0.9)+0.35);b=f(11.0,roadS(11.0)+0.35); s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="2.5"/>`;
   s+=ownSvg(f,k)+parkBits(f,k);
   let p=f(5.5,P1.z0+5); s+=T(p[0],p[1],'เฟส 1','t-b'); p=f(-1.6,4.4); s+=T(p[0],p[1],'6.20','t-s','middle',-90); p=f(P3.x0+W/2,P3.z0+2.2); s+=T(p[0],p[1],'เฟส 3','t-b t-new');
   p=f(20,-5.2); s+=T(p[0],p[1],'ทางสาธารณประโยชน์ กว้าง 7.50 ม.','t-m','middle',7.4);
-  p=f(19.4,2.2); s+=T(p[0],p[1],'รื้อรั้วถึงก่อนเสา 2 ประมาณ 1 ม.','t-s t-new','middle',7.4);  p=f(28.3,16.5); s+=T(p[0],p[1],'รั้วระแนง','t-s','middle',-90);
-  p=f(1.2,-0.75); s+=T(p[0],p[1],'รื้อรั้วต้นไม้','t-s t-new','start',9.6);
-  const q=ROW3[3].c, A=f(q[2][0],q[2][1]), B=f(q[1][0],q[1][1]), D=f(q[3][0],q[3][1]);
-  s+=T((A[0]+D[0])/2,(A[1]+D[1])/2-12,'','t-s')+T((A[0]+B[0])/2+15,(A[1]+B[1])/2,'5.00','t-s','middle',-90);
-  const q0=ROW3[0].c, E=f(q0[0][0],q0[0][1]), F=f(q0[1][0],q0[1][1]); s+=T((E[0]+F[0])/2,(E[1]+F[1])/2+15,'2.40','t-s','middle',0);
+  p=f(22.4,2.4); s+=T(p[0],p[1],'รั้วเดิม (คงไว้)','t-s','middle',7.4); p=f(14.1,1.2); s+=T(p[0],p[1],'ทางเข้า','t-s','middle',7.4);  p=f(28.3,16.5); s+=T(p[0],p[1],'รั้วระแนง','t-s','middle',-90);
+  p=f(1.0,-0.75); s+=T(p[0],p[1],'รั้วเดิม (คงไว้)','t-s','start',8); p=f(2.1,4.4); s+=T(p[0],p[1],'หญ้า ต้นไม้','t-s t-mut');
+  {const q=ROW3[0].c, A=f(q[1][0],q[1][1]), B=f(q[2][0],q[2][1]); s+=T((A[0]+B[0])/2,(A[1]+B[1])/2+14,'5.00 × 2.40','t-s','middle',7.4);}
   s+=LN(24,h-22,24+5*k,h-22,'ln')+LN(24,h-26,24,h-18,'ln')+LN(24+5*k,h-26,24+5*k,h-18,'ln')+T(24,h-30,'0','t-s')+T(24+5*k,h-30,'5 ม.','t-s');
   document.getElementById('park').innerHTML=s+'</svg>';
 }
@@ -806,7 +927,7 @@ function drawPark2(){
   let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="ผังที่จอดรถริมน้ำ">`+MARK;
   s+=poly(WATER,'f-water',f);
   const rect=(a,c)=>poly([[a.x0,a.z0],[a.x1,a.z0],[a.x1,a.z1],[a.x0,a.z1]],c,f);
-  s+=poly([[0,56.7],[3,56.7],[3,50],[0,50]],'f-grass',f)+poly([[0.1,56.9],[10.9,56.9],[10.9,57.4],[17.3,57.4],[17.3,60.6],[19.2,60.6],[19.2,bankZ(19.2)-0.6],[0.1,bankZ(0.1)-0.6]],'f-road',f);
+  s+=poly([[0,56.7],[3,56.7],[3,50],[0,50]],'f-grass',f)+poly([[0.1,56.9],[10.9,56.9],[10.9,57.4],[17.3,57.4],[17.3,60.6],[20.6,60.6],[21.7,bankZ(21.7)-0.6],[0.1,bankZ(0.1)-0.6]],'f-road',f);
   s+=poly(LOT,'lot',f);
   let a=f(-3,bankZ(-3)),b=f(26,bankZ(26)); s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="2"/>`;
   s+=rect({x0:P2.x0,x1:P2.x1,z0:P2.z0,z1:P2.z0+LO},'f-ex')+rect(CARPORT,'f-ex');
@@ -822,16 +943,16 @@ function drawPark2(){
 function drawPark3(){
   const k=21, x0=15, z0=26.5, f=(x,z)=>[(x-x0)*k,(z-z0)*k], w=36*k, h=31*k;
   let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="ผังที่จอดรถหลังโรงจอดรถ">`+MARK;
-  s+=poly(WATER,'f-water',f)+poly([[25.4,37.0],[33.5,37.2],[40.6,38.3],[40.6,44.2],[35.1,48.4],[33.5,49.4],[25.4,49.4]],'f-road',f)+poly(LOT,'lot',f)+poly(LOT22,'lot',f);
+  s+=poly(WATER,'f-water',f)+poly([[25.4,35.7],[48.9,35.7],[49.3,44.2],[38.2,52.4],[25.4,52.4]],'f-road',f)+poly(LOT,'lot',f)+poly(LOT22,'lot',f);
   const rect=(a,c)=>poly([[a.x0,a.z0],[a.x1,a.z0],[a.x1,a.z1],[a.x0,a.z1]],c,f);
-  s+=rect({x0:P2.x0,x1:P2.x1,z0:P2.z0,z1:P2.z0+LO},'f-ex')+rect({x0:P3.x0,x1:P3.x0+W,z0:P3.z0,z1:P3.z0+LO},'f-new')+rect(CARPORT,'f-ex')+rect(WING,'cut')+rect(STORE,'f-ex')+rect(ANNEX,'f-ex')+HOUSE.map(q=>rect(q,'f-ex')).join('');
+  s+=rect({x0:P2.x0,x1:P2.x1,z0:P2.z0,z1:P2.z0+LO},'f-ex')+rect({x0:P3.x0,x1:P3.x0+W,z0:P3.z0,z1:P3.z0+LO},'f-new')+rect(CARPORT,'f-ex')+rect(WING,'cut')+rect(STORE,'f-new')+rect(ANNEX,'f-ex')+HOUSE.map(q=>rect(q,'f-ex')).join('');
   TANKS.forEach(t=>{const q=f(t[0],t[1]);s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${0.55*k}" class="f-ex"/>`;}); s+=rect(PUMP,'f-ex');
   POSTS.forEach(z=>{const q=f(POSTX,z);s+=`<rect x="${q[0]-4}" y="${q[1]-4}" width="8" height="8" style="fill:var(--ink)"/>`;});
   s+=ownSvg(f,k)+parkBits(f,k);
   let p=f(P3.x0+W/2,29); s+=T(p[0],p[1],'เฟส 3','t-b t-new'); p=f(18.6,30); s+=T(p[0],p[1],'ถนนภายใน','t-s t-mut','middle',-90);
-  p=f(21.5,52.5); s+=T(p[0],p[1],'โรงจอดรถเดิม','t-b')+T(p[0],p[1]+16,'9 คัน คงเดิม','t-s t-mut');
-  p=f(27.3,50.2); s+=T(p[0],p[1],'หลังคาต่อใหม่','t-s t-new');
-  p=f(36.3,31.8); s+=T(p[0],p[1],'ห้องเก็บของ','t-s')+T(p[0],p[1]+14,'5 × 6 ม.','t-s t-mut'); p=f(33.5,28.6); s+=T(p[0],p[1],'ถังน้ำ 1,000 ล. 4 ถัง และปั๊ม','t-s','end');
+  p=f(21.5,52.5); s+=T(p[0],p[1],'โรงจอดรถเดิม','t-b')+T(p[0],p[1]+16,'9 คัน จอดเฉียง 60°','t-s t-mut');
+  p=f(27.3,53.3); s+=T(p[0],p[1],'หลังคาต่อใหม่','t-s t-new');
+  p=f(34.5,31.2); s+=T(p[0],p[1],'ห้องเก็บของ','t-s')+T(p[0],p[1]+14,'(แผน) 5 × 6 ม.','t-s t-mut'); p=f(29.9,20.6); s+=T(p[0],p[1],'ถังน้ำ 4 ถัง','t-s','start');
   p=f(44,31); s+=T(p[0],p[1],'บ้านหลังเล็ก','t-s t-mut'); p=f(42.6,45.3); s+=T(p[0],p[1],'แนวเขตตามโฉนด','t-s t-acc','start',-37);
   p=f(43,53); s+=T(p[0],p[1],'ลำน้ำหมาน','t-m t-acc','middle',-37);
   s+=dimV((22-x0)*k,(P3.z0+LO-z0)*k,(37.03-z0)*k,fmt(37.03-P3.z0-LO));
@@ -937,6 +1058,10 @@ function paintInit(){const box=document.getElementById('paint');if(!box)return;
   document.getElementById('paint-view').addEventListener('click',()=>setView('paint'));
   document.getElementById('paint-reset').addEventListener('click',()=>paintApply(Object.assign({},PAINT_DEF)));
   paintApply(paintLoad(),true);}
+function condUnit(g,v0,uWall,dir,y){   // AC condensing unit: 0.76 long along v from the glass-door wall, 0.28 deep along u from the side wall, fan facing dir (toward the bathroom wall)
+  const m=mat(0xc9ced2), dk=mat(0x3b3e42), u0=uWall+dir*0.0, u1=uWall+dir*0.3, ua=Math.min(u0,u1), ub=Math.max(u0,u1);
+  box(g,v0,v0+0.76,y,y+0.55,ua,ub,m); const fan=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.02,20),dk); fan.rotation.x=Math.PI/2; fan.position.set(v0+0.33,y+0.28,uWall+dir*0.31); g.add(fan);
+  box(g,v0,v0+0.04,y-0.06,y,ua-0.02,ub+0.02,dk); box(g,v0+0.6,v0+0.64,y-0.06,y,ua-0.02,ub+0.02,dk); box(g,v0,v0+0.64,y-0.06,y-0.02,ua,ua+0.04,dk);}
 function apartment3(){
   P3M.wall=mat(0xf1f1ec);P3M.accent=mat(0x8fa6c2);P3M.col=mat(0x6f87a5);P3M.stripe=mat(0xa9afb6);P3M.roof=mat(0x4b525b);P3M.door=mat(0xf6f5f1);
   paintApply(paintLoad(),true);
@@ -951,6 +1076,7 @@ function apartment3(){
       wl.ops.forEach(o=>{if(o.k==='bdoor')return;const mm=o.k==='door'?(wl.cls==='store'?C.door:P3M.door):C.glass;
         if(wl.ax==='u')box(g,wl.f-0.03,wl.f+0.03,y0+o.y0,y0+o.y1,o.a,o.b,mm);else box(g,o.a,o.b,y0+o.y0,y0+o.y1,wl.f-0.03,wl.f+0.03,mm);});});
     if(f<NF-1)stair3(g,y0,C.slab);
+    ROOMS3.forEach(r=>condUnit(g,V_GLASS+0.03,r.far,r.far===r.u0?1:-1,y0+2.12));   // condensing units on the balcony, glass-door wall, sideways toward the bathroom wall
     box(g,W,W+0.03,y0-0.3,y0+0.12,0,L,P3M.accent);
     box(g,-0.04,0,y0-0.3,y0+0.12,0,3.5,P3M.accent); box(g,-0.04,0,y0-0.3,y0+0.12,17.2,L,P3M.accent);
     if(f>0)box(g,-0.03,0.12,y0-0.32,y0,BAYS[1],BAYS[5],P3M.accent);
@@ -1057,7 +1183,7 @@ function fpBuild(){
     // condensing unit on the balcony
     {const g=new THREE.Group();fb(g,-0.38,0.38,0.05,0.6,0.04,0.32,M.cond);const fan=cyl(g,0.17,0.02,-0.1,0.33,0.325,M.dark);fan.rotation.x=Math.PI/2;
       fb(g,-0.3,-0.26,-0.04,0.03,0,0.4,M.dark);fb(g,0.26,0.3,-0.04,0.03,0,0.4,M.dark);fb(g,-0.3,-0.26,-0.04,0.45,0,0.04,M.dark);fb(g,0.26,0.3,-0.04,0.45,0,0.04,M.dark);
-      put(g,6.95,r.far===r.u0?r.u0+0.05:r.u1-0.05,intoF,2.05);FP.gAlways.add(g);}
+      put(g,V_GLASS+0.41,r.far===r.u0?r.u0+0.05:r.u1-0.05,intoF,2.05);FP.gAlways.add(g);}
     // wash basin, mirror and toilet against the far bathroom wall
     {const g=new THREE.Group();fb(g,-0.25,0.25,0.05,0.8,0,0.42,M.vanity);fb(g,-0.26,0.26,0.8,0.86,0,0.45,M.porc);const bs=cyl(g,0.16,0.012,0,0.865,0.24,M.chrome,1,0.75);
       fb(g,-0.015,0.015,0.86,1.05,0.06,0.09,M.chrome);fb(g,-0.015,0.015,1.02,1.05,0.06,0.17,M.chrome);put(g,5.6,r.bf-r.sb*0.05,toB);}
@@ -1079,7 +1205,7 @@ function fpBuild(){
     FP.roomLab[r.n]=[(r.v0+V_ROOM)/2+0.35,uc,r];
     const sc=(r.slide[0]+r.slide[1])/2, fu=(r.fridge[0]+r.fridge[1])/2, bc=(r.bath[0]+r.bath[1])/2;
     FP.items[r.n]=[['เตียง 6 ฟุต',2.865,0.95,(r.bed[0]+r.bed[1])/2],['ตู้เสื้อผ้า',4.85,2.25,(r.ward[0]+r.ward[1])/2],['ตู้เย็น',5.58,1.75,fu],
-      ['แอร์ 9,000 BTU',6.15,2.85,sc],['บานเลื่อน 1.40 × 2.00',6.3,0.35,sc],['คอยล์ร้อน (แขวนผนัง)',7.0,2.85,r.far===r.u0?r.u0+0.4:r.u1-0.4],
+      ['แอร์ 9,000 BTU',6.15,2.85,sc],['บานเลื่อน 1.40 × 2.00',6.3,0.35,sc],['คอยล์ร้อน (แขวนผนังฝั่งประตูกระจก)',6.7,2.85,r.far===r.u0?r.u0+0.4:r.u1-0.4],
       ['ห้องน้ำ',5.85,0.95,bc],['น้ำอุ่น',7.05,2.15,r.bf-r.sb*0.25]].map(q=>{const s=fpLabel(q[0],q[1],q[2],q[3],0.2,'item');s.visible=false;return s;});
   });
   leaf({h:[V_COR,7.4],c:[0,1],s:[1,0]},0.8,M.doorB,75);FP.lastLeaf.userData.only='gf';FP.only.push(FP.lastLeaf);
@@ -1113,7 +1239,7 @@ function fpView(k){FP.view=k;
   if(k[0]==='r'){const r=ROOMS3[+k.slice(1)-1],uc=(r.u0+r.u1)/2,tx=(r.v0+W)/2+0.4;fpSetCam([tx-5.6-(r.end?0.8:0),7.4,uc+2.6],[tx,0.5,uc],48);fpSelect(r.n);return;}
   if(k==='top')fpSetCam([3.35,20,10.36],[3.75,0,10.35],40);else fpSetCam([-7.4,15.4,10.35],[4.0,0,10.35],46);
   fpSelect(0);}
-const EQUIP=['เตียง 6 ฟุต','ตู้เสื้อผ้า','ตู้เย็น','แอร์ 9,000 BTU คอยล์ร้อนแขวนผนังที่ระเบียง','ห้องน้ำแยกโซนแห้งและโซนเปียก: อ่างล้างหน้า ชักโครก เครื่องทำน้ำอุ่น','ประตูบานเลื่อนกระจก 1.40 × 2.00 ม. ออกระเบียง','ผนังภายในสีขาว พื้นห้องแกรนิตโต้สีขาว ห้องน้ำกระเบื้องลายหินอ่อน ระเบียงกระเบื้องสีเทา'];
+const EQUIP=['เตียง 6 ฟุต','ตู้เสื้อผ้า','ตู้เย็น','แอร์ 9,000 BTU คอยล์ร้อนแขวนผนังฝั่งประตูกระจกที่ระเบียง หันข้างเป่าไปทางผนังห้องน้ำ','ห้องน้ำแยกโซนแห้งและโซนเปียก: อ่างล้างหน้า ชักโครก เครื่องทำน้ำอุ่น','ประตูบานเลื่อนกระจก 1.40 × 2.00 ม. ออกระเบียง','ผนังภายในสีขาว พื้นห้องแกรนิตโต้สีขาว ห้องน้ำกระเบื้องลายหินอ่อน ระเบียงกระเบื้องสีเทา'];
 function fpInfo(n){const li=EQUIP.map(e=>`<li>${e}</li>`).join('');
   if(!n)return `<h3>ทั้งชั้น 5 ห้อง</h3><table><tr><td>ห้องกลาง (ลำดับ 2 3 4)</td><td>3.50 × 5.80 ม.<br>20.30 ตร.ม.</td></tr><tr><td>ห้องหัวท้าย (ลำดับ 1 และ 5)</td><td>3.50 × 7.50 ม.<br>26.25 ตร.ม.</td></tr><tr><td>บันได</td><td>3.20 × 5.80 ม.</td></tr><tr><td>ห้องเก็บของใต้บันได (ชั้น 1)</td><td>1.60 × 3.70 ม.</td></tr><tr><td>ทางเดินหน้าห้อง</td><td>กว้าง 1.70 ม.</td></tr></table><p class="hint">เลขห้อง 3A1–3C5: 3 คืออาคารเฟส 3, A B C คือชั้น 1 2 3, ตัวท้ายคือลำดับห้องนับจากด้านทางสาธารณะ</p><p class="fp-k">ทุกห้องมี</p><ul>${li}</ul><p class="hint">คลิกที่ห้องในภาพหรือในแปลนด้านล่างเพื่อดูใกล้ ๆ</p>`;
   const r=ROOMS3[n-1],bd=r.end?'3.50 × 5.20':'3.50 × 3.50';
