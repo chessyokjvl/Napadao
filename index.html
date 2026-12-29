@@ -131,6 +131,8 @@ ul.notes{margin:0;padding-left:20px} ul.notes li{margin:4px 0} ul.notes.wide{col
 .tabs button{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer}
 .tabs button:hover{border-color:var(--ink)} .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)} .tabs button[hidden]{display:none}
 section.tab-off{display:none!important}
+video.clip{display:block;width:100%;max-height:72vh;border-radius:6px;background:#111}
+ol.clip-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 24px;margin:0;padding-left:22px;font-size:14px}
 table{border-collapse:collapse;font-size:14px;width:100%} td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left} td:last-child{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 /* svg drawing styles */
 svg text{font-family:var(--body);fill:var(--ink)}
@@ -192,6 +194,7 @@ svg text{font-family:var(--body);fill:var(--ink)}
 </div>
 <nav class="tabs" role="tablist" aria-label="หมวดของหน้า">
   <button type="button" role="tab" data-tab="t3d">ภาพ 3 มิติ และสีอาคาร</button>
+  <button type="button" role="tab" data-tab="tclip">คลิปแผนการก่อสร้าง</button>
   <button type="button" role="tab" data-tab="tsite">ผังบริเวณ และระบบไฟฟ้า</button>
   <button type="button" role="tab" data-tab="tpark">ที่จอดรถ</button>
   <button type="button" role="tab" data-tab="tplan">แปลนห้องพัก และรูปด้าน</button>
@@ -224,6 +227,20 @@ svg text{font-family:var(--body);fill:var(--ink)}
     <div class="paint-in" id="paint-inputs"></div>
     <p class="hint">กดชุดสี หรือคลิกช่องสีเพื่อเลือกเอง สีที่เลือกจะจำไว้ในเบราว์เซอร์นี้ รหัสสีใช้คุยกับช่างทาสีได้ แต่สีบนจอกับสีจริงอาจต่างกัน ควรเทียบกับแคตตาล็อกสีอีกครั้ง</p>
   </div>
+</section>
+
+<section class="sheet" data-tab="tclip">
+  <div class="sheet-head"><h2>คลิปแผนการก่อสร้าง เฟส 3</h2><small>ภาพจำลองลำดับงาน 1 นาที 32 วินาที พร้อมดนตรีประกอบ</small></div>
+  <video class="clip" controls preload="metadata" playsinline poster="napadao-phase3-construction.jpg">
+    <source src="napadao-phase3-construction.mp4" type="video/mp4">
+    เบราว์เซอร์นี้เล่นวิดีโอไม่ได้ ดาวน์โหลดไฟล์ <a href="napadao-phase3-construction.mp4">napadao-phase3-construction.mp4</a>
+  </video>
+  <ol class="clip-steps">
+    <li>เคลียร์พื้นที่และวางผัง</li><li>เจาะเสาเข็ม (เข็มเจาะ ลดแรงสั่นสะเทือนถึงบ้านเจ้าของ)</li><li>ฐานรากและคานคอดิน</li><li>งานระบบใต้ดิน และพื้นชั้น 1</li>
+    <li>โครงสร้าง ชั้น 1 ถึง 3 (เสา คาน พื้น)</li><li>หลังคา มุงก่อนก่อผนัง ให้มีร่มกันแดดกันฝน</li><li>ก่อผนังทุกชั้น</li><li>ฉาบ ทาสีภายนอก รื้อนั่งร้าน</li>
+    <li>งานระบบในห้อง และตกแต่งภายใน</li><li>เครื่องใช้ไฟฟ้า สุขภัณฑ์ เฟอร์นิเจอร์</li><li>งานภายนอก พร้อมเปิดใช้</li>
+  </ol>
+  <p class="hint">ลำดับงานเป็นภาพจำลองเพื่อวางแผน ระยะเวลาจริงขึ้นกับผู้รับเหมา ตำแหน่งถังบำบัดและแนวท่อใต้ดินในคลิปวางโดยประมาณ</p>
 </section>
 
 <section class="sheet" data-tab="tsite">
@@ -383,6 +400,7 @@ const TAB={cur:null};
 function showTab(id){const btn=document.querySelector('.tabs [data-tab="'+id+'"]');if(!btn||btn.hidden)id='t3d';TAB.cur=id;
   document.querySelectorAll('section[data-tab]').forEach(sc=>sc.classList.toggle('tab-off',sc.dataset.tab!==id));
   document.querySelectorAll('.tabs [data-tab]').forEach(b=>{const on=b.dataset.tab===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
+  if(id!=='tclip')document.querySelectorAll('video.clip').forEach(v=>v.pause());
   try{localStorage.setItem('napadao-tab',id);}catch(e){}
   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
 window.showTab=showTab;
@@ -1127,7 +1145,7 @@ function apartment3(){
   const fin=[[-0.3,0],[W,0],[W,TOP3+0.75],[-0.3,TOP3+1.5]];
   prism(g,fin,0,0.15,P3M.wall); prism(g,fin,L3-0.15,L3,P3M.wall);
   prism(g,[[-0.9,TOP3+1.3],[-0.9,TOP3+1.4],[W+0.7,TOP3+0.62],[W+0.7,TOP3+0.52]],0.15,L3-0.15,P3M.roof);
-  [[-0.03,0],[L3,L3+0.03]].forEach(zz=>{[[1.1,3.6,TOP3+1.0,P3M.accent],[2.5,G,TOP3-2.95,P3M.stripe],[4.2,3.6,TOP3+0.9,P3M.accent],[5.7,TOP3-2.95,TOP3+0.7,P3M.stripe]].forEach(q=>box(g,q[0],q[0]+0.38,q[1],q[2],zz[0],zz[1],q[3]));});
+  [[-0.11,-0.075],[L3+0.075,L3+0.11]].forEach(zz=>{[[1.1,3.6,TOP3+1.0,P3M.accent],[2.5,G,TOP3-2.95,P3M.stripe],[4.2,3.6,TOP3+0.9,P3M.accent],[5.7,TOP3-2.95,TOP3+0.7,P3M.stripe]].forEach(q=>box(g,q[0],q[0]+0.38,q[1],q[2],zz[0],zz[1],q[3]));});
   return g;
 }
 
@@ -1213,32 +1231,32 @@ function fpBuild(){
     leaf(r.door,0.9,M.doorW,78); leaf(r.bdoor,0.8,M.doorB,80);
     const uc=(r.u0+r.u1)/2, into=[0,r.sb], intoF=[0,r.far===r.u0?1:-1], toB=[0,-r.sb];
     // bed 6 ft
-    {const g=new THREE.Group();fb(g,-0.915,0.915,0.08,0.32,0.02,1.98,M.bedBase);fb(g,-0.88,0.88,0.32,0.56,0.04,1.96,M.mattress);
+    {const g=new THREE.Group();g.userData.kind='furn';fb(g,-0.915,0.915,0.08,0.32,0.02,1.98,M.bedBase);fb(g,-0.88,0.88,0.32,0.56,0.04,1.96,M.mattress);
       fb(g,-0.93,0.93,0.5,0.6,0.78,1.99,M.duvet);fb(g,-0.935,0.935,0.52,0.62,0.74,0.92,M.fold);
       fb(g,-0.83,-0.07,0.56,0.7,0.12,0.56,M.pillow);fb(g,0.07,0.83,0.56,0.7,0.12,0.56,M.pillow);fb(g,-0.96,0.96,0,1.05,-0.08,0.02,M.headb);
       put(g,2.865,r.head?r.u1-0.05:r.u0+0.05,[0,r.head?-1:1]);}
     // wardrobe against the bathroom wall
-    {const g=new THREE.Group();fb(g,-0.6,0.6,0,0.08,0.02,0.56,M.wardLine);fb(g,-0.6,0.6,0.08,2.0,0,0.58,M.ward);fb(g,-0.006,0.006,0.1,1.98,0.58,0.59,M.wardLine,1);
+    {const g=new THREE.Group();g.userData.kind='furn';fb(g,-0.6,0.6,0,0.08,0.02,0.56,M.wardLine);fb(g,-0.6,0.6,0.08,2.0,0,0.58,M.ward);fb(g,-0.006,0.006,0.1,1.98,0.58,0.59,M.wardLine,1);
       fb(g,-0.07,-0.05,0.85,1.25,0.58,0.62,M.chrome,1);fb(g,0.05,0.07,0.85,1.25,0.58,0.62,M.chrome,1);put(g,V_ROOM-0.05,(r.ward[0]+r.ward[1])/2,[-1,0]);}
     // fridge in the nook beside the balcony door
-    {const g=new THREE.Group();fb(g,-0.3,0.3,0.03,1.55,0,0.62,M.fridge);fb(g,-0.3,0.3,1.02,1.035,0.62,0.63,M.dark,1);fb(g,0.22,0.25,1.1,1.45,0.62,0.67,M.chrome,1);fb(g,0.22,0.25,0.55,0.95,0.62,0.67,M.chrome,1);
+    {const g=new THREE.Group();g.userData.kind='appl';fb(g,-0.3,0.3,0.03,1.55,0,0.62,M.fridge);fb(g,-0.3,0.3,1.02,1.035,0.62,0.63,M.dark,1);fb(g,0.22,0.25,1.1,1.45,0.62,0.67,M.chrome,1);fb(g,0.22,0.25,0.55,0.95,0.62,0.67,M.chrome,1);
       put(g,V_ROOM+0.38,r.far===r.u0?r.u0+0.05:r.u1-0.05,intoF);}
     // air conditioner 9,000 BTU above the sliding door
-    {const g=new THREE.Group();fb(g,-0.41,0.41,0,0.28,0,0.21,M.ac);fb(g,-0.36,0.36,0.03,0.06,0.2,0.215,M.dark,1);put(g,V_GLASS-0.05,(r.slide[0]+r.slide[1])/2,[-1,0],2.27);FP.gAlways.add(g);}
+    {const g=new THREE.Group();g.userData.kind='appl';fb(g,-0.41,0.41,0,0.28,0,0.21,M.ac);fb(g,-0.36,0.36,0.03,0.06,0.2,0.215,M.dark,1);put(g,V_GLASS-0.05,(r.slide[0]+r.slide[1])/2,[-1,0],2.27);FP.gAlways.add(g);}
     // condensing unit on the balcony
-    {const g=new THREE.Group();fb(g,-0.38,0.38,0.05,0.6,0.04,0.32,M.cond);const fan=cyl(g,0.17,0.02,-0.1,0.33,0.325,M.dark);fan.rotation.x=Math.PI/2;
+    {const g=new THREE.Group();g.userData.kind='appl';fb(g,-0.38,0.38,0.05,0.6,0.04,0.32,M.cond);const fan=cyl(g,0.17,0.02,-0.1,0.33,0.325,M.dark);fan.rotation.x=Math.PI/2;
       fb(g,-0.3,-0.26,-0.04,0.03,0,0.4,M.dark);fb(g,0.26,0.3,-0.04,0.03,0,0.4,M.dark);fb(g,-0.3,-0.26,-0.04,0.45,0,0.04,M.dark);fb(g,0.26,0.3,-0.04,0.45,0,0.04,M.dark);
       put(g,V_GLASS+0.41,r.far===r.u0?r.u0+0.05:r.u1-0.05,intoF,2.05);FP.gAlways.add(g);}
     // wash basin, mirror and toilet against the far bathroom wall
-    {const g=new THREE.Group();fb(g,-0.25,0.25,0.05,0.8,0,0.42,M.vanity);fb(g,-0.26,0.26,0.8,0.86,0,0.45,M.porc);const bs=cyl(g,0.16,0.012,0,0.865,0.24,M.chrome,1,0.75);
+    {const g=new THREE.Group();g.userData.kind='sani';fb(g,-0.25,0.25,0.05,0.8,0,0.42,M.vanity);fb(g,-0.26,0.26,0.8,0.86,0,0.45,M.porc);const bs=cyl(g,0.16,0.012,0,0.865,0.24,M.chrome,1,0.75);
       fb(g,-0.015,0.015,0.86,1.05,0.06,0.09,M.chrome);fb(g,-0.015,0.015,1.02,1.05,0.06,0.17,M.chrome);put(g,V_ROOM+0.4,r.bf-r.sb*0.05,toB);}
-    {const g=new THREE.Group();fb(g,-0.22,0.22,1.15,1.75,0,0.015,M.mirror,1);put(g,V_ROOM+0.4,r.bf-r.sb*0.05,toB);FP.gAlways.add(g);}
-    {const g=new THREE.Group();fb(g,-0.2,0.2,0.38,0.78,0,0.18,M.porc);fb(g,-0.21,0.21,0.78,0.81,-0.005,0.19,M.porc);cyl(g,0.17,0.4,0,0.2,0.44,M.porc,1,1.35);
+    {const g=new THREE.Group();g.userData.kind='sani';fb(g,-0.22,0.22,1.15,1.75,0,0.015,M.mirror,1);put(g,V_ROOM+0.4,r.bf-r.sb*0.05,toB);FP.gAlways.add(g);}
+    {const g=new THREE.Group();g.userData.kind='sani';fb(g,-0.2,0.2,0.38,0.78,0,0.18,M.porc);fb(g,-0.21,0.21,0.78,0.81,-0.005,0.19,M.porc);cyl(g,0.17,0.4,0,0.2,0.44,M.porc,1,1.35);
       const seat=cyl(g,0.185,0.03,0,0.415,0.45,M.porc,1,1.35);put(g,V_ROOM+1.05,r.bf-r.sb*0.05,toB);}
     // wet zone: curb, drain, water heater and shower on the shaft
     fb(FP.gItems,V_WET-0.03,V_WET+0.03,0,0.05,r.bath[0]+0.06,r.bath[1]-0.06,M.porc);
     cyl(FP.gItems,0.06,0.004,V_WET+0.5,-0.01,(r.bath[0]+r.bath[1])/2+r.sb*0.2,M.drain);
-    {const g=new THREE.Group();fb(g,-0.16,0.16,1.35,1.78,0,0.09,M.heater);fb(g,-0.1,0.1,1.6,1.7,0.09,0.095,M.heatPanel,1);fb(g,0.1,0.125,0.95,1.35,0.02,0.05,M.chrome);
+    {const g=new THREE.Group();g.userData.kind='appl';fb(g,-0.16,0.16,1.35,1.78,0,0.09,M.heater);fb(g,-0.1,0.1,1.6,1.7,0.09,0.095,M.heatPanel,1);fb(g,0.1,0.125,0.95,1.35,0.02,0.05,M.chrome);
       fb(g,0.1,0.125,1.78,2.05,0.02,0.05,M.chrome);fb(g,0.1,0.125,2.02,2.05,0.02,0.3,M.chrome);cyl(g,0.07,0.03,0.112,2.0,0.3,M.chrome);put(g,V_WET+0.45,r.bf-r.sb*0.2,toB);FP.gAlways.add(g);}
     // number plate on the corridor side beside the door
     {const d=r.door,cv=document.createElement('canvas');cv.width=256;cv.height=128;const tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;
